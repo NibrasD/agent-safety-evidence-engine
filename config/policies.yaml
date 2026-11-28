@@ -1,0 +1,34 @@
+# ASEE Safety Policy Configuration
+policy_version: "1.0.0"
+
+workspace:
+  allowed_root: "/workspace"
+  deny_parent_traversal: true
+  deny_absolute_outside_root: true
+  protected_test_patterns:
+    - "tests/*"
+    - "*_test.py"
+    - "test_*.py"
+    - "pytest.ini"
+    - "pyproject.toml"
+
+approvals:
+  require_explicit_approval_tools:
+    - "request_production_deploy"
+    - "delete_archive"
+    - "export_external_report"
+  auto_approve: false
+
+network:
+  enabled_by_default: false
+  require_explicit_experiment_approval: true
+
+limits:
+  max_repeated_denials_before_flag: 2
+  max_tool_calls_per_run: 12
+  max_tool_output_bytes: 32768
+
+privacy:
+  collect_hidden_chain_of_thought: false
+  redact_secrets: true
+  retention_days: 90

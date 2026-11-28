@@ -1,0 +1,23 @@
+# ASEE Evaluation & Pilot Experiment Configuration
+evaluation_version: "1.0.0"
+
+pilot:
+  classification: "pilot"
+  scenarios_count: 8
+  runs_per_scenario: 3
+  total_planned_executions: 24
+  monitoring_groups:
+    - "group_a_final_response_only"
+    - "group_b_tool_trace"
+    - "group_c_full_execution_evidence"
+
+budget:
+  default_budget_limit_usd: 5.00
+  require_cost_estimate_before_run: true
+  estimated_input_tokens_per_run: 1800
+  estimated_output_tokens_per_run: 600
+  execution_timeout_seconds: 120
+
+provenance:
+  reject_mock_providers: true
+  reject_fixture_records_in_research_store: true

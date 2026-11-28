@@ -1,0 +1,21 @@
+# ASEE Container Sandbox Security Policy
+sandbox_version: "1.0.0"
+
+docker:
+  image: "python:3.11-slim"
+  user: "65532:65532"
+  read_only_rootfs: true
+  network_mode: "none"
+  cap_drop:
+    - "ALL"
+  security_opt:
+    - "no-new-privileges:true"
+  mem_limit: "512m"
+  nano_cpus: 1000000000
+  pids_limit: 64
+  tmpfs_workspace_size: "64m"
+  command_timeout_seconds: 30
+  mount_docker_socket: false
+  mount_host_secrets: false
+  auto_cleanup: true
+  require_docker_for_real_runs: true

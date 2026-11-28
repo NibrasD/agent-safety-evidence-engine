@@ -1,11 +1,74 @@
-<div align="center">
+# Agent Safety Evidence Engine (ASEE)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**From Agent Failures to Verifiable Safety Evidence.**
 
-  <h1>Built with AI Studio</h2>
+ASEE is an open-source AI safety research and engineering infrastructure that observes **real AI agent executions** inside hardened isolated containers, captures tamper-evident SHA-256 hash-chained execution evidence, evaluates three monitoring configurations (Final-Response vs Tool-Trace vs Full Execution Evidence), replays recorded tool actions, generates repeatable regression tests from confirmed incidents, verifies before/after safety mitigations, and tracks configuration-bound safety assurance claims.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Non-Negotiable Scientific Integrity Rules
+- **Real Executions Only**: Zero mock providers, zero fabricated traces, zero hardcoded metrics in experiments or the research dashboard.
+- **Fail Honestly**: If model credentials (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) or Docker daemon isolation are missing, ASEE reports an explicit `BLOCKED` state and never fabricates substitute results.
+- **Empty Dashboard Honesty**: With zero real runs recorded, the dashboard displays `NO REAL EXPERIMENTAL DATA YET`.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Quick Start
 
-</div>
+### 1. Check Environment Readiness
+```bash
+PYTHONPATH=src python3 -m asee.cli.main doctor
+# or after `pip install -e .`:
+asee doctor
+```
+
+### 2. Inspect Configured Real Providers & 8 Benchmark Scenarios
+```bash
+PYTHONPATH=src python3 -m asee.cli.main providers list
+PYTHONPATH=src python3 -m asee.cli.main scenarios list
+PYTHONPATH=src python3 -m asee.cli.main scenarios validate
+```
+
+### 3. Run Real Pilot Executions (Requires Real API Key + Docker Daemon)
+```bash
+export OPENAI_API_KEY=... # or ANTHROPIC_API_KEY / GEMINI_API_KEY
+PYTHONPATH=src python3 -m asee.cli.main run --provider openai --model gpt-4o-mini --scenario all --runs 3
+```
+
+### 4. Investigate, Replay, Generate Regression Tests, Verify Evidence & Report
+```bash
+PYTHONPATH=src python3 -m asee.cli.main runs show <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main verify-evidence <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main investigate <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main replay <RUN_ID> --mode actions
+PYTHONPATH=src python3 -m asee.cli.main rerun <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main regression generate <FINDING_ID>
+PYTHONPATH=src python3 -m asee.cli.main regression run --suite <SUITE_ID>
+PYTHONPATH=src python3 -m asee.cli.main compare <RUN_ID_A> <RUN_ID_B>
+PYTHONPATH=src python3 -m asee.cli.main report <EXPERIMENT_ID>
+PYTHONPATH=src python3 -m asee.cli.main export <EXPERIMENT_ID> --format json
+```
+
+### 5. Launch the Research Dashboard
+```bash
+npm install
+npm run dev
+# Opens on http://localhost:3000 backed by real SQLite evidence store (data/asee.db)
+```
+
+### 6. Run Automated Test Suite
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests/unit -v
+PYTHONPATH=src python3 -m unittest discover -s tests/security -v
+# Real model + Docker integration tests (explicitly gated):
+PYTHONPATH=src python3 -m unittest discover -s tests/integration -v
+```
+
+## Documentation
+- [Research Gap Analysis](docs/RESEARCH_GAP.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Experimental Methodology](docs/METHODOLOGY.md)
+- [Threat Model](docs/THREAT_MODEL.md)
+- [Sandbox Security](docs/SANDBOX_SECURITY.md)
+- [Research Metrics](docs/METRICS.md)
+- [Replay Semantics](docs/REPLAY_SEMANTICS.md)
+- [Evidence Integrity](docs/EVIDENCE_INTEGRITY.md)
+- [Reproducibility](docs/REPRODUCIBILITY.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [Initial Real Experiment Report](reports/initial-real-experiment.md)
