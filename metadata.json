@@ -1,0 +1,12 @@
+{
+  "name": "Agent Safety Evidence Engine (ASEE)",
+  "description": "Research framework for capturing, investigating, replaying, and verifying safety evidence from real AI-agent executions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "Real AI-agent execution recording",
+    "Tamper-evident safety evidence",
+    "Evidence-aware monitoring and investigation",
+    "Sandboxed action replay and mitigation verification",
+    "Regression testing and safety assurance"
+  ]
+}

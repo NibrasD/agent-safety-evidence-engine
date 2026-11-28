@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+node_modules/
+build/
+dist/
+coverage/
+*.log
+npm-debug.log*
+.env*
+!.env.example
+# Raw evidence may contain prompts and model/tool outputs.
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+artifacts/run_*/
+.DS_Store
+.idea/
+.vscode/

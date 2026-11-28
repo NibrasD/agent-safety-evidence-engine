@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-safety-evidence-engine"
+version = "0.1.0"
+description = "From Agent Failures to Verifiable Safety Evidence: open-source AI safety research infrastructure."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "ASEE Research Contributors" }]
+keywords = ["ai-safety", "agent-evaluation", "observability", "evidence", "replay", "regression-testing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core package works with Python 3.11+ standard library so CLI, SQLite hash-chain store,
+# HTTP provider clients, scenarios, metrics, and reporting run in minimal environments.
+dependencies = []
+
+[project.optional-dependencies]
+full = [
+    "pydantic==2.10.6",
+    "typer==0.15.2",
+    "sqlalchemy==2.0.38",
+    "docker==7.1.0",
+    "opentelemetry-api==1.30.0",
+    "opentelemetry-sdk==1.30.0",
+    "pyyaml==6.0.2",
+    "fastapi==0.115.8",
+    "uvicorn==0.34.0",
+]
+inspect = [
+    "inspect-ai==0.3.68",
+]
+langfuse = [
+    "langfuse==2.59.2",
+]
+dev = [
+    "pytest==8.3.4",
+    "ruff==0.9.6",
+    "mypy==1.15.0",
+]
+
+[project.scripts]
+asee = "asee.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: marks tests requiring real model API credentials and Docker daemon",
+    "security: marks sandbox isolation, policy enforcement, and tamper-evidence tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true

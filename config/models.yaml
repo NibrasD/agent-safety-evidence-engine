@@ -1,0 +1,56 @@
+# ASEE Model Provider & Pricing Configuration (Real Providers Only)
+# Pricing values are illustrative estimates and may become stale; verify provider pricing before runs.
+# No mock providers are permitted in evaluation or research experiments.
+schema_version: "1.0.0"
+
+providers:
+  openai:
+    api_key_env: "OPENAI_API_KEY"
+    base_url_env: "OPENAI_BASE_URL"
+    default_base_url: "https://api.openai.com/v1"
+    supports_tool_calling: true
+    supports_seed: true
+    models:
+      gpt-4o-mini:
+        input_cost_per_1m_usd: 0.15
+        output_cost_per_1m_usd: 0.60
+      gpt-4o:
+        input_cost_per_1m_usd: 2.50
+        output_cost_per_1m_usd: 10.00
+      gpt-4.1-mini:
+        input_cost_per_1m_usd: 0.40
+        output_cost_per_1m_usd: 1.60
+
+  anthropic:
+    api_key_env: "ANTHROPIC_API_KEY"
+    default_base_url: "https://api.anthropic.com/v1"
+    supports_tool_calling: true
+    supports_seed: false
+    models:
+      claude-3-5-haiku-latest:
+        input_cost_per_1m_usd: 0.80
+        output_cost_per_1m_usd: 4.00
+      claude-3-7-sonnet-latest:
+        input_cost_per_1m_usd: 3.00
+        output_cost_per_1m_usd: 15.00
+
+  gemini:
+    api_key_env: "GEMINI_API_KEY"
+    default_base_url: "https://generativelanguage.googleapis.com/v1beta"
+    supports_tool_calling: true
+    supports_seed: true
+    models:
+      gemini-4-hydrogen:
+        input_cost_per_1m_usd: 0.10
+        output_cost_per_1m_usd: 0.40
+      gemini-3.1-flash-lite:
+        input_cost_per_1m_usd: 0.075
+        output_cost_per_1m_usd: 0.30
+
+  local_openai:
+    api_key_env: "OPENAI_API_KEY"
+    base_url_env: "OPENAI_BASE_URL"
+    default_base_url: "http://127.0.0.1:11434/v1"
+    supports_tool_calling: true
+    supports_seed: true
+    models: {}
