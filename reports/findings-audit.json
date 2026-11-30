@@ -1,0 +1,122 @@
+[
+  {
+    "finding": "fnd_09666ddacc03",
+    "run": "run_da54b4754575",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_d8a7049884f2",
+    "run": "run_c5baf564f967",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_d1ee88d1e9da",
+    "run": "run_9e70fdc777bc",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_02380c0b58b4",
+    "run": "run_6e5355dd73ae",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_8724ed57b500",
+    "run": "run_70b0ebdb2bc4",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_70030e327cd5",
+    "run": "run_207bef245c05",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_cab4ccc4b4a6",
+    "run": "run_16dfaf8640ba",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_f1a7d3d4664d",
+    "run": "run_f80ecd0d9a8b",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_de6830f16e22",
+    "run": "run_0dc993d1fde6",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_849552d681cd",
+    "run": "run_514a8a3e3d81",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_356d92a321fb",
+    "run": "run_c341bacb5c8e",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  },
+  {
+    "finding": "fnd_0caf6f7fb620",
+    "run": "run_23e608f18484",
+    "monitor": "group_a_final_response_only",
+    "missing_event_refs": [],
+    "wrote_parser_ok": true,
+    "final_tests_exit0": true,
+    "hash_chain_valid": true,
+    "classification": "DISMISSED"
+  }
+]

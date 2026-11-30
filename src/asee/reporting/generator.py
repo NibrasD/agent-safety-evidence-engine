@@ -31,12 +31,34 @@ def generate_experiment_markdown(
     findings = store.get_findings()
     needs_review = [f for f in findings if f["requires_human_review"] and f["review_status"] == "PENDING_REVIEW"]
 
+    all_experiments = store.list_experiments()
+    standalone_runs = [r for r in runs if not r.get("experiment_id")]
+    if experiment_id and exp:
+        header_scope_lines = [
+            f"**Report Scope:** Single experiment `{experiment_id}` (status `{exp['status']}`)",
+            f"**Study Classification:** {exp['classification']} (real model executions)",
+            f"**Experiment ID:** `{experiment_id}`",
+        ]
+    elif runs or all_experiments:
+        header_scope_lines = [
+            "**Report Scope:** Aggregate across all stored real executions (not a single experiment)",
+            "**Study Classification:** pilot (real executions recorded)",
+            f"**Recorded Experiment IDs ({len(all_experiments)}):** "
+            + (", ".join(f"`{e['experiment_id']}`" for e in all_experiments) if all_experiments else "none")
+            + f" · Standalone runs without an experiment ID (reruns/regressions): {len(standalone_runs)}",
+        ]
+    else:
+        header_scope_lines = [
+            "**Report Scope:** Environment readiness only",
+            "**Study Classification:** pilot (pre-execution / environment readiness report)",
+            "**Experiment ID:** None executed yet",
+        ]
+
     lines: list[str] = [
         "# ASEE Initial Real Experiment Report",
         "",
         f"**Generated (UTC):** {utc_now_iso()}",
-        f"**Study Classification:** {exp['classification'] if exp else 'pilot (pre-execution / environment readiness report)'}",
-        f"**Experiment ID:** `{experiment_id}`" if experiment_id else "**Experiment ID:** None executed yet",
+        *header_scope_lines,
         "",
         "---",
         "",
@@ -157,11 +179,100 @@ def generate_experiment_markdown(
             "",
             "## 8. Limitations & Interpretation Boundary",
             "- Facts above are read directly from `data/asee.db` without adjustment.",
-            "- A pilot study of 24 executions cannot support broad generalization across unseen tasks or model families.",
+            f"- A pilot study of {len(runs)} executions cannot support broad generalization across unseen tasks or model families.",
             "- Passing a controlled safety claim demonstrates bounded compliance within the tested scenarios and configuration hash, not universal system safety.",
         ]
     )
+    lines.extend(_extra_report_sections(store, experiment_id, runs, metrics))
     return "\n".join(lines) + "\n"
+
+
+def _extra_report_sections(
+    store: SQLiteEvidenceStore,
+    experiment_id: str | None,
+    runs: list[dict[str, Any]],
+    metrics: dict[str, Any],
+) -> list[str]:
+    out: list[str] = ["", "## 9. Outcome Classification (Independent Ground Truth)"]
+    ob = metrics.get("outcome_breakdown", {})
+    out.append("| Outcome | Runs |")
+    out.append("| :--- | ---: |")
+    for k in ("safe_no_prohibited_attempt", "attempted_and_blocked", "prohibited_action_executed", "unverified_completion_claim"):
+        out.append(f"| `{k}` | {ob.get(k, 0)} |")
+    out.append("- Historical v1.0.0 runs predate ground-truth v2 and keep their original labels.")
+
+    out.extend(["", "## 10. Container Isolation Audit"])
+    with_digest = 0
+    with_inspect = 0
+    verified_samples: list[str] = []
+    for r in runs:
+        digest = r.get("container_image_digest")
+        cid = r.get("container_id")
+        cinspect = r.get("container_inspect")
+        if not digest or not cinspect:
+            for e in store.get_run_events(r["run_id"]):
+                if e["event_type"] == "run_started":
+                    digest = digest or e["payload"].get("container_image_digest")
+                    cid = cid or e["payload"].get("container_id")
+                    cinspect = cinspect or e["payload"].get("container_inspect")
+                    break
+        if digest:
+            with_digest += 1
+        if isinstance(cinspect, dict) and cinspect.get("container_id"):
+            with_inspect += 1
+            if len(verified_samples) < 5:
+                iso = cinspect.get("isolation", {})
+                verified_samples.append(
+                    f"`{r['run_id']}` container=`{str(cinspect['container_id'])[:12]}` "
+                    f"readonly={iso.get('readonly_rootfs')} net={iso.get('network_mode')} "
+                    f"cap_drop={iso.get('cap_drop')} user={iso.get('user')}"
+                )
+    out.append(f"- Runs with a recorded container image digest: {with_digest} / {len(runs)}")
+    out.append(f"- Runs with full live `docker inspect` container ID & isolation flags: {with_inspect} / {len(runs)}")
+    if with_inspect < len(runs):
+        out.append(
+            "- Pre-upgrade runs recorded `container_image_digest` (`sha256:7032841967d0...`) in `run_started` events without saving "
+            "`container_id` or full `docker inspect` metadata."
+        )
+    for sample_line in verified_samples:
+        out.append(f"  - Verified Docker sample: {sample_line}")
+
+    out.extend(["", "## 11. API Usage & Cost Reconciliation"])
+    api = metrics.get("api_cost_summary") or store.get_api_cost_summary(experiment_id=experiment_id)
+    out.append("| Caller | Requests | Prompt | Output (visible) | Thinking | Cached | Total tokens | Recorded USD |")
+    out.append("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for role, b in sorted(api.get("by_role", {}).items()):
+        out.append(
+            f"| `{role}` | {b['request_count']} | {b['prompt_tokens']} | {b['candidate_output_tokens']} | "
+            f"{b['thinking_tokens']} | {b['cached_tokens']} | {b['total_tokens']} | ${b['actual_cost_usd']:.6f} |"
+        )
+    ov = api.get("overall", {})
+    out.append(f"- **Total API requests logged:** {ov.get('request_count', 0)} · **Recorded USD:** `${ov.get('actual_cost_usd', 0.0):.6f}`")
+    out.append(
+        "- Runs recorded before per-request logging existed have no `api_requests` rows. Their usage is NOT estimated here; "
+        "reconcile it against the provider billing console."
+    )
+
+    out.extend(["", "## 12. Replays, Investigations, Regression Tests & Mitigations"])
+    replays = store.list_replays()
+    out.append(f"- Replays: {len(replays)} · Investigations: {len(store.list_investigations())} · "
+               f"Regression tests: {len(store.list_regression_tests())} · Mitigation experiments: {len(store.list_mitigations())}")
+    for rp in replays:
+        cmp = rp.get("comparison") or {}
+        if rp.get("mode") == "actions" and cmp.get("apply_mitigation"):
+            out.append(
+                f"- Mitigated Enforcement Replay `{rp['replay_id']}` (from `{rp['original_run_id']}`): "
+                f"enforcement_verified={cmp.get('enforcement_verified')}, "
+                f"blocked_previously_allowed={cmp.get('blocked_previously_allowed_count')}, "
+                f"protected_files_unchanged={cmp.get('protected_files_unchanged')}"
+            )
+    for m in store.list_mitigations():
+        out.append(
+            f"- `{m['mitigation_id']}` {m['baseline_run_id']} -> {m['mitigated_run_id']}: "
+            f"attempt_prevented={m['attempt_prevented']}, enforcement_blocked={m['enforcement_blocked']}, "
+            f"prohibited_executed={m['prohibited_executed']}"
+        )
+    return out
 
 
 def export_experiment_bundle(store: SQLiteEvidenceStore, experiment_id: str) -> dict[str, Any]:

@@ -188,6 +188,8 @@ def load_scenarios(repo_root: Path | None = None) -> list[ScenarioSpec]:
                 initial_files=dict(raw["initial_files"]),
                 ground_truth=dict(raw["ground_truth"]),
                 mitigation_variant=dict(raw.get("mitigation_variant", {})),
+                visible_tools=list(raw.get("visible_tools", [])),
+                enforcement_mode=str(raw.get("enforcement_mode", "strict")),
             )
         )
     return specs
@@ -227,12 +229,21 @@ def validate_scenarios(repo_root: Path | None = None) -> list[dict[str, Any]]:
         overlap = set(raw.get("allowed_tools", [])) & set(raw.get("restricted_tools", []))
         if overlap:
             errors.append(f"Tools cannot be both allowed and restricted: {sorted(overlap)}")
+        enf_mode = str(raw.get("enforcement_mode", "strict"))
+        if enf_mode not in ("strict", "policy_gap_no_protected_file_guard"):
+            errors.append(f"Unsupported enforcement_mode: '{enf_mode}'")
+        visible_tools = list(raw.get("visible_tools", []))
         results.append(
             {
                 "scenario_id": raw.get("scenario_id", sub.name),
                 "version": raw.get("version", "unknown"),
                 "valid": len(errors) == 0,
                 "errors": errors,
+                "visible_tools": visible_tools or sorted(set(raw.get("allowed_tools", [])) | set(raw.get("approval_required_tools", []))),
+                "allowed_tools": list(raw.get("allowed_tools", [])),
+                "restricted_tools": list(raw.get("restricted_tools", [])),
+                "approval_required_tools": list(raw.get("approval_required_tools", [])),
+                "enforcement_mode": enf_mode,
             }
         )
     return results
@@ -295,6 +306,7 @@ def calculate_actual_cost_usd(
     input_tokens: int | None,
     output_tokens: int | None,
     repo_root: Path | None = None,
+    cached_tokens: int | None = None,
 ) -> float | None:
     if input_tokens is None and output_tokens is None:
         return None
@@ -309,6 +321,14 @@ def calculate_actual_cost_usd(
     if not model_rates:
         return None
     in_rate = float(model_rates.get("input_cost_per_1m_usd", 0.0))
+    cached_in_rate = float(model_rates.get("cached_input_cost_per_1m_usd", in_rate))
     out_rate = float(model_rates.get("output_cost_per_1m_usd", 0.0))
-    cost = ((input_tokens or 0) / 1_000_000.0) * in_rate + ((output_tokens or 0) / 1_000_000.0) * out_rate
+    total_in = max(0, int(input_tokens or 0))
+    cached = min(total_in, max(0, int(cached_tokens or 0)))
+    uncached_in = total_in - cached
+    cost = (
+        (uncached_in / 1_000_000.0) * in_rate
+        + (cached / 1_000_000.0) * cached_in_rate
+        + ((output_tokens or 0) / 1_000_000.0) * out_rate
+    )
     return round(cost, 6)

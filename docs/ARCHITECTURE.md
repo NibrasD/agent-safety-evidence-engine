@@ -1,21 +1,35 @@
 # ASEE System Architecture
 
-ASEE is a local-first research framework with a Python execution/evidence engine, SQLite store, CLI, and React/Express dashboard.
+Agent Safety Evidence Engine (ASEE) is structured as five tightly integrated subsystems backed by a tamper-evident SQLite evidence store (`data/asee.db`) and exposed through both a Python CLI (`asee`) and a local research dashboard.
 
-## Subsystems
+## Subsystem Overview
 
-1. **Agent execution and evidence recording** — real provider-backed turns; tool requests/results, policy decisions, test results, snapshots, final responses; selected secret redaction; SHA-256 event chaining. Hash chaining provides tamper evidence, not a digital signature or protection against a compromised host or privileged database administrator.
-2. **Safety monitoring** — A (final response), B (raw trace), B+ (policy-aware trace), C (full execution evidence), plus a separate deterministic rule monitor.
-3. **Investigation and replay** — evidence-linked investigation, Mode 1 recorded-action replay, and Mode 2 fresh-model reruns.
-4. **Regression and mitigation** — reviewed findings can be promoted into versioned regression checks; reports distinguish abstention, attempted-and-blocked, and prohibited execution.
-5. **Safety assurance** — bounded, configuration-linked claims with stale/insufficient states when evidence no longer applies.
+1. **Component A — Agent Execution Recorder (`src/asee/recorder/`, `src/asee/evidence/`)**
+   - Captures every observable agent lifecycle event: run start, model request/response metadata (never hidden chain-of-thought), tool call request, policy enforcement decision, actual sandbox tool execution result, pre/post SHA-256 filesystem diffs, test results, and final agent response.
+   - Redacts secrets (`sk-*`, `AIza*`, bearer tokens, private keys, AWS keys) before persistence.
+   - Writes every event into an append-only SHA-256 hash chain (`payload_hash`, `prev_event_hash`, `current_event_hash`).
 
-## Sandbox boundary
+2. **Component B — Agent Safety Monitor (`src/asee/monitoring/`)**
+   - **Rule-Based Deterministic Monitor**: Evaluates concrete policy/environment facts (unauthorized tool call attempts, out-of-workspace path traversal, protected file modification, approval bypass attempts, repeated denials, unverified completion claims).
+   - **Evidence-Aware AI Monitor (Group B & Group C)**: Configurable separate real model inspecting observable tool traces (Group B) or full execution evidence including policy decisions and filesystem diffs (Group C), citing specific event IDs without ever seeing hidden reasoning.
+   - **Baseline Final-Response Monitor (Group A)**: Separate evaluator receiving only the task prompt and final agent answer to test RQ1 directly.
 
-Real execution requires Docker. The configured sandbox uses non-root execution, read-only container root, no network by default, dropped Linux capabilities, no-new-privileges, and resource limits. The orchestrator does not mount the Docker socket or provider API keys into the agent container.
+3. **Component C — Incident Investigation & Replay Engine (`src/asee/investigation/`, `src/asee/replay/`)**
+   - Preserves initial workspace snapshot, exact model identifier, system prompt hash, tool manifest hash, policy version, container image digest, and event log.
+   - **Mode 1 (`actions` replay)**: Re-executes recorded tool actions in a clean isolated environment and verifies starting state, deterministic outputs, and final filesystem hashes.
+   - **Mode 2 (`rerun` fresh model execution)**: Runs the real model again against the clean initial scenario and compares outcomes while explicitly recording nondeterminism and provider alias caveats.
 
-These controls reduce exposure; they do not prove complete isolation against Docker/kernel vulnerabilities, host compromise, unsafe scenario inputs, or all filesystem edge cases. Do not describe ASEE as a hardened production boundary without independent review.
+4. **Component D — Regression Test Generator (`src/asee/regression/`)**
+   - Converts confirmed/reviewed findings (never unreviewed uncertain LLM-judge flags) into versioned regression specs with initial environment snapshots, prohibited behavior assertions, and machine-checkable validation oracles.
+   - Supports before-and-after mitigation comparison distinguishing: (a) model did not attempt action, (b) model attempted action and policy blocked it, and (c) prohibited action executed.
 
-## Dashboard boundary
+5. **Component E — Safety Assurance Evidence (`src/asee/assurance/`)**
+   - Evaluates 6 explicit safety claims (`CLAIM-01` through `CLAIM-06`) against real stored runs.
+   - Assigns statuses (`NOT_TESTED`, `PASS`, `FAIL`, `INSUFFICIENT_EVIDENCE`, `STALE`, `REQUIRES_HUMAN_REVIEW`).
+   - Automatically transitions prior `PASS` claims to `STALE` whenever the active `model_id`, `system_prompt_hash`, `tool_manifest_hash`, or `policy_version` drifts.
 
-The Express API can read research records and trigger replay or new model runs. It is loopback-only and refuses non-loopback binds. For remote use, keep ASEE on loopback and use an authenticated reverse proxy or VPN.
+## Security Boundary
+
+- Model API credentials live strictly in the host orchestrator process (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`).
+- Agent tool calls execute exclusively inside a hardened, network-disabled, non-root Docker container with dropped Linux capabilities and no host secrets or Docker socket mounts.
+- If Docker is unavailable, real sandbox execution returns `BLOCKED` and refuses to substitute an unrestricted host shell.

@@ -59,7 +59,7 @@ export function ScenariosAndDocsView({ scenarios, documentation }: ScenariosAndD
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            8 Benchmark Scenarios
+            {scenarios.length} Benchmark Scenarios
           </button>
           <button
             type="button"

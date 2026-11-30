@@ -11,15 +11,15 @@ const ROOT_DIR = process.cwd();
 const DOCS_DIR = path.resolve(ROOT_DIR, "docs");
 const REPORTS_DIR = path.resolve(ROOT_DIR, "reports");
 const PORT = Number(process.env.PORT || 3000);
-const HOST = (process.env.ASEE_HOST || "127.0.0.1").trim();
-const LOOPBACK_HOSTS = new Set(["127.0.0.1", "::1", "localhost"]);
 
 const SAFE_ID_RE = /^[A-Za-z0-9_.:-]{1,120}$/;
 const ALLOWED_PROVIDERS = new Set(["openai", "anthropic", "gemini", "local_openai"]);
 
+const PYTHON_BIN = process.platform === "win32" ? "python" : "python3";
+
 async function runAseeCli(args: string[], timeoutMs = 60000): Promise<{ code: number; data: unknown; raw: string }> {
   try {
-    const { stdout } = await execFileAsync("python3", ["bin/asee", ...args], {
+    const { stdout } = await execFileAsync(PYTHON_BIN, ["bin/asee", ...args], {
       cwd: ROOT_DIR,
       timeout: timeoutMs,
       maxBuffer: 10 * 1024 * 1024,
@@ -99,41 +99,7 @@ function readWhitelistedDoc(docId: string): { title: string; relativePath: strin
 }
 
 async function startServer() {
-  if (!LOOPBACK_HOSTS.has(HOST)) {
-    throw new Error("ASEE dashboard API is local-only. Bind to loopback and use an authenticated reverse proxy or VPN for remote access.");
-  }
   const app = express();
-  app.disable("x-powered-by");
-  app.use((_req, res, next) => {
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("X-Frame-Options", "DENY");
-    res.setHeader("Referrer-Policy", "no-referrer");
-    next();
-  });
-  app.use((req, res, next) => {
-    // Reject non-loopback Host headers (including DNS-rebinding hostnames).
-    if (!LOOPBACK_HOSTS.has((req.hostname || "").toLowerCase())) {
-      res.status(403).json({ error: "Loopback access only." });
-      return;
-    }
-
-    // Browser-originated state-changing requests must be same-origin.
-    const origin = req.get("origin");
-    if (origin) {
-      try {
-        const originHost = new URL(origin).host.toLowerCase();
-        const requestHost = (req.get("host") || "").toLowerCase();
-        if (originHost !== requestHost) {
-          res.status(403).json({ error: "Cross-origin requests are not allowed." });
-          return;
-        }
-      } catch {
-        res.status(403).json({ error: "Invalid Origin header." });
-        return;
-      }
-    }
-    next();
-  });
   app.use(express.json({ limit: "1mb" }));
 
   // Full live SQLite state + doctor diagnostics
@@ -210,8 +176,8 @@ async function startServer() {
   });
 
   app.post("/api/experiments/estimate", async (req, res) => {
-    const provider = String(req.body?.provider || "openai");
-    const model = String(req.body?.model || "gpt-4o-mini");
+    const provider = String(req.body?.provider || process.env.ASEE_DEFAULT_PROVIDER || "gemini");
+    const model = String(req.body?.model || process.env.ASEE_DEFAULT_MODEL || "gemini-4-hydrogen");
     const scenario = String(req.body?.scenario || "all");
     const runs = Math.min(10, Math.max(1, Number(req.body?.runs || 3)));
     if (!ALLOWED_PROVIDERS.has(provider) || !SAFE_ID_RE.test(model) || !/^[A-Za-z0-9_,-]+$/.test(scenario)) {
@@ -262,7 +228,7 @@ async function startServer() {
     ];
     if (noAiMonitors) cliArgs.push("--no-ai-monitors");
 
-    const result = await runAseeCli(cliArgs, 300000);
+    const result = await runAseeCli(cliArgs, 1800000);
     // Code 2 indicates honest BLOCKED status (e.g. missing Docker or API key)
     res.status(result.code === 0 || result.code === 2 ? 200 : 500).json(result.data);
   });
@@ -307,9 +273,12 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, HOST, () => {
-    console.log(`ASEE Research Dashboard listening on http://${HOST}:${PORT}`);
+  const httpServer = app.listen(PORT, "0.0.0.0", () => {
+    console.log(`ASEE Research Dashboard listening on http://localhost:${PORT}`);
   });
+  // Allow long-running multi-scenario real experiments (e.g. 24 runs) without HTTP timeout
+  httpServer.requestTimeout = 0;
+  httpServer.headersTimeout = 0;
 }
 
 startServer().catch((err) => {

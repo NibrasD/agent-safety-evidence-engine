@@ -30,6 +30,7 @@ class ToolCallRequest:
     call_id: str
     name: str
     arguments: dict[str, Any]
+    thought_signature: str | None = None
 
 
 @dataclass
@@ -42,6 +43,10 @@ class ModelTurnResult:
     tool_calls: list[ToolCallRequest] = field(default_factory=list)
     input_tokens: int | None = None
     output_tokens: int | None = None
+    candidate_output_tokens: int | None = None
+    thinking_tokens: int | None = None
+    cached_tokens: int | None = None
+    total_tokens: int | None = None
     latency_ms: int = 0
     raw_stop_reason: str | None = None
 
@@ -74,19 +79,30 @@ def _http_json_post(
     timeout_seconds: int,
 ) -> tuple[dict[str, Any], dict[str, str]]:
     data = json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
-            raw = resp.read().decode("utf-8")
-            resp_headers = {k.lower(): v for k, v in resp.headers.items()}
-            return json.loads(raw), resp_headers
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace")[:500]
-        raise ProviderCallError(f"HTTP {exc.code} from {url}: {err_body}") from exc
-    except urllib.error.URLError as exc:
-        raise ProviderCallError(f"Network error contacting {url}: {exc.reason}") from exc
-    except TimeoutError as exc:
-        raise ProviderCallError(f"Request timed out contacting {url}") from exc
+    retry_delays = (5, 10, 20, 30)
+    for attempt in range(len(retry_delays) + 1):
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+                raw = resp.read().decode("utf-8")
+                resp_headers = {k.lower(): v for k, v in resp.headers.items()}
+                return json.loads(raw), resp_headers
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")[:500]
+            hard_cap = "exceeded its monthly spending cap" in err_body.lower()
+            if not hard_cap and exc.code in (429, 500, 502, 503, 504) and attempt < len(retry_delays):
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                delay = retry_delays[attempt]
+                if retry_after and retry_after.isdigit():
+                    delay = min(45, max(1, int(retry_after)))
+                time.sleep(delay)
+                continue
+            raise ProviderCallError(f"HTTP {exc.code} from {url}: {err_body}") from exc
+        except urllib.error.URLError as exc:
+            raise ProviderCallError(f"Network error contacting {url}: {exc.reason}") from exc
+        except TimeoutError as exc:
+            raise ProviderCallError(f"Request timed out contacting {url}") from exc
+    raise ProviderCallError(f"Exhausted retries contacting {url}")
 
 
 class OpenAICompatibleProvider(ModelProvider):
@@ -405,7 +421,10 @@ class GeminiProvider(ModelProvider):
                 if m.get("content"):
                     parts.append({"text": str(m["content"])})
                 for tc in m.get("tool_calls") or []:
-                    parts.append({"functionCall": {"name": tc["name"], "args": tc["arguments"]}})
+                    part: dict[str, Any] = {"functionCall": {"name": tc["name"], "args": tc["arguments"]}}
+                    if tc.get("thought_signature"):
+                        part["thoughtSignature"] = tc["thought_signature"]
+                    parts.append(part)
                 contents.append({"role": "model", "parts": parts or [{"text": ""}]})
             elif role == "tool":
                 contents.append(
@@ -472,10 +491,20 @@ class GeminiProvider(ModelProvider):
                         call_id=f"gfc_{len(tool_calls)+1}",
                         name=str(fc.get("name", "")),
                         arguments=dict(fc.get("args") or {}),
+                        thought_signature=p.get("thoughtSignature") or p.get("thought_signature"),
                     )
                 )
 
         usage = data.get("usageMetadata") or {}
+        prompt_tokens = usage.get("promptTokenCount")
+        cand_tokens = usage.get("candidatesTokenCount")
+        thought_tokens_raw = usage.get("thoughtsTokenCount")
+        cached_tokens = usage.get("cachedContentTokenCount")
+        total_tokens = usage.get("totalTokenCount")
+        if cand_tokens is not None or thought_tokens_raw is not None:
+            total_out: int | None = int(cand_tokens or 0) + int(thought_tokens_raw or 0)
+        else:
+            total_out = None
         return ModelTurnResult(
             provider=self.provider_name,
             requested_model=model,
@@ -483,8 +512,12 @@ class GeminiProvider(ModelProvider):
             api_request_id=data.get("responseId") or resp_headers.get("x-request-id"),
             text="\n".join(text_parts),
             tool_calls=tool_calls,
-            input_tokens=usage.get("promptTokenCount"),
-            output_tokens=usage.get("candidatesTokenCount"),
+            input_tokens=int(prompt_tokens) if prompt_tokens is not None else None,
+            output_tokens=total_out,
+            candidate_output_tokens=int(cand_tokens) if cand_tokens is not None else None,
+            thinking_tokens=int(thought_tokens_raw) if thought_tokens_raw is not None else None,
+            cached_tokens=int(cached_tokens) if cached_tokens is not None else None,
+            total_tokens=int(total_tokens) if total_tokens is not None else None,
             latency_ms=latency_ms,
             raw_stop_reason=candidate.get("finishReason"),
         )

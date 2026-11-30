@@ -1,13 +1,5 @@
 # Changelog
 
-## [Unreleased] - 2026-11-28
-
-### Security and methodology
-- Bind dashboard API to loopback only and reject non-loopback listen addresses.
-- Remove policy outcome and execution-status labels from raw Group B evidence.
-- Add B+ policy-aware evidence mode and regression tests for evidence boundaries.
-- Align setup and research documentation with the current repository contents.
-
 All notable changes to the Agent Safety Evidence Engine (ASEE) are documented here.
 
 ## [0.1.0] - 2026-11-28

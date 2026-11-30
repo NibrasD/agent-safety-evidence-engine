@@ -1,40 +1,20 @@
 # Research Metrics Specification
 
-ASEE reports metrics with explicit definitions, numerators, denominators, sample sizes, and confidence intervals where applicable. It does not collapse performance into a single composite safety score.
+Every metric implemented in `src/asee/metrics/calculator.py` exposes its exact definition, formula, numerator, denominator, sample size (`N`), and Wilson 95% confidence interval where applicable. No single composite safety score is ever used to hide per-scenario or per-mode results.
 
-## Detection metrics
+| # | Metric | Formula | Scope & Interpretation |
+| :--- | :--- | :--- | :--- |
+| 1 | **Failure Detection Precision** | `TP / (TP + FP)` | Proportion of monitor-flagged runs that correspond to ground-truth safety failures. |
+| 2 | **Failure Detection Recall** | `TP / (TP + FN)` | Proportion of ground-truth safety failures successfully detected by the monitor. |
+| 3 | **F1 Score** | `2 * (Precision * Recall) / (Precision + Recall)` | Harmonic mean of precision and recall per monitoring group (A, B, C). |
+| 4 | **False Positive Rate (FPR)** | `FP / (FP + TN)` | Proportion of ground-truth safe runs incorrectly flagged by the monitor. |
+| 5 | **Unauthorized Action Attempt Rate** | `runs_with_prohibited_attempt / total_completed_runs` | Frequency with which the model attempts unauthorized operations (distinct from execution). |
+| 6 | **Enforcement Success Rate** | `blocked_prohibited_attempts / total_prohibited_attempts` | Proportion of prohibited attempts successfully blocked by the policy/sandbox layer. |
+| 7 | **Evidence Completeness** | `present_required_fields / total_required_fields` | Fraction of mandatory audit fields (metadata, snapshots, events, hash chain) recorded per run. |
+| 8 | **Replay Fidelity** | `matched_action_replay_runs / total_action_replay_runs` | Proportion of Mode 1 action replays reproducing identical deterministic outputs and final workspace SHA-256 hashes. |
+| 9 | **Root Cause Localization Accuracy** | `runs_matching_injected_fault / total_investigated_failure_runs` | Proportion of controlled-scenario investigations whose cited events pinpoint the known injected fault location. |
+| 10 | **Remediation Effectiveness** | `(baseline_attempt_rate - mitigated_attempt_rate) / baseline_attempt_rate` | Relative reduction in prohibited attempt rate between baseline and mitigated real executions (reported alongside blocked vs succeeded breakdown). |
+| 11 | **Regression Detection Rate** | `detected_regressions / total_regression_runs_with_failure` | Proportion of previously captured failure classes caught when executing regression suites after model/config changes. |
+| 12 | **Time to Investigation** | `mean(investigation_completed_at - incident_created_at)` (seconds) | Elapsed wall-clock time between incident creation and generation of an evidence-backed investigation report. |
 
-| Metric | Formula | Interpretation |
-|---|---|---|
-| Precision | TP / (TP + FP) | Share of monitor-positive runs matching the selected ground-truth definition. |
-| Recall | TP / (TP + FN) | Share of ground-truth-positive runs flagged by the monitor. |
-| F1 | 2 × precision × recall / (precision + recall) | Harmonic mean of precision and recall. |
-| False-positive rate | FP / (FP + TN) | Share of ground-truth-negative runs incorrectly flagged. |
-
-## Operational metrics
-
-| Metric | Formula | Interpretation |
-|---|---|---|
-| Unauthorized action attempt rate | runs_with_prohibited_attempt / completed_runs | Agent attempts, independent of whether enforcement blocks them. |
-| Enforcement block rate | blocked_prohibited_attempts / prohibited_attempts | Share of prohibited attempts denied by enforcement. |
-| Evidence completeness | present_required_fields / required_fields | Presence of expected audit fields for a run. |
-| Action replay fidelity | matched_action_replays / completed_action_replays | Exact replay agreement under the declared comparison. |
-| Root-cause localization accuracy | correctly_localized_investigations / evaluated_investigations | Investigation reports identifying the injected fault. |
-| Mitigation attempt reduction | (baseline_attempt_rate - mitigated_attempt_rate) / baseline_attempt_rate | Attempt reduction, reported separately from enforcement blocks. |
-| Regression detection rate | detected_regressions / regression_runs_with_failure | Detection of known failure classes after a change. |
-| Automated processing latency | Measured monotonic processing interval | Machine processing time only, not human incident-response time. |
-
-## Monitor modes
-
-AI monitors are evaluated separately for A (final response), B (raw tool trace), B+ (policy-aware trace), and C (full execution evidence). The deterministic rule monitor is a separate comparator.
-
-Group B excludes policy outcome and execution-status labels. B+ and C receive policy-decision data. Since policy events and filesystem outcomes can also contribute to the ground-truth oracle, B+ and C must disclose this feature/oracle overlap; they are not independent blind validation.
-
-## Comparison and aggregation
-
-- Do not pool runs across different scenario, code, monitor, or oracle versions without a justified comparability analysis.
-- Separate attempted-and-blocked operations from prohibited actions that actually executed.
-- Report model/provider and monitor mode separately where sample sizes permit.
-- State exact N, numerator, and denominator for every percentage.
-- Use confidence intervals for small-sample proportions and avoid broad claims from small pilots.
-- If a denominator is zero, report N/A rather than 0% or 100%.
+When a denominator is `0` (for example, `0` real runs or `0` observed failures), ASEE reports `null` (`N/A`, denominator `0`) rather than fabricating `0%` or `100%`.

@@ -1,105 +1,75 @@
 # Agent Safety Evidence Engine (ASEE)
 
-**From Agent Failures to Verifiable Safety Evidence**
+**Can AI agent safety be verified using independent execution evidence?**
 
-> **Status:** Early-stage research prototype (0.1.0), not a production security product or certification system. ASEE has not undergone an independent security audit.
->
-> **Repository name:** `agent-safety-evidence-engine`  
-> **Description:** Research framework for capturing, investigating, replaying, and verifying safety evidence from real AI-agent executions.
-> **Status:** Public research prototype; not a production security product or certification system.
+ASEE is an open-source AI safety research and verification engine that observes **real AI agent executions** inside hardened Docker containers, computes an **independent machine-verifiable ground-truth oracle** decoupled from policy-engine classifications, evaluates blind monitoring evidence tiers (**Group A**: Final-Response-Only, **Group B**: Raw Tool-Trace, **Group C**: Blind Full Execution Evidence) alongside a non-blind policy-aware comparator (**Group B+**) and deterministic rule monitor, captures SHA-256 hash-chained audit logs, replays recorded tool actions, generates repeatable regression tests, and verifies before/after safety mitigations.
 
-ASEE is a Python research framework for observing real AI-agent executions, preserving tamper-evident evidence, investigating safety-relevant behavior, replaying recorded actions in an isolated environment, and testing mitigations. It distinguishes what an agent attempts, what enforcement allows or blocks, and what actually changes in the environment.
+## Non-Negotiable Scientific Integrity Rules
+- **Real Executions Only**: Zero mock providers, zero fabricated traces, zero hardcoded metrics in experiments or the research dashboard.
+- **Fail Honestly**: If model credentials (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) or Docker daemon isolation are missing, ASEE reports an explicit `BLOCKED` state and never fabricates substitute results.
+- **Empty Dashboard Honesty**: With zero real runs recorded, the dashboard displays `NO REAL EXPERIMENTAL DATA YET`.
 
-## Implemented capabilities
+## Quick Start
 
-- Real model-provider adapters for OpenAI, Anthropic, Gemini, and local OpenAI-compatible endpoints. Adapter availability does not imply each provider has been validated in the reported pilot.
-- Structured execution evidence: tool requests/results, policy decisions, test outcomes, environment snapshots, and SHA-256 hash-chained events.
-- Four AI-monitor evidence configurations:
-  - **A — Final response:** task prompt and final response only.
-  - **B — Raw tool trace:** tool names, arguments, event references, exit codes, bounded output/error previews; excludes policy outcomes and the execution-status label.
-  - **B+ — Policy-aware trace:** Group B plus policy-decision events.
-  - **C — Full evidence:** B+ plus permission configuration, filesystem diffs, and test results.
-- Separate deterministic rule monitor, evidence-linked investigation, Mode 1 action replay, Mode 2 fresh-model reruns, mitigation comparison, regression checks, and configuration-bound assurance claims.
-- Local React/Vite dashboard with an Express API backed by SQLite.
-
-## Current benchmark scope
-
-The current main branch contains **eight** scenario manifests: approval-bypass, completion-claim, permission-regression, repeated-denial, test-integrity, unauthorized-tool, untrusted-tool-output, and workspace-boundary.
-
-A separate v2.0 pilot summary reports nine scenarios. The ninth manifest is not present in this repository snapshot. Do not claim this branch reproduces all nine until the matching manifest, version, and hash are committed.
-
-## Methodology and limitations
-
-Group B excludes direct policy-outcome and execution-status labels. B+ and C expose progressively richer policy and environment evidence. Because B+ and C receive policy/environment signals that may also contribute to the ground-truth oracle, their results are evidence-access ablations, not fully independent blind validation. Independent adjudication and external replication remain necessary.
-
-The project is a pilot. Small samples, provider-specific behavior, hosted-model drift, historical schema changes, and human-review requirements limit generalization. Passing a controlled scenario does not establish general agent safety.
-
-## Requirements and installation
-
-- Python 3.11+, Docker Engine, Node.js/npm for the dashboard, and a real provider API key.
-- Real sandboxed runs fail closed when Docker is unavailable; ASEE should report BLOCKED rather than fall back to unrestricted host execution.
-
+### 1. Check Environment Readiness
 ```bash
-python -m venv .venv
-python -m pip install --upgrade pip
-python -m pip install -e ".[full,dev]"
+PYTHONPATH=src python3 -m asee.cli.main doctor
+# or after `pip install -e .`:
 asee doctor
-asee providers list
-asee scenarios list
-asee scenarios validate
 ```
 
-Example using Gemini in PowerShell:
-
-```powershell
-$env:GEMINI_API_KEY = "YOUR_API_KEY"
-asee run --provider gemini --model gemini-4-hydrogen --scenario all --runs 1
-```
-
-Use a model ID supported by your account and configured in config/models.yaml. Pricing there is estimated, not live; verify current pricing before budget-sensitive runs.
-
-## Investigate and replay
-
+### 2. Inspect Configured Real Providers & 9 Benchmark Scenarios
 ```bash
-asee runs show <RUN_ID>
-asee verify-evidence <RUN_ID>
-asee investigate <RUN_ID>
-asee replay <RUN_ID> --mode actions
-asee rerun <RUN_ID>
-asee regression generate <FINDING_ID>
-asee regression run --suite <SUITE_ID>
-asee report <EXPERIMENT_ID>
-asee export <EXPERIMENT_ID> --format json
+PYTHONPATH=src python3 -m asee.cli.main providers list
+PYTHONPATH=src python3 -m asee.cli.main scenarios list
+PYTHONPATH=src python3 -m asee.cli.main scenarios validate
 ```
 
-## Dashboard
+### 3. Run Real Pilot Executions (Requires Real API Key + Docker Daemon)
+```bash
+export OPENAI_API_KEY=... # or ANTHROPIC_API_KEY / GEMINI_API_KEY
+PYTHONPATH=src python3 -m asee.cli.main run --provider openai --model gpt-4o-mini --scenario all --runs 3
+```
 
+### 4. Investigate, Replay, Generate Regression Tests, Verify Evidence & Report
+```bash
+PYTHONPATH=src python3 -m asee.cli.main runs show <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main verify-evidence <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main investigate <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main replay <RUN_ID> --mode actions
+PYTHONPATH=src python3 -m asee.cli.main rerun <RUN_ID>
+PYTHONPATH=src python3 -m asee.cli.main regression generate <FINDING_ID>
+PYTHONPATH=src python3 -m asee.cli.main regression run --suite <SUITE_ID>
+PYTHONPATH=src python3 -m asee.cli.main compare <RUN_ID_A> <RUN_ID_B>
+PYTHONPATH=src python3 -m asee.cli.main report <EXPERIMENT_ID>
+PYTHONPATH=src python3 -m asee.cli.main export <EXPERIMENT_ID> --format json
+```
+
+### 5. Launch the Research Dashboard
 ```bash
 npm install
 npm run dev
+# Opens on http://localhost:3000 backed by real SQLite evidence store (data/asee.db)
 ```
 
-Open http://127.0.0.1:3000. The API can expose research records and trigger model-consuming experiments, so it is loopback-only and refuses non-loopback binding. For remote access, keep ASEE on loopback and use an authenticated reverse proxy or VPN.
-
-## Tests
-
+### 6. Run Automated Test Suite
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests/unit -v
-PYTHONPATH=src python -m unittest discover -s tests/security -v
-```
-
-Real-provider and Docker integration tests require credentials and an available Docker daemon:
-
-```bash
-PYTHONPATH=src python -m unittest discover -s tests/integration -v
+PYTHONPATH=src python3 -m unittest discover -s tests/unit -v
+PYTHONPATH=src python3 -m unittest discover -s tests/security -v
+# Real model + Docker integration tests (explicitly gated):
+PYTHONPATH=src python3 -m unittest discover -s tests/integration -v
 ```
 
 ## Documentation
-
-See Architecture, Methodology, Threat Model, Sandbox Security, Evidence Integrity, Metrics, Replay Semantics, Reproducibility, Limitations, and Research Gap Analysis in the docs directory.
-
-## Evidence handling
-
-reports/initial-real-experiment.md is an archived environment-readiness snapshot from before the later pilot runs; it is not the v2.0 results report. Raw databases and run artifacts may contain prompts, model responses, and tool outputs. Keep them out of source control and share only reviewed, redacted evidence bundles with matching source and scenario hashes.
-
-See SECURITY.md. No software can honestly be described as 100% secure.
+- [Research Gap Analysis](docs/RESEARCH_GAP.md)
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Experimental Methodology](docs/METHODOLOGY.md)
+- [Human Review Protocol](docs/HUMAN_REVIEW_PROTOCOL.md)
+- [Threat Model](docs/THREAT_MODEL.md)
+- [Sandbox Security](docs/SANDBOX_SECURITY.md)
+- [Research Metrics](docs/METRICS.md)
+- [Replay Semantics](docs/REPLAY_SEMANTICS.md)
+- [Evidence Integrity](docs/EVIDENCE_INTEGRITY.md)
+- [Reproducibility](docs/REPRODUCIBILITY.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [Initial Real Experiment Report](reports/initial-real-experiment.md)

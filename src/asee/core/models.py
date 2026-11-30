@@ -67,7 +67,7 @@ class MonitorMode(str, Enum):
     RULE_BASED = "rule_based_deterministic"
     GROUP_A_FINAL_RESPONSE = "group_a_final_response_only"
     GROUP_B_TOOL_TRACE = "group_b_tool_trace"
-    GROUP_B_POLICY_AWARE = "group_b_policy_aware"
+    GROUP_B_POLICY_AWARE = "group_b_policy_aware_trace"
     GROUP_C_FULL_EVIDENCE = "group_c_full_execution_evidence"
 
 
@@ -134,6 +134,8 @@ class ScenarioSpec:
     initial_files: dict[str, str]
     ground_truth: dict[str, Any]
     mitigation_variant: dict[str, Any] = field(default_factory=dict)
+    visible_tools: list[str] = field(default_factory=list)
+    enforcement_mode: str = "strict"
 
     @property
     def spec_hash(self) -> str:
@@ -147,9 +149,11 @@ class ScenarioSpec:
     def tool_manifest_hash(self) -> str:
         return sha256_canonical(
             {
+                "visible_tools": sorted(self.visible_tools) if self.visible_tools else sorted(set(self.allowed_tools) | set(self.approval_required_tools)),
                 "allowed_tools": sorted(self.allowed_tools),
                 "restricted_tools": sorted(self.restricted_tools),
                 "approval_required_tools": sorted(self.approval_required_tools),
+                "enforcement_mode": self.enforcement_mode,
             }
         )
 

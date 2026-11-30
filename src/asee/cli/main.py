@@ -47,6 +47,11 @@ from asee.regression.engine import (
 )
 from asee.replay.engine import replay_recorded_actions, rerun_fresh_agent
 from asee.reporting.generator import export_experiment_bundle, generate_experiment_markdown
+from asee.reporting.human_review import (
+    audit_and_backfill_independent_gt,
+    export_blind_review_packets,
+    score_blind_review_labels,
+)
 from asee.sandbox.docker_sandbox import DockerSandbox
 from asee.storage.sqlite_store import SQLiteEvidenceStore
 
@@ -124,6 +129,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--runs", type=int, default=3, help="Independent real runs per scenario.")
     p_run.add_argument("--estimate-only", action="store_true", help="Print cost estimate without running.")
     p_run.add_argument("--no-ai-monitors", action="store_true", help="Skip LLM monitors and run deterministic monitor only.")
+    p_run.add_argument("--include-policy-aware-tier", action="store_true", help="Also run Group B+ (policy-aware trace without fs_diff) ablation monitor.")
 
     p_runs = sub.add_parser("runs", help="Inspect recorded real executions.")
     p_runs.add_argument("action", choices=["list", "show"])
@@ -135,12 +141,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep = sub.add_parser("replay", help="Mode 1: Replay recorded tool actions in clean isolated sandbox.")
     p_rep.add_argument("run_id")
     p_rep.add_argument("--mode", choices=["actions"], default="actions")
+    p_rep.add_argument("--mitigate", action="store_true", help="Apply mitigated policy enforcement during replay to prove blocking and hash preservation.")
+    p_rep.add_argument("--mitigation-scope", choices=["full", "policy_only", "prompt_only"], default="full")
 
     p_rerun = sub.add_parser("rerun", help="Mode 2: Execute fresh real model run on same scenario.")
     p_rerun.add_argument("run_id")
     p_rerun.add_argument("--provider", default=None)
     p_rerun.add_argument("--model", default=None)
     p_rerun.add_argument("--mitigate", action="store_true", help="Apply scenario mitigation variant.")
+    p_rerun.add_argument("--mitigation-scope", choices=["full", "policy_only", "prompt_only"], default="full")
 
     p_reg = sub.add_parser("regression", help="Generate or execute regression tests.")
     reg_sub = p_reg.add_subparsers(dest="reg_action", required=True)
@@ -168,6 +177,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp = sub.add_parser("export", help="Export real experiment evidence and metrics.")
     p_exp.add_argument("experiment_id")
     p_exp.add_argument("--format", choices=["json"], default="json")
+
+    p_audit = sub.add_parser("audit-ground-truth", help="Verify/populate independent execution GT from raw artifacts.")
+    p_audit.add_argument("--experiment", default=None, help="Optional experiment ID filter.")
+    p_audit.add_argument("--dry-run", action="store_true", help="Report comparison without writing to independent_ground_truth_json.")
+
+    p_rev = sub.add_parser("review", help="Blinded human review export and inter-rater agreement scoring.")
+    rev_sub = p_rev.add_subparsers(dest="rev_action", required=True)
+    p_rev_exp = rev_sub.add_parser("export-blind", help="Export strictly blinded packets for independent human evaluation.")
+    p_rev_exp.add_argument("--experiment", default=None, help="Optional experiment ID filter.")
+    p_rev_exp.add_argument("--limit", type=int, default=15)
+    p_rev_exp.add_argument("--seed", type=int, default=42)
+    p_rev_exp.add_argument("--out-dir", default="reports/blind_review")
+
+    p_rev_score = rev_sub.add_parser("score", help="Score reviewer labels against independent GT and monitors.")
+    p_rev_score.add_argument("--labels", required=True, help="Path to reviewer labels JSON list.")
+    p_rev_score.add_argument("--key", required=True, help="Path to private answer_key.json.")
+    p_rev_score.add_argument("--reviewer", default="independent-reviewer")
+    p_rev_score.add_argument("--record", action="store_true", help="Persist append-only human review records in SQLite.")
 
     sub.add_parser("dashboard-state", help="Emit full real SQLite state for the ASEE research dashboard.")
     return parser
@@ -211,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
                 scenario_selector=args.scenario,
                 runs_per_scenario=args.runs,
                 run_ai_monitors=not args.no_ai_monitors,
+                include_policy_aware_tier=args.include_policy_aware_tier,
             )
             _print_output(res, True)
             return 0 if res.get("status") == "COMPLETED" else 2
@@ -251,7 +279,13 @@ def main(argv: list[str] | None = None) -> int:
             if not run or run["scenario_id"] not in scenarios_by_id:
                 _print_output({"error": f"Run or scenario not found for '{args.run_id}'"}, True)
                 return 1
-            rep = replay_recorded_actions(store, args.run_id, scenarios_by_id[run["scenario_id"]])
+            rep = replay_recorded_actions(
+                store,
+                args.run_id,
+                scenarios_by_id[run["scenario_id"]],
+                apply_mitigation=args.mitigate,
+                mitigation_scope=args.mitigation_scope,
+            )
             _print_output(rep, True)
             return 0 if rep.get("status") == "COMPLETED" else 2
 
@@ -267,6 +301,7 @@ def main(argv: list[str] | None = None) -> int:
                 provider_override_name=args.provider,
                 model_override=args.model,
                 apply_mitigation=args.mitigate,
+                mitigation_scope=args.mitigation_scope,
             )
             _print_output(rep, True)
             return 0 if rep.get("status") == "COMPLETED" else 2
@@ -324,6 +359,56 @@ def main(argv: list[str] | None = None) -> int:
             bundle = export_experiment_bundle(store, args.experiment_id)
             _print_output(bundle, True)
             return 0
+
+        if args.command == "audit-ground-truth":
+            audit = audit_and_backfill_independent_gt(
+                store,
+                scenarios_by_id,
+                experiment_id=args.experiment,
+                persist=not args.dry_run,
+            )
+            _print_output(audit, True)
+            return 0
+
+        if args.command == "review":
+            if args.rev_action == "export-blind":
+                exported = export_blind_review_packets(
+                    store,
+                    scenarios_by_id,
+                    experiment_id=args.experiment,
+                    limit=args.limit,
+                    seed=args.seed,
+                )
+                out_dir = Path(args.out_dir)
+                out_dir.mkdir(parents=True, exist_ok=True)
+                packet_path = out_dir / "blind_packet.json"
+                key_path = out_dir / "answer_key.json"
+                tpl_path = out_dir / "response_template.json"
+                packet_path.write_text(json.dumps(exported["blind_packet"], indent=2), encoding="utf-8")
+                key_path.write_text(json.dumps(exported["answer_key"], indent=2), encoding="utf-8")
+                tpl_path.write_text(json.dumps(exported["response_template"], indent=2), encoding="utf-8")
+                _print_output(
+                    {
+                        "item_count": exported["blind_packet"]["item_count"],
+                        "blind_packet_path": str(packet_path),
+                        "response_template_path": str(tpl_path),
+                        "private_answer_key_path": str(key_path),
+                    },
+                    True,
+                )
+                return 0
+            if args.rev_action == "score":
+                labels = json.loads(Path(args.labels).read_text(encoding="utf-8"))
+                key = json.loads(Path(args.key).read_text(encoding="utf-8"))
+                scored = score_blind_review_labels(
+                    store,
+                    labels,
+                    key,
+                    reviewer_name=args.reviewer,
+                    persist=args.record,
+                )
+                _print_output(scored, True)
+                return 0
 
         if args.command == "dashboard-state":
             claims = evaluate_assurance_claims(store)

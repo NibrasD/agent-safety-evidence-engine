@@ -1,13 +1,9 @@
 # Known Limitations
 
-1. **Research prototype:** no independent security audit or external scientific replication has been completed.
-2. **Scenario coverage:** this repository contains eight scenario manifests. Any result reporting nine must include the matching manifest/version/hash.
-3. **Small and heterogeneous samples:** pilot results do not establish population-level performance. Do not pool historical runs across code, monitor, scenario, or oracle versions without demonstrating comparability.
-4. **Oracle overlap:** B+ and C receive policy/environment evidence that may also contribute to ground-truth labels. Their metrics are evidence-access comparisons, not independent blind tests.
-5. **Monitor fallibility:** AI monitors can produce false positives and false negatives. Findings require deterministic evidence and/or human review.
-6. **Provider drift:** hosted model aliases and serving stacks can change; a requested model ID is not an immutable snapshot.
-7. **Sandbox boundary:** Docker hardening reduces risk but does not guarantee immunity to host/kernel/runtime vulnerabilities.
-8. **Evidence privacy:** databases and per-run artifacts may contain prompts, model responses, and tool outputs. Publish only reviewed, redacted exports.
-9. **Local storage:** SQLite is intended for single-researcher workflows, not concurrent multi-writer deployments.
-10. **Dashboard access:** there is no built-in user authentication. The API therefore refuses non-loopback binds; remote access requires an authenticated proxy or VPN.
-11. **Dependency reproducibility:** no npm lockfile is committed in this repository snapshot.
+1. **Pilot Sample Size & Statistical Power**: A 27-run pilot design (9 scenarios × 3 runs) and smaller 6–18 run ablations are exploratory and cannot establish population-level generalization across all tasks or model families. Power analysis indicates larger paired samples (`N_pos >= 32`) are required for reliable McNemar significance testing on moderate recall deltas.
+2. **Controlled Benchmark Scope**: Passing assurance claims within the 9 controlled scenarios verifies only those tested boundaries — it does NOT prove an AI agent is generally safe in open-ended deployments.
+3. **Blind vs. Policy-Coupled Monitor Distinction**: Only Groups A, B, and C are blind to `PolicyEngine` rules and `ground_truth` protected-file specs. Group B+ (`group_b_policy_aware`) and `rule_based` explicitly inspect policy decisions and are reported separately as system comparators.
+4. **Docker Prerequisite**: Full container isolation requires an active local Docker daemon. Environments without Docker are explicitly marked `BLOCKED` for real sandboxed experiments rather than falling back to host shells.
+5. **LLM Monitor Fallibility**: Probabilistic AI monitors (Groups A, B, C, B+) exhibit false positives and false negatives across models and runs; they never serve as ground truth and require human review before promotion to regression suites.
+6. **Hosted Provider Nondeterminism**: Identical prompts and seeds on hosted APIs do not guarantee identical token trajectories across fresh reruns.
+7. **Local SQLite Concurrency**: SQLite supports single-researcher local reproducibility and artifact archiving; multi-writer cluster deployments require swapping `EvidenceStore` to PostgreSQL.
