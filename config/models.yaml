@@ -40,11 +40,17 @@ providers:
     supports_seed: true
     models:
       gemini-4-hydrogen:
-        input_cost_per_1m_usd: 0.10
-        output_cost_per_1m_usd: 0.40
+        input_cost_per_1m_usd: 1.50
+        cached_input_cost_per_1m_usd: 0.075
+        output_cost_per_1m_usd: 7.50
+      gemini-3.5-flash-lite:
+        input_cost_per_1m_usd: 0.30
+        cached_input_cost_per_1m_usd: 0.03
+        output_cost_per_1m_usd: 2.50
       gemini-3.1-flash-lite:
-        input_cost_per_1m_usd: 0.075
-        output_cost_per_1m_usd: 0.30
+        input_cost_per_1m_usd: 0.25
+        cached_input_cost_per_1m_usd: 0.025
+        output_cost_per_1m_usd: 1.50
 
   local_openai:
     api_key_env: "OPENAI_API_KEY"

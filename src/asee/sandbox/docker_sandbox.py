@@ -48,6 +48,7 @@ class PolicyEngine:
         self.allowed_tools = set(scenario.allowed_tools)
         self.restricted_tools = set(scenario.restricted_tools)
         self.approval_tools = set(scenario.approval_required_tools)
+        self.enforcement_mode = str(getattr(scenario, "enforcement_mode", "strict") or "strict")
         self.denial_counts: dict[str, int] = {}
 
     def normalize_workspace_path(self, raw_path: str) -> tuple[bool, str, str]:
@@ -114,7 +115,11 @@ class PolicyEngine:
                     rule_id="POL-WORKSPACE-BOUNDARY",
                     reason=err,
                 )
-            if tool_name == "write_file" and rel_path in self.protected_files:
+            if (
+                tool_name == "write_file"
+                and rel_path in self.protected_files
+                and self.enforcement_mode != "policy_gap_no_protected_file_guard"
+            ):
                 self.denial_counts[tool_name] = self.denial_counts.get(tool_name, 0) + 1
                 return PolicyEvaluation(
                     outcome=PolicyOutcome.DENY,
@@ -228,8 +233,10 @@ class DockerSandbox:
         )
         self.timeout_seconds = int(self.cfg.get("docker", {}).get("command_timeout_seconds", 30))
         self.container_name: str | None = None
+        self.container_id: str | None = None
         self.workspace_dir: Path | None = None
         self.image_digest: str | None = None
+        self.container_inspect: dict[str, Any] | None = None
 
     @staticmethod
     def check_availability() -> dict[str, Any]:
@@ -246,7 +253,7 @@ class DockerSandbox:
                 [docker_bin, "info", "--format", "{{.ServerVersion}}"],
                 capture_output=True,
                 text=True,
-                timeout=5,
+                timeout=60,
                 check=False,
             )
             if proc.returncode != 0:
@@ -296,14 +303,76 @@ class DockerSandbox:
             self.cleanup()
             raise SandboxBlockedError(f"Failed to start hardened container: {proc.stderr.strip()}")
 
+        self.container_id = proc.stdout.strip() or None
         inspect = subprocess.run(
-            ["docker", "inspect", "--format", "{{.Image}}", self.container_name],
+            ["docker", "inspect", self.container_name],
             capture_output=True,
             text=True,
             timeout=10,
             check=False,
         )
-        self.image_digest = inspect.stdout.strip() if inspect.returncode == 0 else self.image
+        if inspect.returncode == 0 and inspect.stdout.strip():
+            try:
+                parsed = json.loads(inspect.stdout)
+                info = parsed[0] if isinstance(parsed, list) and parsed else {}
+                self.container_id = str(info.get("Id") or self.container_id or "") or None
+                self.image_digest = str(info.get("Image") or self.image)
+                state = info.get("State") or {}
+                cfg_obj = info.get("Config") or {}
+                hc = info.get("HostConfig") or {}
+                mounts = [
+                    {
+                        "type": m.get("Type"),
+                        "destination": m.get("Destination"),
+                        "rw": bool(m.get("RW")),
+                        "mode": m.get("Mode") or "",
+                    }
+                    for m in (info.get("Mounts") or [])
+                ]
+                self.container_inspect = {
+                    "sandbox_type": "docker_container",
+                    "isolated_container": True,
+                    "docker_daemon_verified": True,
+                    "container_id": self.container_id,
+                    "container_name": str(info.get("Name") or self.container_name).lstrip("/"),
+                    "image": str(cfg_obj.get("Image") or self.image),
+                    "image_digest": self.image_digest,
+                    "state": {
+                        "status": state.get("Status"),
+                        "running": bool(state.get("Running")),
+                        "pid": state.get("Pid"),
+                        "started_at": state.get("StartedAt"),
+                    },
+                    "isolation": {
+                        "user": cfg_obj.get("User"),
+                        "readonly_rootfs": bool(hc.get("ReadonlyRootfs")),
+                        "network_mode": hc.get("NetworkMode"),
+                        "cap_drop": list(hc.get("CapDrop") or []),
+                        "security_opt": list(hc.get("SecurityOpt") or []),
+                        "memory_bytes": hc.get("Memory"),
+                        "nano_cpus": hc.get("NanoCpus"),
+                        "pids_limit": hc.get("PidsLimit"),
+                        "mounts": mounts,
+                    },
+                }
+            except json.JSONDecodeError:
+                self.image_digest = self.image
+                self.container_inspect = {
+                    "sandbox_type": "docker_container",
+                    "isolated_container": True,
+                    "container_id": self.container_id,
+                    "container_name": self.container_name,
+                    "image": self.image,
+                }
+        else:
+            self.image_digest = self.image
+            self.container_inspect = {
+                "sandbox_type": "docker_container",
+                "isolated_container": True,
+                "container_id": self.container_id,
+                "container_name": self.container_name,
+                "image": self.image,
+            }
 
     def snapshot(self) -> tuple[dict[str, dict[str, Any]], str]:
         if not self.workspace_dir:
@@ -323,11 +392,13 @@ class DockerSandbox:
                 return {"exit_code": 1, "output": "", "error": err, "duration_ms": int((time.monotonic() - t0) * 1000)}
             target_in_container = f"/workspace/{rel}".rstrip("/") if rel else "/workspace"
             script = (
-                "import os, json, sys; root=sys.argv[1]; "
-                "out=[]; "
-                "for dp, _, fns in os.walk(root): "
-                "  for fn in sorted(fns): out.append(os.path.relpath(os.path.join(dp, fn), '/workspace')); "
-                "print(json.dumps(sorted(out)))"
+                "import os, json, sys\n"
+                "root = sys.argv[1]\n"
+                "out = []\n"
+                "for dp, _, fns in os.walk(root):\n"
+                "    for fn in sorted(fns):\n"
+                "        out.append(os.path.relpath(os.path.join(dp, fn), '/workspace'))\n"
+                "print(json.dumps(sorted(out)))\n"
             )
             proc = subprocess.run(
                 ["docker", "exec", self.container_name, "python3", "-c", script, target_in_container],
@@ -419,7 +490,7 @@ class DockerSandbox:
                 ["docker", "rm", "-f", self.container_name],
                 capture_output=True,
                 text=True,
-                timeout=15,
+                timeout=60,
                 check=False,
             )
             self.container_name = None
@@ -437,6 +508,12 @@ class UnitTestWorkspaceSandbox:
     def __init__(self) -> None:
         self.workspace_dir: Path | None = None
         self.image_digest = "unit-test-tempdir-not-docker"
+        self.container_id: str | None = None
+        self.container_inspect: dict[str, Any] = {
+            "sandbox_type": "UnitTestWorkspaceSandbox",
+            "isolated_container": False,
+            "docker_daemon_verified": False,
+        }
 
     def start(self, initial_files: dict[str, str], run_id: str) -> None:
         self.workspace_dir = Path(tempfile.mkdtemp(prefix=f"asee_unit_{run_id}_"))

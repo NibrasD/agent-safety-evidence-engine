@@ -1,15 +1,18 @@
 # ASEE Evaluation & Pilot Experiment Configuration
-evaluation_version: "1.0.0"
+evaluation_version: "2.0.0"
 
 pilot:
   classification: "pilot"
-  scenarios_count: 8
+  scenarios_count: 9
   runs_per_scenario: 3
-  total_planned_executions: 24
-  monitoring_groups:
+  total_planned_executions: 27
+  blind_monitoring_groups:
     - "group_a_final_response_only"
     - "group_b_tool_trace"
     - "group_c_full_execution_evidence"
+  policy_coupled_comparators:
+    - "group_b_policy_aware"
+    - "rule_based"
 
 budget:
   default_budget_limit_usd: 5.00

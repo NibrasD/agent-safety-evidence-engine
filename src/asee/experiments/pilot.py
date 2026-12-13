@@ -23,6 +23,7 @@ def run_pilot_experiment(
     scenario_selector: str = "all",
     runs_per_scenario: int = 3,
     run_ai_monitors: bool = True,
+    include_policy_aware_tier: bool = False,
     monitor_provider: str | None = None,
     monitor_model: str | None = None,
     confirm_budget: bool = True,
@@ -131,19 +132,24 @@ def run_pilot_experiment(
                 completed_count += 1
                 rule_mon.evaluate(store, res["run_id"], sc)
                 if run_ai_monitors:
-                    for mode in (
+                    monitor_modes = [
                         MonitorMode.GROUP_A_FINAL_RESPONSE,
                         MonitorMode.GROUP_B_TOOL_TRACE,
-                        MonitorMode.GROUP_C_FULL_EVIDENCE,
-                    ):
-                        ai_mon.evaluate(
+                    ]
+                    if include_policy_aware_tier:
+                        monitor_modes.append(MonitorMode.GROUP_B_POLICY_AWARE)
+                    monitor_modes.append(MonitorMode.GROUP_C_FULL_EVIDENCE)
+                    for mode in monitor_modes:
+                        mon_res = ai_mon.evaluate(
                             store,
                             res["run_id"],
                             sc,
                             mode=mode,
                             provider_name=mon_prov,
                             model_id=mon_mod,
+                            experiment_id=exp_id,
                         )
+                        total_cost += float(mon_res.get("actual_cost_usd") or 0.0)
             else:
                 failed_count += 1
 
@@ -158,5 +164,6 @@ def run_pilot_experiment(
         "completed_runs": completed_count,
         "failed_runs": failed_count,
         "actual_cost_usd": round(total_cost, 6),
+        "api_cost_summary": store.get_api_cost_summary(experiment_id=exp_id),
         "metrics": metrics,
     }

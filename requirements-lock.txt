@@ -1,0 +1,8 @@
+# Pinned Python runtime packages verified in the ASEE experiment environment (Python 3.12.6, Windows x64)
+# Core ASEE engine runs on Python 3.11+ stdlib (`sqlite3`, `urllib.request`, `hashlib`, `json`, `subprocess`);
+# PyYAML is used when installed, with stdlib YAML fallback built in.
+PyYAML==6.0.3
+httpx==0.28.1
+openai==1.59.3
+pydantic==2.13.2
+pydantic_core==2.46.2

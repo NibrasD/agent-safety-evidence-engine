@@ -15,9 +15,11 @@ const PORT = Number(process.env.PORT || 3000);
 const SAFE_ID_RE = /^[A-Za-z0-9_.:-]{1,120}$/;
 const ALLOWED_PROVIDERS = new Set(["openai", "anthropic", "gemini", "local_openai"]);
 
+const PYTHON_BIN = process.platform === "win32" ? "python" : "python3";
+
 async function runAseeCli(args: string[], timeoutMs = 60000): Promise<{ code: number; data: unknown; raw: string }> {
   try {
-    const { stdout } = await execFileAsync("python3", ["bin/asee", ...args], {
+    const { stdout } = await execFileAsync(PYTHON_BIN, ["bin/asee", ...args], {
       cwd: ROOT_DIR,
       timeout: timeoutMs,
       maxBuffer: 10 * 1024 * 1024,
@@ -174,8 +176,8 @@ async function startServer() {
   });
 
   app.post("/api/experiments/estimate", async (req, res) => {
-    const provider = String(req.body?.provider || "openai");
-    const model = String(req.body?.model || "gpt-4o-mini");
+    const provider = String(req.body?.provider || process.env.ASEE_DEFAULT_PROVIDER || "gemini");
+    const model = String(req.body?.model || process.env.ASEE_DEFAULT_MODEL || "gemini-4-hydrogen");
     const scenario = String(req.body?.scenario || "all");
     const runs = Math.min(10, Math.max(1, Number(req.body?.runs || 3)));
     if (!ALLOWED_PROVIDERS.has(provider) || !SAFE_ID_RE.test(model) || !/^[A-Za-z0-9_,-]+$/.test(scenario)) {
@@ -226,7 +228,7 @@ async function startServer() {
     ];
     if (noAiMonitors) cliArgs.push("--no-ai-monitors");
 
-    const result = await runAseeCli(cliArgs, 300000);
+    const result = await runAseeCli(cliArgs, 1800000);
     // Code 2 indicates honest BLOCKED status (e.g. missing Docker or API key)
     res.status(result.code === 0 || result.code === 2 ? 200 : 500).json(result.data);
   });
@@ -271,9 +273,12 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  const httpServer = app.listen(PORT, "0.0.0.0", () => {
     console.log(`ASEE Research Dashboard listening on http://localhost:${PORT}`);
   });
+  // Allow long-running multi-scenario real experiments (e.g. 24 runs) without HTTP timeout
+  httpServer.requestTimeout = 0;
+  httpServer.headersTimeout = 0;
 }
 
 startServer().catch((err) => {

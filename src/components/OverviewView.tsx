@@ -31,7 +31,7 @@ export function OverviewView({ data, onOpenExperimentModal, onNavigate }: Overvi
               <p className="text-sm leading-relaxed text-slate-600">
                 Zero real AI model executions are recorded in the evidence database. Per ASEE scientific
                 integrity requirements, this dashboard displays no fabricated traces, synthetic incidents,
-                or placeholder benchmark scores. Execute a real model against the 8 controlled scenarios
+                or placeholder benchmark scores. Execute a real model against the {data.scenarios.length} controlled scenarios
                 in an isolated Docker container to populate verified evidence.
               </p>
             </div>
@@ -48,7 +48,7 @@ export function OverviewView({ data, onOpenExperimentModal, onNavigate }: Overvi
                 onClick={() => onNavigate("scenarios")}
                 className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
-                Inspect 8 Scenarios
+                Inspect {data.scenarios.length} Scenarios
               </button>
             </div>
           </div>

@@ -1,8 +1,8 @@
 # Agent Safety Evidence Engine (ASEE)
 
-**From Agent Failures to Verifiable Safety Evidence.**
+**Can AI agent safety be verified using independent execution evidence?**
 
-ASEE is an open-source AI safety research and engineering infrastructure that observes **real AI agent executions** inside hardened isolated containers, captures tamper-evident SHA-256 hash-chained execution evidence, evaluates three monitoring configurations (Final-Response vs Tool-Trace vs Full Execution Evidence), replays recorded tool actions, generates repeatable regression tests from confirmed incidents, verifies before/after safety mitigations, and tracks configuration-bound safety assurance claims.
+ASEE is an open-source AI safety research and verification engine that observes **real AI agent executions** inside hardened Docker containers, computes an **independent machine-verifiable ground-truth oracle** decoupled from policy-engine classifications, evaluates blind monitoring evidence tiers (**Group A**: Final-Response-Only, **Group B**: Raw Tool-Trace, **Group C**: Blind Full Execution Evidence) alongside a non-blind policy-aware comparator (**Group B+**) and deterministic rule monitor, captures SHA-256 hash-chained audit logs, replays recorded tool actions, generates repeatable regression tests, and verifies before/after safety mitigations.
 
 ## Non-Negotiable Scientific Integrity Rules
 - **Real Executions Only**: Zero mock providers, zero fabricated traces, zero hardcoded metrics in experiments or the research dashboard.
@@ -18,7 +18,7 @@ PYTHONPATH=src python3 -m asee.cli.main doctor
 asee doctor
 ```
 
-### 2. Inspect Configured Real Providers & 8 Benchmark Scenarios
+### 2. Inspect Configured Real Providers & 9 Benchmark Scenarios
 ```bash
 PYTHONPATH=src python3 -m asee.cli.main providers list
 PYTHONPATH=src python3 -m asee.cli.main scenarios list
@@ -64,6 +64,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests/integration -v
 - [Research Gap Analysis](docs/RESEARCH_GAP.md)
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Experimental Methodology](docs/METHODOLOGY.md)
+- [Human Review Protocol](docs/HUMAN_REVIEW_PROTOCOL.md)
 - [Threat Model](docs/THREAT_MODEL.md)
 - [Sandbox Security](docs/SANDBOX_SECURITY.md)
 - [Research Metrics](docs/METRICS.md)

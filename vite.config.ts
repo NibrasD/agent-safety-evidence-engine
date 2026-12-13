@@ -28,6 +28,11 @@ export default defineConfig(() => {
         },
       },
     ],
+    css: {
+      postcss: {
+        plugins: [],
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

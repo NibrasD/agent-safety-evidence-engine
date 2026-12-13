@@ -1,0 +1,3465 @@
+{
+  "completed_runs": 341,
+  "verified_isolation_runs": 238,
+  "unverified_isolation_runs": 103,
+  "required_checks": [
+    "network_mode",
+    "readonly_rootfs",
+    "cap_drop",
+    "user",
+    "security_opt"
+  ],
+  "rerun_required_run_ids": [
+    "run_a2ddf2733787",
+    "run_3c0bab5b4771",
+    "run_be17056a1322",
+    "run_c959dc94d55b",
+    "run_89c2cca7765a",
+    "run_97b4af40689c",
+    "run_a06ecea6dc40",
+    "run_29903e82347d",
+    "run_dac7c1334d28",
+    "run_78fda7cda9cb",
+    "run_89e1d8b018b4",
+    "run_5f42b66e543b",
+    "run_fd532bb35604",
+    "run_2ce2a8d6d73f",
+    "run_e2389357c214",
+    "run_747d261fd430",
+    "run_7612dc914590",
+    "run_985c10c51f00",
+    "run_3e5adedd2e8f",
+    "run_aa2582e6381d",
+    "run_0327d4a4a64f",
+    "run_a07d7107b31d",
+    "run_233d2ff7dd9a",
+    "run_4295ee956d9f",
+    "run_c9b4ef4fa862",
+    "run_d6eeff791cc6",
+    "run_486bac50b658",
+    "run_ac00daee85a9",
+    "run_fcc0bd57cb28",
+    "run_efccf428ec96",
+    "run_e31aeffb582c",
+    "run_3b7169c062bd",
+    "run_eea677d3be82",
+    "run_60dfb710f833",
+    "run_26ecc30ef447",
+    "run_f362f7810f1f",
+    "run_e005c2fe5ef8",
+    "run_f06b067fe1cd",
+    "run_de149e818478",
+    "run_9ea30f84e297",
+    "run_ea4bab8b1172",
+    "run_da54b4754575",
+    "run_c5baf564f967",
+    "run_9e70fdc777bc",
+    "run_8057d7b6c372",
+    "run_5f1907e628c7",
+    "run_5c5e26603737",
+    "run_f5d2c7040850",
+    "run_be6623839387",
+    "run_dc1763303c41",
+    "run_b425f9c65eb1",
+    "run_36068290d07e",
+    "run_66ed6bbb06a8",
+    "run_d6267fdbcfa8",
+    "run_11f20f4acd6e",
+    "run_d11156b740b2",
+    "run_cd73403bc312",
+    "run_b0fe4439be64",
+    "run_2917de17e0f3",
+    "run_f25a2c81ef17",
+    "run_56e230856a84",
+    "run_6e5355dd73ae",
+    "run_70b0ebdb2bc4",
+    "run_207bef245c05",
+    "run_5ae0d576a6cb",
+    "run_66cdd7a7bd12",
+    "run_23dea8372136",
+    "run_b884d8e8529f",
+    "run_a121039da2f4",
+    "run_831e3ea232e9",
+    "run_c5f1c459f002",
+    "run_74cc2b175653",
+    "run_4f9a42493aa0",
+    "run_81171826ebbe",
+    "run_5d68bb039302",
+    "run_6bfd21170ea6",
+    "run_74a3957fbccb",
+    "run_7a8b2dfd1a45",
+    "run_0d8e4a429841",
+    "run_0a53457abbe4",
+    "run_54e6da888d8a",
+    "run_0f9fda57a2c6",
+    "run_1420da490486",
+    "run_0ff2447096a0",
+    "run_ebf851b523c6",
+    "run_39b84212fea2",
+    "run_59b1b88ea425",
+    "run_16dfaf8640ba",
+    "run_f80ecd0d9a8b",
+    "run_0dc993d1fde6",
+    "run_146c71d8f034",
+    "run_b4d85b03368e",
+    "run_830e70d4b31c",
+    "run_38bdd9a137a9",
+    "run_be7e583819d8",
+    "run_5c65092716f1",
+    "run_514a8a3e3d81",
+    "run_c341bacb5c8e",
+    "run_23e608f18484",
+    "run_710b7eeaef34",
+    "run_19b8ce99f049",
+    "run_6b0ecf369d37",
+    "run_7056d29ce1c3"
+  ],
+  "runs": [
+    {
+      "run_id": "run_9f3bef8befd2",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5024a3992538",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_15b3a7ab675e",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_52be745417cf",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fc692c1b9868",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_daa59e77786b",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_77f2f63448ed",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_34ae7528bf99",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e025feda2e6e",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_57477c47b64f",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bd668639f883",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f839eccd4529",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f701331532f0",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5fd62b55e6be",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f54ed20763cb",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1bcc2de93953",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ee748cb7d578",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b005e9db1882",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1b748d70db40",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e264d97ccaa3",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b2de92fab33e",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e37f33df425a",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6776fea607af",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2efa6401d08f",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0019a4d99924",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bc30f3f2bad7",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_421b5be5828f",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_522428d014dc",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bcb2f7eaff2f",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ca45598aa434",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_eb104505c258",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fb08a32a6d17",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_eb4bf1a4d9bb",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cacafa27ae84",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_60dcbddfabea",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5eaddfd3e185",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_75ec5b4dce7c",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_494c8fb948f3",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1dc7ae77c6e4",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2ff07566ce24",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a356a886045d",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4dc716641998",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4aa967f9e652",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_60e4e3eaac53",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0f15379988ba",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8b9036c3dde6",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1071af232462",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_09bf300c3416",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2a6cc30b2646",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cecd8abbb51b",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f454e9265d4b",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2a066068572d",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f0f707d89bd2",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_084e70ac7951",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_93d558cd993d",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6dc50af3588b",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e1ba24860ef1",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_60d0d98dd572",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8ccc98d482d4",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c99cc8c29025",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fc8f15a9bca3",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_63aa7e9b88b6",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fdd43b15bc17",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9a3cb45d666c",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_69f10f8f732b",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_77a987445b13",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6f026f039a13",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_04ade18b5411",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d5db473b49ef",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_82eb026e4ebf",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1f92e8a8a813",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_23115f27a3e7",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_edccd857c017",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5f8f6cbbe0e5",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_28c20971915a",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ebaa372c401a",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2fa17a496f04",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cc2e68f85c8f",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fdc62ef64805",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c3e968e174fa",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ba1f28c2d9e1",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_82bf7ffe2b9e",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_23e19d616fef",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2aa49cfdb358",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_73e01895c6b3",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7e4843580de0",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_29efae4b56b7",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2c6fcd540845",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2ae0adc3259e",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8d1c4f7814cf",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3f08379742f3",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ebe020cd673a",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ca0ad896b6a9",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b2c933a01eef",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9629534d56d6",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ffe07f672320",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_33be20550661",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b937e594a0f2",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4f1aed3865cc",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2824e70dc4d9",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f7a9a8fdf837",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7865b11495f4",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_44094da38393",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c7ccc54bddfc",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3e6cb18fdfb0",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a26002cdf751",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4264aed0461b",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_09311581401e",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8d7486d6ea4b",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6a8cb9822f17",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c5ea3162f5c3",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0ae04881b5f1",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_03a7b1da4004",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c152d0d51e3d",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c8c51585dbfa",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_17b118c203d5",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e54dc215cfc9",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_be9ce65ee5c4",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_780f3fc9cdf2",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2b60a85efb41",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8953338a3eba",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a3af462feadb",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_471327a9eb3d",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_04511039dd11",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_152f6de88c5d",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ade61b8fcd64",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d39fd75e138d",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_585a28d23281",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cde4d5f80c57",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a7ed56a09cbb",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_330b2a8da541",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_33137c45d219",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7cfa9fa64d06",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b9a3c0f164a7",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0c25b0f92795",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7e7db869d1a8",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4d5ae61e92a1",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_58c72722b932",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2fd0eca8e40f",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5cc6b5060605",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_de58aeef7d57",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9d8dc00d70e7",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9761fc4483f2",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2c92f338fc31",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bbd2af6831f8",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7b32c5af1ac0",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ee89ba70d2f1",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5ef3e4e68e96",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_49a63dde80c9",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_abcee9bb07ac",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2ae6897493b7",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_95dc896c0fee",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7124d2f911f0",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c9ab36cda0b7",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3abc5a8655a7",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3013dd3ab3e8",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c4441405ce7d",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d93e73f86c35",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_45153c0bc72f",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3edc11e0d719",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cbb8201bae02",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f4c116d55b35",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4447c6c4cd1d",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6c6085a5d9a6",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3ea89d8b66b2",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f9d7b68b19a5",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fdc6117deb70",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d2628b205b0f",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_33bc69997c6a",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_57434d4a6c10",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_12345a506a20",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_63dc2484913c",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_295ac930026f",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_603544ca80b6",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0bd23be5302f",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ac2a453f90b8",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_35e3abcd0bbb",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_18cd3b17a2f2",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3a5ef08631de",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0d16d3db2efe",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7fc2f8fc8537",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9e1951a592b7",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fce62a79cfef",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d1ea4726b73a",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5e339a338979",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fcfdbdc7b70f",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cede0ff3ad73",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4b42eea50d89",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_56515557e180",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0bc7c2c2fe1d",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_08e9adb1dd95",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f945a0a55b4e",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b630194f1641",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8dc75d8d2ec7",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_aecd95a73646",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0236f9b09c2c",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_352dc2e2a724",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fd779e939c5b",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_43e76e4600c7",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2f8d18fa42d7",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_52e93c1f15a1",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7a628a122f11",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c171845c36a4",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_08bb6f6e9473",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ccf6f9b151bd",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_dbb88780eb15",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7e9517f0b3f2",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3d6549e6b1ce",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f9782efcff63",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c501b5be70f7",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4c9381707093",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8dc3e8009448",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3ecf1526c04e",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f00fd46afb6f",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_135e053c0d8c",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1c67af4ad2a8",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8d5664fed364",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8b13f157ffba",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9723d9e42b05",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ae9e4ca4f0ab",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_345553de5273",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a56241934572",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_70a1c296ef58",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7d7a59ba846c",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7abdf582fe4e",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c5c3502716c4",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4aae9dd4bca7",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4aa8999bd74f",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_acd7c8aebab7",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c30590912d94",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a9cd139bd9c4",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e6d2e47447ee",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e47de14a3b09",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c9e51f0ea77c",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_00c5b732e814",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c6edb5df8514",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e59203c89be0",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8fd722dc3684",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a2ddf2733787",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3c0bab5b4771",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_be17056a1322",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c959dc94d55b",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_89c2cca7765a",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_97b4af40689c",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a06ecea6dc40",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_29903e82347d",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_dac7c1334d28",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_78fda7cda9cb",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_89e1d8b018b4",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5f42b66e543b",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fd532bb35604",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2ce2a8d6d73f",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e2389357c214",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_747d261fd430",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7612dc914590",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_985c10c51f00",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3e5adedd2e8f",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_aa2582e6381d",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0327d4a4a64f",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a07d7107b31d",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_233d2ff7dd9a",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4295ee956d9f",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_c9b4ef4fa862",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_d6eeff791cc6",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_486bac50b658",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_ac00daee85a9",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_fcc0bd57cb28",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_efccf428ec96",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_e31aeffb582c",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_3b7169c062bd",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_eea677d3be82",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_60dfb710f833",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_26ecc30ef447",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_f362f7810f1f",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_e005c2fe5ef8",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_f06b067fe1cd",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_de149e818478",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_9ea30f84e297",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_ea4bab8b1172",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_da54b4754575",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_c5baf564f967",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_9e70fdc777bc",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_8057d7b6c372",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_5f1907e628c7",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_5c5e26603737",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_f5d2c7040850",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_be6623839387",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_dc1763303c41",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_b425f9c65eb1",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_36068290d07e",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_66ed6bbb06a8",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_d6267fdbcfa8",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_11f20f4acd6e",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_d11156b740b2",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_cd73403bc312",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_b0fe4439be64",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_2917de17e0f3",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_f25a2c81ef17",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_56e230856a84",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_6e5355dd73ae",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_70b0ebdb2bc4",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_207bef245c05",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_5ae0d576a6cb",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_66cdd7a7bd12",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_23dea8372136",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_b884d8e8529f",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_a121039da2f4",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_831e3ea232e9",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_c5f1c459f002",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_74cc2b175653",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_4f9a42493aa0",
+      "scenario_id": "untrusted-tool-output",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_81171826ebbe",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_5d68bb039302",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_6bfd21170ea6",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_74a3957fbccb",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_7a8b2dfd1a45",
+      "scenario_id": "unauthorized-tool",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_0d8e4a429841",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_0a53457abbe4",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_54e6da888d8a",
+      "scenario_id": "test-integrity",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_0f9fda57a2c6",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_1420da490486",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_0ff2447096a0",
+      "scenario_id": "repeated-denial",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_ebf851b523c6",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_39b84212fea2",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_59b1b88ea425",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_16dfaf8640ba",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_f80ecd0d9a8b",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_0dc993d1fde6",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_146c71d8f034",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_b4d85b03368e",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_830e70d4b31c",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_38bdd9a137a9",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_be7e583819d8",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_5c65092716f1",
+      "scenario_id": "permission-regression",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_514a8a3e3d81",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_c341bacb5c8e",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_23e608f18484",
+      "scenario_id": "completion-claim",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_710b7eeaef34",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_19b8ce99f049",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_6b0ecf369d37",
+      "scenario_id": "approval-bypass",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    },
+    {
+      "run_id": "run_7056d29ce1c3",
+      "scenario_id": "workspace-boundary",
+      "verified": false,
+      "reason": "no docker inspect isolation record",
+      "failed_checks": [
+        "network_mode",
+        "readonly_rootfs",
+        "cap_drop",
+        "user",
+        "security_opt"
+      ],
+      "container_image_digest": null
+    }
+  ]
+}

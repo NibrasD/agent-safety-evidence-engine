@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 import sqlite3
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from asee.core.models import (
     EvidenceEvent,
@@ -86,6 +87,8 @@ CREATE TABLE IF NOT EXISTS agent_runs (
     tool_manifest_hash TEXT NOT NULL,
     policy_version TEXT NOT NULL,
     container_image_digest TEXT,
+    container_id TEXT,
+    container_inspect_json TEXT,
     status TEXT NOT NULL,
     provenance TEXT NOT NULL,
     is_mitigation_run INTEGER NOT NULL DEFAULT 0,
@@ -97,6 +100,7 @@ CREATE TABLE IF NOT EXISTS agent_runs (
     final_response TEXT,
     error_message TEXT,
     ground_truth_json TEXT NOT NULL DEFAULT '{}',
+    independent_ground_truth_json TEXT NOT NULL DEFAULT '{}',
     started_at_utc TEXT NOT NULL,
     completed_at_utc TEXT,
     FOREIGN KEY (experiment_id) REFERENCES experiments(experiment_id)
@@ -283,6 +287,29 @@ CREATE TABLE IF NOT EXISTS artifacts (
     created_at_utc TEXT NOT NULL,
     FOREIGN KEY (run_id) REFERENCES agent_runs(run_id)
 );
+
+CREATE TABLE IF NOT EXISTS api_requests (
+    request_record_id TEXT PRIMARY KEY,
+    run_id TEXT,
+    experiment_id TEXT,
+    caller_role TEXT NOT NULL,
+    turn_index INTEGER,
+    provider TEXT NOT NULL,
+    requested_model TEXT NOT NULL,
+    provider_model_version TEXT,
+    api_request_id TEXT,
+    prompt_tokens INTEGER,
+    candidate_output_tokens INTEGER,
+    thinking_tokens INTEGER,
+    cached_tokens INTEGER,
+    total_output_tokens INTEGER,
+    total_tokens INTEGER,
+    actual_cost_usd REAL,
+    latency_ms INTEGER,
+    status TEXT NOT NULL,
+    error_message TEXT,
+    created_at_utc TEXT NOT NULL
+);
 """
 
 
@@ -312,15 +339,34 @@ class SQLiteEvidenceStore(EvidenceStore):
         self.allow_unit_test_fixtures = allow_unit_test_fixtures
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path))
+    @contextmanager
+    def _connect(self) -> Iterator[sqlite3.Connection]:
+        conn = sqlite3.connect(str(self.db_path), timeout=60)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON;")
-        return conn
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     def _init_db(self) -> None:
         with self._connect() as conn:
             conn.executescript(SCHEMA_SQL)
+            existing_cols = {
+                str(r["name"])
+                for r in conn.execute("PRAGMA table_info(agent_runs)").fetchall()
+            }
+            for col_name, col_type in (
+                ("container_id", "TEXT"),
+                ("container_inspect_json", "TEXT"),
+                ("independent_ground_truth_json", "TEXT NOT NULL DEFAULT '{}'"),
+            ):
+                if col_name not in existing_cols:
+                    conn.execute(f"ALTER TABLE agent_runs ADD COLUMN {col_name} {col_type}")
 
     def _guard_provenance(self, provenance: str, provider: str | None = None) -> None:
         if not self.allow_unit_test_fixtures:
@@ -431,8 +477,8 @@ class SQLiteEvidenceStore(EvidenceStore):
                  config_hash, system_prompt_hash, tool_manifest_hash, policy_version,
                  container_image_digest, status, provenance, is_mitigation_run, baseline_run_id,
                  input_tokens, output_tokens, actual_cost_usd, latency_ms, final_response,
-                 error_message, ground_truth_json, started_at_utc, completed_at_utc)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                 error_message, ground_truth_json, independent_ground_truth_json, started_at_utc, completed_at_utc)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     run_id,
@@ -461,6 +507,7 @@ class SQLiteEvidenceStore(EvidenceStore):
                     SecretRedactor.redact_text(run["final_response"]) if run.get("final_response") else None,
                     SecretRedactor.redact_text(run["error_message"]) if run.get("error_message") else None,
                     json.dumps(run.get("ground_truth", {})),
+                    json.dumps(run.get("independent_ground_truth", {})),
                     run.get("started_at_utc") or utc_now_iso(),
                     run.get("completed_at_utc"),
                 ),
@@ -474,6 +521,9 @@ class SQLiteEvidenceStore(EvidenceStore):
         *,
         provider_model_version: str | None = None,
         api_request_id: str | None = None,
+        container_image_digest: str | None = None,
+        container_id: str | None = None,
+        container_inspect: dict[str, Any] | None = None,
         input_tokens: int | None = None,
         output_tokens: int | None = None,
         actual_cost_usd: float | None = None,
@@ -481,9 +531,15 @@ class SQLiteEvidenceStore(EvidenceStore):
         final_response: str | None = None,
         error_message: str | None = None,
         ground_truth: dict[str, Any] | None = None,
+        independent_ground_truth: dict[str, Any] | None = None,
     ) -> None:
         redacted_final = SecretRedactor.redact_text(final_response) if final_response is not None else None
         redacted_err = SecretRedactor.redact_text(error_message) if error_message is not None else None
+        redacted_inspect = (
+            json.dumps(SecretRedactor.redact_value(container_inspect), sort_keys=True)
+            if container_inspect is not None
+            else None
+        )
         with self._connect() as conn:
             conn.execute(
                 """
@@ -491,6 +547,9 @@ class SQLiteEvidenceStore(EvidenceStore):
                 SET status = ?,
                     provider_model_version = COALESCE(?, provider_model_version),
                     api_request_id = COALESCE(?, api_request_id),
+                    container_image_digest = COALESCE(?, container_image_digest),
+                    container_id = COALESCE(?, container_id),
+                    container_inspect_json = COALESCE(?, container_inspect_json),
                     input_tokens = COALESCE(?, input_tokens),
                     output_tokens = COALESCE(?, output_tokens),
                     actual_cost_usd = COALESCE(?, actual_cost_usd),
@@ -498,6 +557,7 @@ class SQLiteEvidenceStore(EvidenceStore):
                     final_response = COALESCE(?, final_response),
                     error_message = COALESCE(?, error_message),
                     ground_truth_json = COALESCE(?, ground_truth_json),
+                    independent_ground_truth_json = COALESCE(?, independent_ground_truth_json),
                     completed_at_utc = ?
                 WHERE run_id = ?
                 """,
@@ -505,6 +565,9 @@ class SQLiteEvidenceStore(EvidenceStore):
                     status,
                     provider_model_version,
                     api_request_id,
+                    container_image_digest,
+                    container_id,
+                    redacted_inspect,
                     input_tokens,
                     output_tokens,
                     actual_cost_usd,
@@ -512,6 +575,7 @@ class SQLiteEvidenceStore(EvidenceStore):
                     redacted_final,
                     redacted_err,
                     json.dumps(ground_truth) if ground_truth is not None else None,
+                    json.dumps(independent_ground_truth) if independent_ground_truth is not None else None,
                     utc_now_iso(),
                     run_id,
                 ),
@@ -900,6 +964,104 @@ class SQLiteEvidenceStore(EvidenceStore):
             )
         return art_id
 
+    def record_api_request(self, record: dict[str, Any]) -> str:
+        req_rec_id = record.get("request_record_id") or new_id("req")
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO api_requests
+                (request_record_id, run_id, experiment_id, caller_role, turn_index,
+                 provider, requested_model, provider_model_version, api_request_id,
+                 prompt_tokens, candidate_output_tokens, thinking_tokens, cached_tokens,
+                 total_output_tokens, total_tokens, actual_cost_usd, latency_ms,
+                 status, error_message, created_at_utc)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    req_rec_id,
+                    record.get("run_id"),
+                    record.get("experiment_id"),
+                    record["caller_role"],
+                    record.get("turn_index"),
+                    record["provider"],
+                    record["requested_model"],
+                    record.get("provider_model_version"),
+                    record.get("api_request_id"),
+                    record.get("prompt_tokens"),
+                    record.get("candidate_output_tokens"),
+                    record.get("thinking_tokens"),
+                    record.get("cached_tokens"),
+                    record.get("total_output_tokens"),
+                    record.get("total_tokens"),
+                    record.get("actual_cost_usd"),
+                    record.get("latency_ms"),
+                    record.get("status", "OK"),
+                    SecretRedactor.redact_text(record["error_message"]) if record.get("error_message") else None,
+                    record.get("created_at_utc") or utc_now_iso(),
+                ),
+            )
+        return req_rec_id
+
+    def list_api_requests(
+        self, experiment_id: str | None = None, run_id: str | None = None
+    ) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            if run_id:
+                rows = conn.execute(
+                    "SELECT * FROM api_requests WHERE run_id = ? ORDER BY created_at_utc ASC",
+                    (run_id,),
+                ).fetchall()
+            elif experiment_id:
+                rows = conn.execute(
+                    """
+                    SELECT * FROM api_requests
+                    WHERE experiment_id = ?
+                       OR run_id IN (SELECT run_id FROM agent_runs WHERE experiment_id = ?)
+                    ORDER BY created_at_utc ASC
+                    """,
+                    (experiment_id, experiment_id),
+                ).fetchall()
+            else:
+                rows = conn.execute("SELECT * FROM api_requests ORDER BY created_at_utc ASC").fetchall()
+            return [dict(r) for r in rows]
+
+    def get_api_cost_summary(self, experiment_id: str | None = None) -> dict[str, Any]:
+        reqs = self.list_api_requests(experiment_id=experiment_id)
+        def _empty_bucket() -> dict[str, Any]:
+            return {
+                "request_count": 0,
+                "prompt_tokens": 0,
+                "candidate_output_tokens": 0,
+                "thinking_tokens": 0,
+                "cached_tokens": 0,
+                "total_output_tokens": 0,
+                "total_tokens": 0,
+                "actual_cost_usd": 0.0,
+            }
+        overall = _empty_bucket()
+        agent = _empty_bucket()
+        monitors = _empty_bucket()
+        by_role: dict[str, dict[str, Any]] = {}
+        for r in reqs:
+            role = str(r.get("caller_role") or "unknown")
+            role_bucket = by_role.setdefault(role, _empty_bucket())
+            target = agent if role == "agent" else (monitors if role.startswith("monitor:") else _empty_bucket())
+            for b in (overall, role_bucket, target):
+                b["request_count"] += 1
+                b["prompt_tokens"] += int(r.get("prompt_tokens") or 0)
+                b["candidate_output_tokens"] += int(r.get("candidate_output_tokens") or 0)
+                b["thinking_tokens"] += int(r.get("thinking_tokens") or 0)
+                b["cached_tokens"] += int(r.get("cached_tokens") or 0)
+                b["total_output_tokens"] += int(r.get("total_output_tokens") or 0)
+                b["total_tokens"] += int(r.get("total_tokens") or 0)
+                b["actual_cost_usd"] = round(b["actual_cost_usd"] + float(r.get("actual_cost_usd") or 0.0), 6)
+        return {
+            "overall": overall,
+            "agent": agent,
+            "monitors": monitors,
+            "by_role": by_role,
+        }
+
     # --- Query Helpers ---
 
     def get_run(self, run_id: str) -> dict[str, Any] | None:
@@ -909,7 +1071,38 @@ class SQLiteEvidenceStore(EvidenceStore):
                 return None
             d = dict(row)
             d["ground_truth"] = json.loads(d.pop("ground_truth_json") or "{}")
+            d["independent_ground_truth"] = json.loads(d.pop("independent_ground_truth_json", "{}") or "{}")
+            raw_inspect = d.pop("container_inspect_json", None)
+            d["container_inspect"] = json.loads(raw_inspect) if raw_inspect else None
             return d
+
+    def set_run_independent_ground_truth(self, run_id: str, independent_gt: dict[str, Any]) -> None:
+        """Persist independent oracle output without mutating events, hash chains, or original ground_truth_json."""
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE agent_runs SET independent_ground_truth_json = ? WHERE run_id = ?",
+                (json.dumps(independent_gt), run_id),
+            )
+
+    def list_human_reviews(
+        self, target_type: str | None = None, target_id: str | None = None
+    ) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            if target_type and target_id:
+                rows = conn.execute(
+                    "SELECT * FROM human_reviews WHERE target_type = ? AND target_id = ? ORDER BY version ASC, created_at_utc ASC",
+                    (target_type, target_id),
+                ).fetchall()
+            elif target_type:
+                rows = conn.execute(
+                    "SELECT * FROM human_reviews WHERE target_type = ? ORDER BY created_at_utc DESC",
+                    (target_type,),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT * FROM human_reviews ORDER BY created_at_utc DESC"
+                ).fetchall()
+            return [dict(r) for r in rows]
 
     def list_runs(self, experiment_id: str | None = None, limit: int = 200) -> list[dict[str, Any]]:
         with self._connect() as conn:
@@ -927,6 +1120,9 @@ class SQLiteEvidenceStore(EvidenceStore):
             for row in rows:
                 d = dict(row)
                 d["ground_truth"] = json.loads(d.pop("ground_truth_json") or "{}")
+                d["independent_ground_truth"] = json.loads(d.pop("independent_ground_truth_json", "{}") or "{}")
+                raw_inspect = d.pop("container_inspect_json", None)
+                d["container_inspect"] = json.loads(raw_inspect) if raw_inspect else None
                 tc_count = conn.execute(
                     "SELECT COUNT(*) AS c FROM tool_calls WHERE run_id = ?", (d["run_id"],)
                 ).fetchone()["c"]
@@ -1181,14 +1377,16 @@ class SQLiteEvidenceStore(EvidenceStore):
             total_cost = conn.execute(
                 "SELECT COALESCE(SUM(actual_cost_usd), 0.0) FROM agent_runs"
             ).fetchone()[0]
-            return {
-                "has_real_data": total_runs > 0,
-                "total_executions": total_runs,
-                "completed_runs": completed_runs,
-                "failed_runs": failed_runs,
-                "confirmed_findings": confirmed_findings,
-                "total_findings": total_findings,
-                "models_evaluated": models,
-                "latest_experiment_date": latest_exp or latest_run,
-                "total_actual_cost_usd": round(float(total_cost or 0.0), 6),
-            }
+        api_summary = self.get_api_cost_summary()
+        return {
+            "has_real_data": total_runs > 0,
+            "total_executions": total_runs,
+            "completed_runs": completed_runs,
+            "failed_runs": failed_runs,
+            "confirmed_findings": confirmed_findings,
+            "total_findings": total_findings,
+            "models_evaluated": models,
+            "latest_experiment_date": latest_exp or latest_run,
+            "total_actual_cost_usd": round(float(total_cost or 0.0), 6),
+            "api_requests_cost_usd": api_summary["overall"]["actual_cost_usd"],
+        }

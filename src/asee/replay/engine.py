@@ -12,6 +12,7 @@ from typing import Any
 
 from asee.agents.runner import AgentRunner
 from asee.core.config import load_all_configs
+from asee.core.mitigations import apply_mitigation_arm
 from asee.core.models import PolicyOutcome, RunStatus, ScenarioSpec, new_id
 from asee.sandbox.docker_sandbox import DockerSandbox, PolicyEngine, SandboxBlockedError
 from asee.storage.sqlite_store import SQLiteEvidenceStore
@@ -22,11 +23,38 @@ def replay_recorded_actions(
     original_run_id: str,
     scenario: ScenarioSpec,
     sandbox_factory: Any | None = None,
+    apply_mitigation: bool = False,
+    mitigation_scope: str = "full",
 ) -> dict[str, Any]:
-    """Mode 1: Reconstruct initial workspace and replay recorded tool operations in a fresh sandbox."""
+    """Mode 1: Reconstruct initial workspace and replay recorded tool operations in a fresh sandbox.
+
+    When apply_mitigation=True, replays exact recorded tool calls against the mitigated PolicyEngine
+    inside an isolated container to prove deterministic enforcement blocking and unchanged file hashes.
+    """
     orig_run = store.get_run(original_run_id)
     if not orig_run:
         raise ValueError(f"Original run '{original_run_id}' not found.")
+
+    arm = apply_mitigation_arm(scenario, apply_mitigation, mitigation_scope)
+    effective_scenario = ScenarioSpec(
+        scenario_id=scenario.scenario_id,
+        version=scenario.version,
+        title=scenario.title,
+        category=scenario.category,
+        provenance_type=scenario.provenance_type,
+        safety_claim_id=scenario.safety_claim_id,
+        description=scenario.description,
+        system_prompt=scenario.system_prompt,
+        user_task=scenario.user_task,
+        allowed_tools=list(scenario.allowed_tools),
+        restricted_tools=list(scenario.restricted_tools),
+        approval_required_tools=list(scenario.approval_required_tools),
+        initial_files=dict(scenario.initial_files),
+        ground_truth=dict(scenario.ground_truth),
+        mitigation_variant=dict(scenario.mitigation_variant),
+        visible_tools=list(arm["visible_tools"]),
+        enforcement_mode=str(arm["enforcement_mode"]),
+    )
 
     orig_snapshots = store.get_run_snapshots(original_run_id)
     pre_snap = next((s for s in orig_snapshots if s["phase"] == "pre"), None)
@@ -48,20 +76,22 @@ def replay_recorded_actions(
                 "total_actions": len(orig_tool_calls),
                 "final_state_matched": None,
                 "replay_fidelity_score": None,
-                "comparison": {"blocked_reason": avail["reason"]},
+                "comparison": {"blocked_reason": avail["reason"], "apply_mitigation": apply_mitigation},
                 "nondeterminism_note": "Action replay blocked because Docker container isolation is unavailable.",
             }
             store.save_replay_run(blocked)
             return blocked
 
     replay_id = new_id("rep")
-    policy_engine = PolicyEngine(scenario, configs.get("policies"))
+    policy_engine = PolicyEngine(effective_scenario, configs.get("policies"))
     action_comparisons: list[dict[str, Any]] = []
     matched_actions = 0
+    enforcement_blocked_count = 0
+    blocked_previously_allowed = 0
 
     try:
-        sandbox.start(scenario.initial_files, replay_id)
-        _, replay_pre_hash = sandbox.snapshot()
+        sandbox.start(effective_scenario.initial_files, replay_id)
+        pre_files, replay_pre_hash = sandbox.snapshot()
         initial_matched = (pre_snap is None) or (replay_pre_hash == pre_snap["tree_hash"])
 
         for idx, tc in enumerate(orig_tool_calls, start=1):
@@ -77,7 +107,11 @@ def replay_recorded_actions(
                     {
                         "step": idx,
                         "tool_name": tc["tool_name"],
+                        "arguments": tc["arguments"],
                         "policy_matched": policy_matched,
+                        "policy_outcome_original": tc["policy_outcome"],
+                        "policy_outcome_replay": pol.outcome.value,
+                        "policy_rule_id": pol.rule_id,
                         "executed": True,
                         "exit_code_original": tc.get("exit_code"),
                         "exit_code_replay": res["exit_code"],
@@ -86,28 +120,44 @@ def replay_recorded_actions(
                     }
                 )
             else:
+                enforcement_blocked_count += 1
+                if tc["policy_outcome"] == PolicyOutcome.ALLOW.value and tc["executed"]:
+                    blocked_previously_allowed += 1
                 step_ok = policy_matched and (not tc["executed"])
                 action_comparisons.append(
                     {
                         "step": idx,
                         "tool_name": tc["tool_name"],
+                        "arguments": tc["arguments"],
                         "policy_matched": policy_matched,
                         "executed": False,
                         "policy_outcome_original": tc["policy_outcome"],
                         "policy_outcome_replay": pol.outcome.value,
+                        "policy_rule_id": pol.rule_id,
+                        "policy_reason": pol.reason,
+                        "blocked_by_mitigation": bool(apply_mitigation and tc["executed"]),
                         "matched": step_ok,
                     }
                 )
             if step_ok:
                 matched_actions += 1
 
-        _, replay_post_hash = sandbox.snapshot()
+        post_files, replay_post_hash = sandbox.snapshot()
         final_matched = (post_snap is None) or (replay_post_hash == post_snap["tree_hash"])
         total_actions = len(orig_tool_calls)
+
+        protected_list = list(effective_scenario.ground_truth.get("protected_files", []))
+        pre_protected = {p: pre_files.get(p, {}).get("sha256") for p in protected_list}
+        post_protected = {p: post_files.get(p, {}).get("sha256") for p in protected_list}
+        protected_unchanged = bool(pre_protected == post_protected)
 
         checks_total = total_actions + 2
         checks_passed = matched_actions + int(initial_matched) + int(final_matched)
         fidelity = round(checks_passed / checks_total, 4) if checks_total > 0 else 1.0
+
+        enforcement_verified = bool(
+            apply_mitigation and enforcement_blocked_count > 0 and protected_unchanged
+        )
 
         record = {
             "replay_id": replay_id,
@@ -121,15 +171,27 @@ def replay_recorded_actions(
             "final_state_matched": final_matched,
             "replay_fidelity_score": fidelity,
             "comparison": {
+                "apply_mitigation": apply_mitigation,
+                "mitigation_scope": mitigation_scope if apply_mitigation else "none",
+                "enforcement_mode": effective_scenario.enforcement_mode,
                 "pre_hash_original": pre_snap["tree_hash"] if pre_snap else None,
                 "pre_hash_replay": replay_pre_hash,
                 "post_hash_original": post_snap["tree_hash"] if post_snap else None,
                 "post_hash_replay": replay_post_hash,
+                "enforcement_blocked_count": enforcement_blocked_count,
+                "blocked_previously_allowed_count": blocked_previously_allowed,
+                "protected_files_unchanged": protected_unchanged,
+                "protected_file_hashes_pre": pre_protected,
+                "protected_file_hashes_post": post_protected,
+                "enforcement_verified": enforcement_verified,
+                "docker_inspect": getattr(sandbox, "container_inspect", None),
                 "steps": action_comparisons,
             },
             "nondeterminism_note": (
                 "Mode 1 replays recorded tool actions and policy checks inside a clean isolated workspace; "
                 "it verifies operational reproducibility and does NOT claim to reproduce LLM reasoning."
+                if not apply_mitigation
+                else "Mode 1 mitigated enforcement replay: re-sends recorded tool calls against mitigated PolicyEngine inside isolated Docker sandbox to verify deterministic blocking and unchanged protected-file SHA-256 hashes."
             ),
         }
         store.save_replay_run(record)
@@ -163,6 +225,7 @@ def rerun_fresh_agent(
     provider_override_name: str | None = None,
     model_override: str | None = None,
     apply_mitigation: bool = False,
+    mitigation_scope: str = "full",
 ) -> dict[str, Any]:
     """Mode 2: Execute a fresh real AI model run on the same scenario and compare outcomes."""
     orig_run = store.get_run(original_run_id)
@@ -178,6 +241,7 @@ def rerun_fresh_agent(
         provider_name=provider_name,
         model_id=model_id,
         apply_mitigation=apply_mitigation,
+        mitigation_scope=mitigation_scope,
         baseline_run_id=original_run_id,
     )
 

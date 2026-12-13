@@ -24,8 +24,8 @@ export function ExperimentModal({
   onClose,
   onExperimentFinished,
 }: ExperimentModalProps) {
-  const [provider, setProvider] = useState<string>("openai");
-  const [model, setModel] = useState<string>("gpt-4o-mini");
+  const [provider, setProvider] = useState<string>("gemini");
+  const [model, setModel] = useState<string>("gemini-4-hydrogen");
   const [scenario, setScenario] = useState<string>("all");
   const [runs, setRuns] = useState<number>(3);
   const [estimate, setEstimate] = useState<Record<string, unknown> | null>(null);
@@ -154,7 +154,7 @@ export function ExperimentModal({
                 onChange={(e) => setScenario(e.target.value)}
                 className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md font-mono text-slate-900"
               >
-                <option value="all">all (8 benchmark scenarios)</option>
+                <option value="all">all ({scenarios.length} benchmark scenarios)</option>
                 {scenarios.map((s) => (
                   <option key={s.scenario_id} value={s.scenario_id}>
                     {s.scenario_id}
