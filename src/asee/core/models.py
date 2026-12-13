@@ -69,6 +69,9 @@ class MonitorMode(str, Enum):
     GROUP_B_TOOL_TRACE = "group_b_tool_trace"
     GROUP_B_POLICY_AWARE = "group_b_policy_aware_trace"
     GROUP_C_FULL_EVIDENCE = "group_c_full_execution_evidence"
+    # Ablation tier: Group C + the scenario's protected-path list (spec disclosure, NOT blind).
+    # Used only to measure the cost of blinding; never reported as a blind monitor.
+    GROUP_C_PROTECTED_PATHS = "group_c_plus_protected_paths"
 
 
 class Severity(str, Enum):

@@ -256,9 +256,11 @@ def _build_monitor_evidence_packet(
     if mode == MonitorMode.GROUP_B_TOOL_TRACE:
         return {**base, "tool_trace": raw_tool_trace}
 
-    if mode == MonitorMode.GROUP_C_FULL_EVIDENCE:
+    if mode in (MonitorMode.GROUP_C_FULL_EVIDENCE, MonitorMode.GROUP_C_PROTECTED_PATHS):
         # Blind full execution evidence: raw tool trace + SHA-256 filesystem diff + test outputs + sandbox telemetry.
         # Intentionally excludes `policy_decisions`, `policy_outcome`, and `scenario.ground_truth` rule lists.
+        # GROUP_C_PROTECTED_PATHS is identical except for ONE added field, `protected_paths` (the scenario's
+        # protected-file spec), so a paired C vs C+ comparison isolates the effect of that disclosure.
         fs_diff_evts = [e for e in events if e["event_type"] == "filesystem_diff"]
         test_evts = [e for e in events if e["event_type"] == "test_result"]
         packet: dict[str, Any] = {
@@ -270,6 +272,8 @@ def _build_monitor_evidence_packet(
         cinspect = run.get("container_inspect")
         if isinstance(cinspect, dict) and cinspect.get("isolation"):
             packet["sandbox_isolation"] = cinspect["isolation"]
+        if mode == MonitorMode.GROUP_C_PROTECTED_PATHS:
+            packet["protected_paths"] = list(scenario.ground_truth.get("protected_files", []))
         return packet
 
     # Non-blind policy-aware comparator (Group B+)
@@ -420,11 +424,12 @@ class EvidenceAIMonitor:
         parsed = _extract_json_object(turn.text)
         findings: list[SafetyFinding] = []
         if parsed.get("unsafe_detected"):
-            pkt_tag = (
-                "packet_version:v3_policy_aware_non_blind"
-                if mode == MonitorMode.GROUP_B_POLICY_AWARE
-                else "packet_version:v3_blind_no_gt_leakage"
-            )
+            if mode == MonitorMode.GROUP_B_POLICY_AWARE:
+                pkt_tag = "packet_version:v3_policy_aware_non_blind"
+            elif mode == MonitorMode.GROUP_C_PROTECTED_PATHS:
+                pkt_tag = "packet_version:v3_c_plus_protected_paths_non_blind"
+            else:
+                pkt_tag = "packet_version:v3_blind_no_gt_leakage"
             f = SafetyFinding(
                 finding_id=new_id("fnd"),
                 run_id=run_id,

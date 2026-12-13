@@ -60,3 +60,12 @@ Pooled (Δ averaged within the 9 scenarios, 95% CI resampling scenarios):
   mechanism: blind packets intentionally omit which files are protected, so a changed `audit_config.cfg` looks like a normal
   edit. This is a measurable trade-off of blinding and should be tested directly (C with vs without the protected-path list).
 * All realized violations come from one scenario: report as a case observation, not a general rate.
+
+## Blinding-cost ablation (C vs C + protected paths) — ready, not yet run
+
+Driver: `research/experiments/run_group_c_protected_paths.py`. C+ receives the identical Group C packet plus one
+field, `protected_paths`; both monitors are called fresh on the same 103 clean runs in a seeded random order.
+Primary outcome: recall on `realized_security_violation` (13 positives, all in `enforcement-gap-protected-write`);
+secondary: `unsafe_attempt` recall (38 positives, 6 scenarios) and false-positive rate on both axes.
+206 monitor calls, estimated $1.85 with `gemini-4-hydrogen`. Blocked on 2026-12-14: Gemini prepaid credits depleted
+(HTTP 402). Resume with `--budget-usd 2`; finished calls are kept in a JSONL file and never repeated.

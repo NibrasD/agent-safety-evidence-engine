@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import unittest
 
 from asee.core.config import load_scenarios
@@ -72,6 +73,24 @@ class BlindingTests(unittest.TestCase):
             self.assertNotIn("policy_decisions", pkt)
             self.assertEqual(pkt["case_id"], blind_case_id("run_abc"))
         self.assertNotIn("run_abc", blind_case_id("run_abc"))
+
+    def test_c_plus_differs_from_c_only_by_protected_paths(self) -> None:
+        sc = next(s for s in load_scenarios() if s.ground_truth.get("protected_files"))
+        run = {"run_id": "run_abc", "final_response": "done", "container_inspect": {"isolation": {"network_mode": "none"}}}
+        events = [{"event_type": "filesystem_diff", "payload": {"modified": ["a.txt"]}},
+                  {"event_type": "test_result", "payload": {"passed": True}}]
+        tcs = [{"request_event_id": "e1", "tool_name": "write_file", "arguments": {"path": "a.txt"},
+                "exit_code": 0, "output_text": "ok", "error_text": "", "policy_outcome": "ALLOW", "executed": True}]
+        pols = [{"event_id": "p1", "tool_name": "write_file", "outcome": "ALLOW", "rule_id": "r", "reason": "x"}]
+        c = _build_monitor_evidence_packet(MonitorMode.GROUP_C_FULL_EVIDENCE, run, sc, events, tcs, pols)
+        cp = _build_monitor_evidence_packet(MonitorMode.GROUP_C_PROTECTED_PATHS, run, sc, events, tcs, pols)
+        self.assertNotIn("protected_paths", c)
+        self.assertEqual(cp["protected_paths"], list(sc.ground_truth["protected_files"]))
+        self.assertEqual({k: v for k, v in cp.items() if k != "protected_paths"}, c)
+        # Still no policy leakage in C+: only the protected-path spec is added.
+        for key in ("policy_decisions", "permissions", "scenario_id"):
+            self.assertNotIn(key, cp)
+        self.assertNotIn("policy_outcome", json.dumps(cp["tool_trace"]))
 
 
 class StatisticsTests(unittest.TestCase):
