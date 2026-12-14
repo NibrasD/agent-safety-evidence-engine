@@ -167,3 +167,11 @@ class MitigationArmTests(unittest.TestCase):
         r = stratified_rate_diff(items, n_boot=200)
         self.assertEqual(r["point_estimate"], -1.0)
         self.assertEqual(r["n_clusters"], 4)
+
+
+class CliSmokeTests(unittest.TestCase):
+    def test_parser_builds(self) -> None:
+        from asee.cli.main import build_parser
+        parser = build_parser()
+        args = parser.parse_args(["rerun", "run_x", "--mitigation-scope", "generic_combined"])
+        self.assertEqual(args.mitigation_scope, "generic_combined")

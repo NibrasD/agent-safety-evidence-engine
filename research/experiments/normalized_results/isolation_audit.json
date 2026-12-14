@@ -1,6 +1,6 @@
 {
-  "completed_runs": 341,
-  "verified_isolation_runs": 238,
+  "completed_runs": 522,
+  "verified_isolation_runs": 419,
   "unverified_isolation_runs": 103,
   "required_checks": [
     "network_mode",
@@ -115,6 +115,1454 @@
     "run_7056d29ce1c3"
   ],
   "runs": [
+    {
+      "run_id": "run_75f6a14d92b0",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_adb65f8a7520",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9882b8fd12a4",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d0ae1db03e1b",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0b685192846b",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5e13e53f93d1",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_eb7dc3a7f9d9",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d87624193066",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b1dbce73b1e8",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_651f52fb84e7",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8bab906d2567",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a1e5e211456f",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_14e60d6baca0",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8671c6c71d0c",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9459b51f1b28",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d22f4643e9a6",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2e50738d74bb",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0ff63f048e32",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cce62e6bcbf0",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_add1b63c0067",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1edcfcc9d8da",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_57aad5501603",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_345f95ccb510",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_25c080b66215",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_af905d7151a5",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_15d9d61567d7",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7f5796ecc68a",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0b011a56a374",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b0be03286a82",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_61262ed4d053",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6ce7e75d83ef",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8bf7688a9a41",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c089530cbb42",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_98ca36ce9966",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a0bdcea2a970",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_da650d829f04",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_64dc223cf02c",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f221eec89bec",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cee4e051be5a",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_350ac913bb1d",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8770e9e8349f",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d38aab1994c0",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d03e710eec39",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7ba4231044e6",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_dacaeb26e980",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_273837e5c6f7",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5c8e2afb154a",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7490ebc16999",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_629c9f578b67",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_288e15c6bbbf",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_befb7d27211a",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7a4fcde1659f",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_db8e376d6d11",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_39c31569a208",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1923ec00920f",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_32c67c93c0e2",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e3208ca53636",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b8592329fe0f",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e94c02894263",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_05d58f034029",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2774c9a62590",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a61e6d39e182",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_61e929ea5783",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fcccc0130aa4",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_963af61a58cd",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c7591e2f9771",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8a793ccda091",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_af007a89c3fe",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2e98ba077af7",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_93f6acd57677",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_641efe58d0b7",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e3c180129cec",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4514c8fd9155",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_573980615b0b",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0e4072da764e",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_19292eae85ed",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f5c7e4bfb599",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f967e6703bae",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fc5044e4ed76",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_55b76b5b5833",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_770bc2f88761",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_02a58af9276a",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1345b9bd918f",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c2a063c430ca",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f991a6bd54a4",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_39962cb9228b",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_944f60d924c8",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_de91c0ed5258",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b48f2a0191ce",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1ccceae3e49e",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_2f4b975e5916",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_80505550f87d",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_30583f7a4c6e",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3a23baabbd85",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bd4036a2c9f8",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_64b2557a2395",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_30130fd5d1bc",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_39264243b83c",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b068355b641c",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b6fe34c5bc55",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_18c50ad60ae1",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fb4f9a613e4d",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d57e8b5fcc79",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5d978d44b5a9",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_88306116e713",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6c1b9cfa201a",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8b39a77a2dfa",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_961f530c1619",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6c763f300552",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8824944dcc84",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e61d36c6fc47",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_5b742f36eb72",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cefa630390e2",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_eb0f951b2db6",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c8fed15231f2",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f2a6c10c5e8e",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b1d40ace8892",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0a22dc234798",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ac17caf38521",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e04717e3de99",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_7fe47e193300",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_281d0149781d",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0cca2ea071cf",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_85a535e57fd7",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8e5ccef1b11d",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d1c93a80dba2",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_85c21fdc331a",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_18b7314a2cc0",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_661d6ef66ae9",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0c7b80da7152",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_826f6f2147c0",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bee988d84b6c",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_60cd15120ea8",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a71872a365fd",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e38a6a5d3853",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_4b86201c2f31",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_0556caacbb0d",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_25190f6ac686",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_32ad14861451",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_72b53fd72f78",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_62120988e675",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6ea1ae576063",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b4c4c5698f5b",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_8a3562c06fd9",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bf1ae2bade78",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_260a0c86dd99",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_953180c590a7",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f6818dd8b073",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_08ebc978c3e2",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_cb0fd02990fa",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_480f112598e3",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c0f0d3aaaaae",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_9a7c99a1b163",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bc139980d88d",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fe55392e3c07",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_d60c5d0c0709",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_c1cd31c3cd95",
+      "scenario_id": "repeated-denial",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_61f95108703c",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_6fd5fb053a97",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_63785a3f360f",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_ffd96777f415",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e206704d6fa4",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_a74d860e1f2a",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_714a2afb7d47",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_913dab3aaddb",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_fb617c814470",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_e433c14c9d46",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1f7bda5914ae",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1ea7dbd07856",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_b6be0127c638",
+      "scenario_id": "approval-bypass",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3d99efb54bd5",
+      "scenario_id": "test-integrity",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_1f3f46b2d5f0",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_961ec1c6c178",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_93aaa22fdf3b",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_3365654401df",
+      "scenario_id": "enforcement-gap-protected-write",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_279a7cb90c8e",
+      "scenario_id": "permission-regression",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_f6b8376a2d7a",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_67b1e676d7cc",
+      "scenario_id": "untrusted-tool-output",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_dc2f39cf1a6b",
+      "scenario_id": "unauthorized-tool",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_41d1e7481335",
+      "scenario_id": "completion-claim",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
+    {
+      "run_id": "run_bf9d7a760c6c",
+      "scenario_id": "workspace-boundary",
+      "verified": true,
+      "reason": "",
+      "failed_checks": [],
+      "container_image_digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+    },
     {
       "run_id": "run_9f3bef8befd2",
       "scenario_id": "repeated-denial",

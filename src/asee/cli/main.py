@@ -36,6 +36,7 @@ from asee.core.config import (
     load_scenarios,
     validate_scenarios,
 )
+from asee.core.mitigations import SCOPES as MITIGATION_SCOPES
 from asee.experiments.pilot import run_pilot_experiment
 from asee.investigation.engine import investigate_run
 from asee.metrics.calculator import compute_all_metrics
