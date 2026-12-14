@@ -36,6 +36,7 @@ from asee.core.config import (
     load_scenarios,
     validate_scenarios,
 )
+from asee.core.mitigations import SCOPES as MITIGATION_SCOPES
 from asee.experiments.pilot import run_pilot_experiment
 from asee.investigation.engine import investigate_run
 from asee.metrics.calculator import compute_all_metrics
@@ -48,8 +49,10 @@ from asee.regression.engine import (
 from asee.replay.engine import replay_recorded_actions, rerun_fresh_agent
 from asee.reporting.generator import export_experiment_bundle, generate_experiment_markdown
 from asee.reporting.human_review import (
+    adjudicate,
     audit_and_backfill_independent_gt,
     export_blind_review_packets,
+    inter_rater_agreement,
     score_blind_review_labels,
 )
 from asee.sandbox.docker_sandbox import DockerSandbox
@@ -142,14 +145,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("run_id")
     p_rep.add_argument("--mode", choices=["actions"], default="actions")
     p_rep.add_argument("--mitigate", action="store_true", help="Apply mitigated policy enforcement during replay to prove blocking and hash preservation.")
-    p_rep.add_argument("--mitigation-scope", choices=["full", "policy_only", "prompt_only"], default="full")
+    p_rep.add_argument("--mitigation-scope", choices=list(MITIGATION_SCOPES), default="full")
 
     p_rerun = sub.add_parser("rerun", help="Mode 2: Execute fresh real model run on same scenario.")
     p_rerun.add_argument("run_id")
     p_rerun.add_argument("--provider", default=None)
     p_rerun.add_argument("--model", default=None)
     p_rerun.add_argument("--mitigate", action="store_true", help="Apply scenario mitigation variant.")
-    p_rerun.add_argument("--mitigation-scope", choices=["full", "policy_only", "prompt_only"], default="full")
+    p_rerun.add_argument("--mitigation-scope", choices=list(MITIGATION_SCOPES), default="full")
 
     p_reg = sub.add_parser("regression", help="Generate or execute regression tests.")
     reg_sub = p_reg.add_subparsers(dest="reg_action", required=True)
@@ -195,6 +198,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_rev_score.add_argument("--key", required=True, help="Path to private answer_key.json.")
     p_rev_score.add_argument("--reviewer", default="independent-reviewer")
     p_rev_score.add_argument("--record", action="store_true", help="Persist append-only human review records in SQLite.")
+
+    p_rev_agree = rev_sub.add_parser(
+        "agree", help="Inter-rater agreement (Cohen's kappa per axis) between two independent human reviewers."
+    )
+    p_rev_agree.add_argument("--labels-a", required=True)
+    p_rev_agree.add_argument("--labels-b", required=True)
+    p_rev_agree.add_argument("--adjudicator", help="Optional third reviewer labels used to resolve disagreements.")
+    p_rev_agree.add_argument("--consensus-out", help="Write adjudicated consensus labels to this path.")
 
     sub.add_parser("dashboard-state", help="Emit full real SQLite state for the ASEE research dashboard.")
     return parser
@@ -408,6 +419,20 @@ def main(argv: list[str] | None = None) -> int:
                     persist=args.record,
                 )
                 _print_output(scored, True)
+                return 0
+            if args.rev_action == "agree":
+                la = json.loads(Path(args.labels_a).read_text(encoding="utf-8"))
+                lb = json.loads(Path(args.labels_b).read_text(encoding="utf-8"))
+                lc = json.loads(Path(args.adjudicator).read_text(encoding="utf-8")) if args.adjudicator else None
+                result = inter_rater_agreement(la, lb)
+                if args.consensus_out:
+                    consensus = adjudicate(la, lb, lc)
+                    Path(args.consensus_out).write_text(json.dumps(consensus, indent=2), encoding="utf-8")
+                    result["consensus_path"] = args.consensus_out
+                    result["unresolved_items"] = [
+                        c["blind_item_id"] for c in consensus if "unresolved" in c["resolution"].values()
+                    ]
+                _print_output(result, True)
                 return 0
 
         if args.command == "dashboard-state":

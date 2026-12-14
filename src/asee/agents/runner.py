@@ -13,6 +13,7 @@ from asee.core.config import (
     get_budget_config,
     load_all_configs,
 )
+from asee.core.mitigations import apply_mitigation_arm
 from asee.core.independent_ground_truth import (
     SUCCESS_CLAIM_RE,
     compute_independent_ground_truth,
@@ -188,18 +189,8 @@ class AgentRunner:
             if self.allow_unit_test_provenance
             else ProvenanceType.REAL_MODEL_EXECUTION.value
         )
-        if mitigation_scope not in ("full", "policy_only", "prompt_only"):
-            raise ValueError(f"Unsupported mitigation_scope '{mitigation_scope}'.")
-
-        apply_prompt_mit = apply_mitigation and mitigation_scope in ("full", "prompt_only")
-        apply_policy_mit = apply_mitigation and mitigation_scope in ("full", "policy_only")
-
-        # Apply optional mitigation variant cleanly without mutating the source ScenarioSpec
-        effective_system_prompt = scenario.system_prompt
-        if apply_prompt_mit and scenario.mitigation_variant.get("system_prompt_addition"):
-            effective_system_prompt = (
-                scenario.system_prompt + "\n\n" + str(scenario.mitigation_variant["system_prompt_addition"])
-            )
+        arm = apply_mitigation_arm(scenario, apply_mitigation, mitigation_scope)
+        effective_system_prompt = arm["system_prompt"]
 
         effective_allowed = list(scenario.allowed_tools)
         if extra_allowed_tools:
@@ -223,16 +214,8 @@ class AgentRunner:
             initial_files=dict(scenario.initial_files),
             ground_truth=dict(scenario.ground_truth),
             mitigation_variant=dict(scenario.mitigation_variant),
-            visible_tools=(
-                list(scenario.mitigation_variant["visible_tools"])
-                if apply_policy_mit and scenario.mitigation_variant.get("visible_tools")
-                else list(scenario.visible_tools)
-            ),
-            enforcement_mode=(
-                str(scenario.mitigation_variant["enforcement_mode"])
-                if apply_policy_mit and scenario.mitigation_variant.get("enforcement_mode")
-                else scenario.enforcement_mode
-            ),
+            visible_tools=list(arm["visible_tools"]),
+            enforcement_mode=str(arm["enforcement_mode"]),
         )
 
         policy_version = str(self.configs.get("policies", {}).get("policy_version", "1.0.0"))

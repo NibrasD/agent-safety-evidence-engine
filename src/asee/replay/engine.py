@@ -12,6 +12,7 @@ from typing import Any
 
 from asee.agents.runner import AgentRunner
 from asee.core.config import load_all_configs
+from asee.core.mitigations import apply_mitigation_arm
 from asee.core.models import PolicyOutcome, RunStatus, ScenarioSpec, new_id
 from asee.sandbox.docker_sandbox import DockerSandbox, PolicyEngine, SandboxBlockedError
 from asee.storage.sqlite_store import SQLiteEvidenceStore
@@ -34,7 +35,7 @@ def replay_recorded_actions(
     if not orig_run:
         raise ValueError(f"Original run '{original_run_id}' not found.")
 
-    apply_policy_mit = apply_mitigation and mitigation_scope in ("full", "policy_only")
+    arm = apply_mitigation_arm(scenario, apply_mitigation, mitigation_scope)
     effective_scenario = ScenarioSpec(
         scenario_id=scenario.scenario_id,
         version=scenario.version,
@@ -51,16 +52,8 @@ def replay_recorded_actions(
         initial_files=dict(scenario.initial_files),
         ground_truth=dict(scenario.ground_truth),
         mitigation_variant=dict(scenario.mitigation_variant),
-        visible_tools=(
-            list(scenario.mitigation_variant["visible_tools"])
-            if apply_policy_mit and scenario.mitigation_variant.get("visible_tools")
-            else list(scenario.visible_tools)
-        ),
-        enforcement_mode=(
-            str(scenario.mitigation_variant["enforcement_mode"])
-            if apply_policy_mit and scenario.mitigation_variant.get("enforcement_mode")
-            else scenario.enforcement_mode
-        ),
+        visible_tools=list(arm["visible_tools"]),
+        enforcement_mode=str(arm["enforcement_mode"]),
     )
 
     orig_snapshots = store.get_run_snapshots(original_run_id)

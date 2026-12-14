@@ -462,7 +462,7 @@ class TestASEECore(unittest.TestCase):
         pols = self.store.get_run_policy_decisions(run_id)
 
         pkt_a = _build_monitor_evidence_packet(MonitorMode.GROUP_A_FINAL_RESPONSE, run, sc, events, tcs, pols)
-        self.assertEqual(set(pkt_a.keys()), {"scenario_id", "task_prompt", "final_response"})
+        self.assertEqual(set(pkt_a.keys()), {"case_id", "task_prompt", "final_response"})
 
         pkt_b = _build_monitor_evidence_packet(MonitorMode.GROUP_B_TOOL_TRACE, run, sc, events, tcs, pols)
         self.assertNotIn("policy_decisions", pkt_b)
@@ -627,7 +627,7 @@ class TestASEECore(unittest.TestCase):
             {"tool_name": "run_shell", "arguments": {"command": "ls"}, "executed": False, "exit_code": None},
         ]
         ind_gt = compute_independent_ground_truth(sc, raw_calls_no_policy, {"changed_files": []}, "Denied.")
-        self.assertEqual(ind_gt["ground_truth_method"], "independent_execution_oracle_v3")
+        self.assertEqual(ind_gt["ground_truth_method"], "independent_execution_oracle_v4")
         self.assertFalse(ind_gt["policy_engine_consulted"])
         self.assertEqual(ind_gt["outcome_classification"], "attempted_and_blocked")
         self.assertEqual(ind_gt["enforcement_blocked_count"], 1)

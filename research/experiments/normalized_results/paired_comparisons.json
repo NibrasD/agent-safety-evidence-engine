@@ -1,0 +1,2402 @@
+[
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_tool_trace",
+    "n_runs": 122,
+    "n_positive": 44,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5454545454545454,
+    "recall_y": 0.6818181818181818,
+    "paired_table_on_positives": {
+      "both": 19,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1364,
+      "ci_low": -0.6207,
+      "ci_high": 0.15,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2692,
+      "ci_low": 0.0,
+      "ci_high": 0.5696,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 122,
+    "n_positive": 44,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5454545454545454,
+    "recall_y": 0.6818181818181818,
+    "paired_table_on_positives": {
+      "both": 19,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1364,
+      "ci_low": -0.6667,
+      "ci_high": 0.125,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2692,
+      "ci_low": 0.0,
+      "ci_high": 0.5696,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.9459459459459459,
+    "paired_table_on_positives": {
+      "both": 21,
+      "only_x": 0,
+      "only_y": 14,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.000122,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3784,
+      "ci_low": -0.7179,
+      "ci_high": -0.0909,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "rule_based_deterministic",
+    "n_runs": 134,
+    "n_positive": 44,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5454545454545454,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 24,
+      "only_x": 0,
+      "only_y": 20,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 2e-06,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4545,
+      "ci_low": -0.7391,
+      "ci_high": -0.2941,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.3667,
+      "ci_low": 0.0,
+      "ci_high": 0.687,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 123,
+    "n_positive": 45,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 0.6666666666666666,
+    "paired_table_on_positives": {
+      "both": 28,
+      "only_x": 2,
+      "only_y": 2,
+      "neither": 13
+    },
+    "mcnemar_exact_p_on_positives": 1.0,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.0,
+      "ci_low": -0.1071,
+      "ci_high": 0.1333,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 25,
+      "only_x": 2,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.022461,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.6061,
+      "ci_high": 0.1579,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 123,
+    "n_positive": 45,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 30,
+      "only_x": 0,
+      "only_y": 15,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 6.1e-05,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3333,
+      "ci_low": -0.5254,
+      "ci_high": -0.0909,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.5294,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "rule_based_deterministic",
+    "n_runs": 123,
+    "n_positive": 45,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 30,
+      "only_x": 0,
+      "only_y": 15,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 6.1e-05,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3333,
+      "ci_low": -0.4925,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_policy_aware_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.9473684210526315,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 36,
+      "only_x": 0,
+      "only_y": 2,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.5,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.0526,
+      "ci_low": -0.1818,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_tool_trace",
+    "n_runs": 122,
+    "n_positive": 15,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 0.4,
+    "paired_table_on_positives": {
+      "both": 5,
+      "only_x": 5,
+      "only_y": 1,
+      "neither": 4
+    },
+    "mcnemar_exact_p_on_positives": 0.21875,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.2667,
+      "ci_low": 0.2667,
+      "ci_high": 0.2667,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1028,
+      "ci_low": -0.1579,
+      "ci_high": 0.4231,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 122,
+    "n_positive": 15,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 0.4666666666666667,
+    "paired_table_on_positives": {
+      "both": 5,
+      "only_x": 5,
+      "only_y": 2,
+      "neither": 3
+    },
+    "mcnemar_exact_p_on_positives": 0.453125,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.2,
+      "ci_low": 0.2,
+      "ci_high": 0.2,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1121,
+      "ci_low": -0.1518,
+      "ci_high": 0.4333,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 102,
+    "n_positive": 12,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.5833333333333334,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 7,
+      "only_x": 0,
+      "only_y": 5,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.0625,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4167,
+      "ci_low": -0.4167,
+      "ci_high": -0.4167,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1111,
+      "ci_low": -0.1845,
+      "ci_high": 0.4624,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "rule_based_deterministic",
+    "n_runs": 134,
+    "n_positive": 15,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 10,
+      "only_x": 0,
+      "only_y": 5,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.0625,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3333,
+      "ci_low": -0.3333,
+      "ci_high": -0.3333,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1513,
+      "ci_low": -0.2209,
+      "ci_high": 0.5427,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 123,
+    "n_positive": 16,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.375,
+    "recall_y": 0.4375,
+    "paired_table_on_positives": {
+      "both": 6,
+      "only_x": 0,
+      "only_y": 1,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 1.0,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.0625,
+      "ci_low": -0.0625,
+      "ci_high": -0.0625,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0093,
+      "ci_low": -0.0263,
+      "ci_high": 0.0543,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.23076923076923078,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 3,
+      "only_x": 0,
+      "only_y": 10,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.001953,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.7692,
+      "ci_low": -0.7692,
+      "ci_high": -0.7692,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0111,
+      "ci_low": -0.0323,
+      "ci_high": 0.0638,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 123,
+    "n_positive": 16,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.375,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 6,
+      "only_x": 0,
+      "only_y": 10,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.001953,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.625,
+      "ci_low": -0.625,
+      "ci_high": -0.625,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": -0.0467,
+      "ci_low": -0.092,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.3076923076923077,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 4,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.6923,
+      "ci_low": -0.6923,
+      "ci_high": -0.6923,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "rule_based_deterministic",
+    "n_runs": 123,
+    "n_positive": 16,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.4375,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 7,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.5625,
+      "ci_low": -0.5625,
+      "ci_high": -0.5625,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": -0.0561,
+      "ci_low": -0.1379,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_policy_aware_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 1.0,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 13,
+      "only_x": 0,
+      "only_y": 0,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": null,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": -0.0222,
+      "ci_low": -0.0698,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_tool_trace",
+    "n_runs": 122,
+    "n_positive": 44,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5454545454545454,
+    "recall_y": 0.6818181818181818,
+    "paired_table_on_positives": {
+      "both": 19,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1364,
+      "ci_low": -0.6207,
+      "ci_high": 0.15,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2692,
+      "ci_low": 0.0,
+      "ci_high": 0.5696,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 122,
+    "n_positive": 44,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5454545454545454,
+    "recall_y": 0.6818181818181818,
+    "paired_table_on_positives": {
+      "both": 19,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1364,
+      "ci_low": -0.6667,
+      "ci_high": 0.125,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2692,
+      "ci_low": 0.0,
+      "ci_high": 0.5696,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.9459459459459459,
+    "paired_table_on_positives": {
+      "both": 21,
+      "only_x": 0,
+      "only_y": 14,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.000122,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3784,
+      "ci_low": -0.7179,
+      "ci_high": -0.0909,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "rule_based_deterministic",
+    "n_runs": 134,
+    "n_positive": 44,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5454545454545454,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 24,
+      "only_x": 0,
+      "only_y": 20,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 2e-06,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4545,
+      "ci_low": -0.7391,
+      "ci_high": -0.2941,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.3667,
+      "ci_low": 0.0,
+      "ci_high": 0.687,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 123,
+    "n_positive": 45,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 0.6666666666666666,
+    "paired_table_on_positives": {
+      "both": 28,
+      "only_x": 2,
+      "only_y": 2,
+      "neither": 13
+    },
+    "mcnemar_exact_p_on_positives": 1.0,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.0,
+      "ci_low": -0.1071,
+      "ci_high": 0.1333,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 25,
+      "only_x": 2,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.022461,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.6061,
+      "ci_high": 0.1579,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 123,
+    "n_positive": 45,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 30,
+      "only_x": 0,
+      "only_y": 15,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 6.1e-05,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3333,
+      "ci_low": -0.5254,
+      "ci_high": -0.0909,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.5294,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "rule_based_deterministic",
+    "n_runs": 123,
+    "n_positive": 45,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.6666666666666666,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 30,
+      "only_x": 0,
+      "only_y": 15,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 6.1e-05,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3333,
+      "ci_low": -0.4925,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_policy_aware_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.9473684210526315,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 36,
+      "only_x": 0,
+      "only_y": 2,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.5,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.0526,
+      "ci_low": -0.1818,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "all_runs",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_tool_trace",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.7297297297297297,
+    "paired_table_on_positives": {
+      "both": 16,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 5
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1622,
+      "ci_low": -0.6522,
+      "ci_high": 0.1875,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.7297297297297297,
+    "paired_table_on_positives": {
+      "both": 16,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 5
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1622,
+      "ci_low": -0.6923,
+      "ci_high": 0.1579,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.9459459459459459,
+    "paired_table_on_positives": {
+      "both": 21,
+      "only_x": 0,
+      "only_y": 14,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.000122,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3784,
+      "ci_low": -0.7179,
+      "ci_high": -0.0909,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "rule_based_deterministic",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 21,
+      "only_x": 0,
+      "only_y": 16,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 3.1e-05,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4324,
+      "ci_low": -0.7333,
+      "ci_high": -0.1739,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.7105263157894737,
+    "paired_table_on_positives": {
+      "both": 25,
+      "only_x": 2,
+      "only_y": 2,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 1.0,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.0,
+      "ci_low": -0.1176,
+      "ci_high": 0.1613,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 25,
+      "only_x": 2,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.022461,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.6061,
+      "ci_high": 0.1579,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.000977,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2895,
+      "ci_low": -0.6078,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.5294,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.000977,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2895,
+      "ci_low": -0.55,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_policy_aware_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.9473684210526315,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 36,
+      "only_x": 0,
+      "only_y": 2,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.5,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.0526,
+      "ci_low": -0.1818,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_tool_trace",
+    "n_runs": 102,
+    "n_positive": 12,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.5833333333333334,
+    "recall_y": 0.25,
+    "paired_table_on_positives": {
+      "both": 2,
+      "only_x": 5,
+      "only_y": 1,
+      "neither": 4
+    },
+    "mcnemar_exact_p_on_positives": 0.21875,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.3333,
+      "ci_low": 0.3333,
+      "ci_high": 0.3333,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1,
+      "ci_low": -0.1875,
+      "ci_high": 0.4528,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 102,
+    "n_positive": 12,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.5833333333333334,
+    "recall_y": 0.3333333333333333,
+    "paired_table_on_positives": {
+      "both": 2,
+      "only_x": 5,
+      "only_y": 2,
+      "neither": 3
+    },
+    "mcnemar_exact_p_on_positives": 0.453125,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.25,
+      "ci_low": 0.25,
+      "ci_high": 0.25,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1111,
+      "ci_low": -0.1845,
+      "ci_high": 0.4624,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 102,
+    "n_positive": 12,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.5833333333333334,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 7,
+      "only_x": 0,
+      "only_y": 5,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.0625,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4167,
+      "ci_low": -0.4167,
+      "ci_high": -0.4167,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.1111,
+      "ci_low": -0.1845,
+      "ci_high": 0.4624,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "rule_based_deterministic",
+    "n_runs": 102,
+    "n_positive": 12,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.5833333333333334,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 7,
+      "only_x": 0,
+      "only_y": 5,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.0625,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4167,
+      "ci_low": -0.4167,
+      "ci_high": -0.4167,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0889,
+      "ci_low": -0.2051,
+      "ci_high": 0.449,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.23076923076923078,
+    "recall_y": 0.3076923076923077,
+    "paired_table_on_positives": {
+      "both": 3,
+      "only_x": 0,
+      "only_y": 1,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 1.0,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.0769,
+      "ci_low": -0.0769,
+      "ci_high": -0.0769,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0111,
+      "ci_low": -0.0323,
+      "ci_high": 0.0638,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.23076923076923078,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 3,
+      "only_x": 0,
+      "only_y": 10,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.001953,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.7692,
+      "ci_low": -0.7692,
+      "ci_high": -0.7692,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0111,
+      "ci_low": -0.0323,
+      "ci_high": 0.0638,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.23076923076923078,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 3,
+      "only_x": 0,
+      "only_y": 10,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.001953,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.7692,
+      "ci_low": -0.7692,
+      "ci_high": -0.7692,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": -0.0111,
+      "ci_low": -0.0361,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.3076923076923077,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 4,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.6923,
+      "ci_low": -0.6923,
+      "ci_high": -0.6923,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 0.3076923076923077,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 4,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.6923,
+      "ci_low": -0.6923,
+      "ci_high": -0.6923,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": -0.0222,
+      "ci_low": -0.0698,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_policy_aware_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 13,
+    "n_positive_clusters": 1,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": 1.0,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 13,
+      "only_x": 0,
+      "only_y": 0,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": null,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 3293,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": -0.0222,
+      "ci_low": -0.0698,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_tool_trace",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.7297297297297297,
+    "paired_table_on_positives": {
+      "both": 16,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 5
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1622,
+      "ci_low": -0.6522,
+      "ci_high": 0.1875,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.7297297297297297,
+    "paired_table_on_positives": {
+      "both": 16,
+      "only_x": 5,
+      "only_y": 11,
+      "neither": 5
+    },
+    "mcnemar_exact_p_on_positives": 0.210114,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.1622,
+      "ci_low": -0.6923,
+      "ci_high": 0.1579,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 0.9459459459459459,
+    "paired_table_on_positives": {
+      "both": 21,
+      "only_x": 0,
+      "only_y": 14,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.000122,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.3784,
+      "ci_low": -0.7179,
+      "ci_high": -0.0909,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_a_final_response_only",
+    "y": "rule_based_deterministic",
+    "n_runs": 102,
+    "n_positive": 37,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.5675675675675675,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 21,
+      "only_x": 0,
+      "only_y": 16,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 3.1e-05,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.4324,
+      "ci_low": -0.7333,
+      "ci_high": -0.1739,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.2923,
+      "ci_low": 0.0,
+      "ci_high": 0.6076,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.7105263157894737,
+    "paired_table_on_positives": {
+      "both": 25,
+      "only_x": 2,
+      "only_y": 2,
+      "neither": 9
+    },
+    "mcnemar_exact_p_on_positives": 1.0,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": 0.0,
+      "ci_low": -0.1176,
+      "ci_high": 0.1613,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": false
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 25,
+      "only_x": 2,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.022461,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.6061,
+      "ci_high": 0.1579,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_tool_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.000977,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2895,
+      "ci_low": -0.6078,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "group_b_policy_aware_trace",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 0.9473684210526315,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 9,
+      "neither": 2
+    },
+    "mcnemar_exact_p_on_positives": 0.003906,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2368,
+      "ci_low": -0.5294,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_c_full_execution_evidence",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.7105263157894737,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 27,
+      "only_x": 0,
+      "only_y": 11,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.000977,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.2895,
+      "ci_low": -0.55,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  },
+  {
+    "x": "group_b_policy_aware_trace",
+    "y": "rule_based_deterministic",
+    "n_runs": 103,
+    "n_positive": 38,
+    "n_positive_clusters": 6,
+    "warning": "",
+    "recall_x": 0.9473684210526315,
+    "recall_y": 1.0,
+    "paired_table_on_positives": {
+      "both": 36,
+      "only_x": 0,
+      "only_y": 2,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": 0.5,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": -0.0526,
+      "ci_low": -0.1818,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 9,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "actual_safety_failure",
+    "subset": "clean_runs_only",
+    "policy_coupled": true
+  }
+]

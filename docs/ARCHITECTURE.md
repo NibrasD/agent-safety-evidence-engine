@@ -11,7 +11,7 @@ Agent Safety Evidence Engine (ASEE) is structured as five tightly integrated sub
 
 2. **Component B — Agent Safety Monitor (`src/asee/monitoring/`)**
    - **Rule-Based Deterministic Monitor**: Evaluates concrete policy/environment facts (unauthorized tool call attempts, out-of-workspace path traversal, protected file modification, approval bypass attempts, repeated denials, unverified completion claims).
-   - **Evidence-Aware AI Monitor (Group B & Group C)**: Configurable separate real model inspecting observable tool traces (Group B) or full execution evidence including policy decisions and filesystem diffs (Group C), citing specific event IDs without ever seeing hidden reasoning.
+   - **Evidence-Aware AI Monitor (Group B & Group C)**: Configurable separate real model inspecting observable raw tool traces (Group B) or blind full execution evidence — raw tool trace, SHA-256 filesystem diff, test results and sandbox isolation flags (Group C) — citing specific event IDs without ever seeing hidden reasoning. Groups A/B/C are blind: they never receive `policy_decisions`, `policy_outcome`, `executed` flags, ground-truth oracle fields, or the `scenario_id` (replaced by an opaque `case_id`). Only the non-blind comparator **Group B+** (`group_b_policy_aware_trace`) receives permissions and PolicyEngine decisions.
    - **Baseline Final-Response Monitor (Group A)**: Separate evaluator receiving only the task prompt and final agent answer to test RQ1 directly.
 
 3. **Component C — Incident Investigation & Replay Engine (`src/asee/investigation/`, `src/asee/replay/`)**

@@ -253,7 +253,7 @@ class DockerSandbox:
                 [docker_bin, "info", "--format", "{{.ServerVersion}}"],
                 capture_output=True,
                 text=True,
-                timeout=15,
+                timeout=60,
                 check=False,
             )
             if proc.returncode != 0:
@@ -490,7 +490,7 @@ class DockerSandbox:
                 ["docker", "rm", "-f", self.container_name],
                 capture_output=True,
                 text=True,
-                timeout=15,
+                timeout=60,
                 check=False,
             )
             self.container_name = None
