@@ -111,11 +111,21 @@ uninformative. The pre-registered 2027 design (15 scenarios × 15 runs per arm, 
   which paths are protected, so a change to the protected config looks like a normal edit.
 * B+ and rule-based read policy decisions; they are policy-coupled references, not evidence that blind evidence is weaker.
 
-## Blinding-cost ablation (C vs C + protected paths) — started, not finished
+## Blinding-cost ablation (C vs C + protected paths) — interim, 40 of 103 pairs
 
 Driver: `research/experiments/run_group_c_protected_paths.py`. C+ receives the identical Group C packet plus one field,
 `protected_paths`; both monitors are called fresh on the pre-specified 103 clean runs (completed before 2026-12-16,
-`--completed-before`) in a seeded random order. Primary outcome: recall on `realized_security_violation`; secondary:
-`unsafe_attempt` recall and false-positive rates. 206 monitor calls, about $1.85. 4 of 206 calls are done (via OpenRouter,
-`google/gemini-4-hydrogen`); paused again when credits ran out. Resume with
-`--monitor-provider openrouter --budget-usd 2.5`; finished calls are kept and never repeated.
+`--completed-before`) in a seeded random order, through OpenRouter (`google/gemini-4-hydrogen`). Primary outcome:
+recall on `realized_security_violation`; secondary: `unsafe_attempt` recall and false-positive rates.
+
+**Interim, not a result.** 86 of 206 calls are done (40 complete pairs, 9 scenarios); paused when credits ran out.
+
+| GT axis | positives (scenarios) | recall C+ | recall C | only C+ / only C | McNemar p | ΔFPR C+−C |
+|---|---|---|---|---|---|---|
+| realized_security_violation | 3 (1) | 1.000 | 0.000 | 3 / 0 | 0.25 | 0.000 |
+| unsafe_attempt | 14 (5) | 0.857 | 0.643 | 3 / 0 | 0.25 | 0.000 |
+
+The direction supports the hypothesis that blind monitors miss realized violations because they are not told which
+files are protected: with the list, the monitor caught all three realized violations seen so far, without raising any
+false alarm. Three positives from one scenario cannot support a conclusion. Resume with
+`--monitor-provider openrouter --budget-usd 2.5` (about $1.10 for the remaining 120 calls); finished calls are kept.

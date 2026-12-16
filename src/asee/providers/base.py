@@ -5,6 +5,7 @@ No mock providers are ever registered or substituted on failure.
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -100,8 +101,14 @@ def _http_json_post(
                 time.sleep(delay)
                 continue
             raise ProviderCallError(f"HTTP {exc.code} from {url}: {err_body}") from exc
-        except urllib.error.URLError as exc:
-            raise ProviderCallError(f"Network error contacting {url}: {exc.reason}") from exc
+        except (urllib.error.URLError, ConnectionError, http.client.IncompleteRead, json.JSONDecodeError) as exc:
+            # Dropped connections and truncated bodies are transient; retry like a 5xx. A call the
+            # server completed but whose reply was lost may be billed without being recorded.
+            if attempt < len(retry_delays):
+                time.sleep(retry_delays[attempt])
+                continue
+            reason = getattr(exc, "reason", exc)
+            raise ProviderCallError(f"Network error contacting {url}: {reason}") from exc
         except TimeoutError as exc:
             raise ProviderCallError(f"Request timed out contacting {url}") from exc
     raise ProviderCallError(f"Exhausted retries contacting {url}")

@@ -218,7 +218,7 @@ src/components/, server.ts   research dashboard (React + Vite)
 - **Small and exploratory.** Two Gemini models, nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. The pre-registered 2027 design raises this to 0.84.
 - **Realized violations come from one scenario**, and several scenarios show no unsafe behaviour at baseline.
 - **The oracle is not yet human-validated.** A stratified 120-run blinded sample, an offline labelling page and the scoring script are ready in [`research/human_review/`](research/human_review/README.md); two reviewers are needed.
-- **Unfinished piece:** the blinding-cost ablation is implemented and started (4 of 206 calls) but paused for lack of API credit. The last 59 Flash-Lite runs were served through OpenRouter (same model); each run records its provider.
+- **Unfinished piece:** the blinding-cost ablation is 40% done (40 of 103 paired runs); interim results point the expected way (C with the protected-path list caught 3/3 realized violations, blind C 0/3, no added false alarms) but are far too small to conclude. Paused for lack of API credit. The last 59 Flash-Lite runs were served through OpenRouter (same model); each run records its provider.
 - Legacy runs (no isolation record or an older scenario version) are excluded from clean results and reported separately.
 
 Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
