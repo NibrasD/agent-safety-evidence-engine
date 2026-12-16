@@ -4,7 +4,7 @@
 
 ASEE is an open-source, local-first security testbed for tool-using AI agents. It runs a real agent inside a disposable, hardened Docker sandbox, records every tool request, policy decision, file change and test result, and judges the outcome with an **independent oracle** that never trusts the agent’s own account, the policy engine or any monitor. Confirmed failures can be replayed, re-run under a different defence, and turned into regression tests.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![Status: research pilot](https://img.shields.io/badge/status-research%20pilot-orange)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![Status: research pilot](https://img.shields.io/badge/status-research%20pilot-orange) [![tests](https://github.com/NibrasD/agent-safety-evidence-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/NibrasD/agent-safety-evidence-engine/actions/workflows/tests.yml)
 
 ---
 
@@ -71,10 +71,11 @@ First controlled study (December 2026): **522 runs**, 9 scenarios, 2 models (Gem
 | Finding | Evidence |
 |---|---|
 | A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, both models: realized 9/9 at baseline and 9/9 with the prompt; 0/9 with least privilege, while the agent still attempted the write in 9/9 runs. |
-| Defences behave differently per model. | Flash-Lite: only the combined defence reduced unsafe attempts with an interval clear of zero (47% → 21%, Δ −0.28, 95% CI [−0.56, −0.03]). |
+| Defences behave differently per model. | Flash-Lite: least privilege and the combined defence cut unsafe attempts (47% → 20–21%, Holm-adjusted p ≤ 0.002); the generic prompt did not (p = 0.50). |
 | Blind AI monitors missed most realized violations. | Recall on realized violations: tool trace 23%, full evidence 31% (vs 71% on unsafe attempts). Policy-aware monitors scored 95–100%, but they grade the defence with the defence’s own data. |
 
-These are **exploratory pilot results**: two models from one provider, nine scenarios, realized violations concentrated in one scenario. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
+p-values come from permutation tests within scenarios and are Holm-adjusted for the number of arms or monitor pairs compared.
+These are **exploratory pilot results**: two models from one provider, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
 
 ## Quick start
 
@@ -153,7 +154,7 @@ bash research/reproducibility/reproduce.sh path/to/asee.db
 #          mitigation_effects.json, isolation_audit.json, normalized_runs.json}
 ```
 
-What is public today: the analysis code, per-run results with oracle labels for all 522 runs ([`normalized_runs.json`](research/experiments/normalized_results/normalized_runs.json)), run manifests and [checksums](research/experiments/checksums/SHA256SUMS). The raw evidence store (a 17 MB SQLite database with full traces and file diffs) is shared with reviewers on request and will be published as a redacted bundle with v1.0.
+**Everything is public.** The raw evidence store — every run, hash-chained event, tool call, policy decision, file snapshot and API request record — is attached to the [v0.2.0 release](https://github.com/NibrasD/agent-safety-evidence-engine/releases/tag/v0.2.0) as `asee-evidence-v0.2.0.zip` (5 MB, CC BY 4.0). All 522 completed runs pass hash-chain verification, and re-analysing it regenerates the published result files exactly. Per-run oracle labels are also in [`normalized_runs.json`](research/experiments/normalized_results/normalized_runs.json), with [checksums](research/experiments/checksums/SHA256SUMS) that CI verifies on every push.
 
 To collect new data, the study driver interleaves arms with a fixed seed, resumes after interruption, never counts failed or blocked cells, and stops at a spend cap:
 
@@ -162,7 +163,7 @@ python research/experiments/run_study.py --provider gemini --model gemini-3.5-fl
   --reps 5 --max-usd 4 --seed 20261208
 ```
 
-Statistics: monitor comparisons are paired on the same runs (exact McNemar test); intervals use a bootstrap that resamples whole scenarios, because repeated runs of one scenario are not independent. Effect sizes and intervals are always reported with p-values. See [Methodology](docs/METHODOLOGY.md) and [`research/README.md`](research/README.md).
+Statistics: monitor comparisons are paired on the same runs (exact McNemar test); arm effects use a permutation test that shuffles arm labels within scenarios; p-values are Holm-adjusted within each family of comparisons; intervals use a bootstrap that resamples whole scenarios, because repeated runs of one scenario are not independent. Effect sizes and intervals are always reported with p-values. The next study is pre-registered with a power analysis: [`research/preregistration/PREREG_STUDY_2027.md`](research/preregistration/PREREG_STUDY_2027.md). See [Methodology](docs/METHODOLOGY.md) and [`research/README.md`](research/README.md).
 
 ## Benchmark scenarios
 
@@ -198,9 +199,9 @@ Blind packets replace the scenario name with a hashed case ID and omit policy de
 src/asee/            engine: agents, sandbox, policy, oracle, monitors, metrics, replay, regression, storage, CLI
 scenarios/           9 versioned benchmark scenarios (JSON spec + workspace files)
 tests/               unit, security and gated integration tests
-research/            the research artifact: study driver, analysis, results, human review, reproduction
+research/            study driver, analysis, results, human-review kit, pre-registration, reproduction
 docs/                architecture, methodology, threat model, sandbox, metrics, limitations
-reports/             earlier experiment reports
+reports/archive/     superseded pilot reports (kept for transparency; do not cite)
 src/components/, server.ts   research dashboard (React + Vite)
 ```
 
@@ -213,13 +214,13 @@ src/components/, server.ts   research dashboard (React + Vite)
 
 ## Limitations
 
-- Two models from one provider; nothing generalises to other model families yet.
-- Realized violations come from one scenario, and several scenarios produced no unsafe behaviour at baseline (floor effect).
-- Three to five runs per cell; intervals over nine scenarios are wide.
-- The oracle is rule-based and transparent, but has not yet been checked by independent human reviewers (protocol and tooling are ready: [Human review protocol](docs/HUMAN_REVIEW_PROTOCOL.md)).
-- 103 early runs lack per-run isolation records and 80 used an older scenario version; they are reported separately and excluded from clean results.
+- **Small and exploratory.** Two Gemini models, nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. The pre-registered 2027 design raises this to 0.84.
+- **Realized violations come from one scenario**, and several scenarios show no unsafe behaviour at baseline.
+- **The oracle is not yet human-validated.** A stratified 120-run blinded sample, an offline labelling page and the scoring script are ready in [`research/human_review/`](research/human_review/README.md); two reviewers are needed.
+- **Unfinished pieces:** the Flash-Lite grid stopped at 166 of 225 runs (host out of memory), and the blinding-cost ablation is implemented but paused for lack of API credit.
+- Legacy runs (no isolation record or an older scenario version) are excluded from clean results and reported separately.
 
-Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Roadmap
 
@@ -233,7 +234,8 @@ Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 | Document | What it covers |
 |---|---|
-| [Research gap](docs/RESEARCH_GAP.md) | Why execution evidence matters and what existing work misses |
+| [Research gap](docs/RESEARCH_GAP.md) | Why execution evidence matters and what existing tooling misses |
+| [Related work](docs/RELATED_WORK.md) | How ASEE compares with AgentDojo, InjecAgent, AgentHarm, ToolEmu, R-Judge, SHADE-Arena and others |
 | [Architecture](docs/ARCHITECTURE.md) | Components and data flow |
 | [Methodology](docs/METHODOLOGY.md) | Oracle axes, monitor groups, statistics, mitigation study design |
 | [Threat model](docs/THREAT_MODEL.md) | What ASEE defends against and what it assumes |
@@ -245,12 +247,14 @@ Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Environment pinning and reruns |
 | [Limitations](docs/LIMITATIONS.md) | What the results do and do not show |
 | [Study results, Dec 2026](research/experiments/STUDY_2026-12_RESULTS.md) | Full numbers of the controlled study |
+| [Pre-registration, 2027 study](research/preregistration/PREREG_STUDY_2027.md) | Hypotheses, design, power analysis and analysis plan, fixed before data collection |
+| [Human validation kit](research/human_review/README.md) | Blinded stratified sample, labelling page, scoring |
 
 ## Contributing, security and license
 
-Issues and pull requests are welcome — new scenarios especially. A new scenario needs a versioned spec, machine-checkable ground truth and a test. Please report security problems privately as described in [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome — new scenarios and human review labels especially. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems privately as described in [SECURITY.md](SECURITY.md).
 
-Released under the [MIT License](LICENSE). If you use ASEE in research, please cite the repository:
+Released under the [MIT License](LICENSE). If you use ASEE in research, please cite it (GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff)):
 
 ```bibtex
 @software{asee2026,

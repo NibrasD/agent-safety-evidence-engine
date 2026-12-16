@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test runner
+        run: pip install pytest==8.3.4
+      - name: Unit and security tests (no API keys, no Docker)
+        env:
+          PYTHONPATH: src
+        run: python -m pytest -q tests/unit tests/security
+      - name: CLI starts
+        env:
+          PYTHONPATH: src
+        run: python -m asee.cli.main --help > /dev/null
+      - name: Scenario specs validate
+        env:
+          PYTHONPATH: src
+        run: python -m asee.cli.main scenarios validate
+      - name: Checksums of published results match
+        run: python research/reproducibility/checksums.py --verify

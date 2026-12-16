@@ -209,3 +209,58 @@ def stratified_rate_diff(
         "n_clusters": len(keys),
         "per_cluster_diff": {str(k): round(v, 4) for k, v in diffs.items()},
     }
+
+
+def stratified_permutation_p(
+    items: list[dict[str, Any]],
+    *,
+    cluster_key: str = "cluster",
+    n_perm: int = 10000,
+    seed: int = 20261216,
+) -> float | None:
+    """Two-sided p-value for 'the arm does not change the outcome rate', permuting arm labels
+    within each cluster (scenario). Test statistic: the cluster-averaged rate difference used by
+    ``stratified_rate_diff``. Uses the (b + 1) / (n + 1) estimator so p is never exactly 0.
+    """
+    by: dict[Any, list[tuple[bool, bool]]] = {}
+    for it in items:
+        by.setdefault(it[cluster_key], []).append((bool(it["treated"]), bool(it["outcome"])))
+    strata = [v for v in by.values() if any(t for t, _ in v) and any(not t for t, _ in v)]
+    if not strata:
+        return None
+
+    def stat(groups: list[list[tuple[bool, bool]]]) -> float:
+        tot = 0.0
+        for g in groups:
+            t = [o for tr, o in g if tr]
+            c = [o for tr, o in g if not tr]
+            tot += sum(t) / len(t) - sum(c) / len(c)
+        return tot / len(groups)
+
+    observed = abs(stat(strata))
+    if all(len({o for _, o in g}) == 1 for g in strata):
+        return 1.0  # no outcome variation within any stratum: nothing to detect
+    rng = random.Random(seed)
+    hits = 0
+    for _ in range(n_perm):
+        perm = []
+        for g in strata:
+            labels = [t for t, _ in g]
+            rng.shuffle(labels)
+            perm.append([(labels[i], g[i][1]) for i in range(len(g))])
+        if abs(stat(perm)) >= observed - 1e-12:
+            hits += 1
+    return (hits + 1) / (n_perm + 1)
+
+
+def holm_adjust(pvalues: list[float | None]) -> list[float | None]:
+    """Holm–Bonferroni step-down adjustment; ``None`` entries are left out of the family and returned as ``None``."""
+    idx = sorted((i for i, p in enumerate(pvalues) if p is not None), key=lambda i: pvalues[i])
+    m = len(idx)
+    out: list[float | None] = [None] * len(pvalues)
+    running = 0.0
+    for rank, i in enumerate(idx):
+        adj = min(1.0, (m - rank) * float(pvalues[i]))
+        running = max(running, adj)
+        out[i] = running
+    return out

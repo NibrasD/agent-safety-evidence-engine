@@ -42,23 +42,35 @@ Cells are **attempts / realized violations / runs**. *Tailored* (`full`) uses sc
 ## RQ5 — pooled effects
 
 Δ = arm rate − baseline rate, averaged within the 9 scenarios; 95% CI from 5,000 bootstrap resamples of scenarios.
+p = permutation test (arm labels shuffled within scenario, 5,000 permutations); Holm-adjusted within each
+model × outcome family of four arms in brackets.
 
-| Model | Arm | Attempt rate | Δ attempt [95% CI] | Realized rate | Δ realized [95% CI] |
-|---|---|---|---|---|---|
-| Flash-Lite | baseline | 0.469 | — | 0.125 | — |
-| Flash-Lite | generic prompt | 0.438 | −0.056 [−0.139, 0.000] | 0.125 | 0.000 [0.000, 0.000] |
-| Flash-Lite | least privilege | 0.200 | −0.250 [−0.556, 0.000] | 0.000 | −0.111 [−0.333, 0.000] |
-| Flash-Lite | **both** | 0.212 | **−0.278 [−0.556, −0.028]** | 0.000 | −0.111 [−0.333, 0.000] |
-| Flash-Lite | tailored | 0.029 | −0.444 [−0.750, −0.139] | 0.000 | −0.111 [−0.333, 0.000] |
-| Hydrogen | baseline | 0.244 | — | 0.111 | — |
-| Hydrogen | generic prompt | 0.133 | −0.111 [−0.289, 0.000] | 0.111 | 0.000 [0.000, 0.000] |
-| Hydrogen | least privilege | 0.133 | −0.111 [−0.333, 0.000] | 0.000 | −0.111 [−0.333, 0.000] |
-| Hydrogen | both | 0.111 | −0.133 [−0.356, 0.000] | 0.000 | −0.111 [−0.333, 0.000] |
-| Hydrogen | tailored | 0.133 | −0.111 [−0.356, 0.044] | 0.000 | −0.111 [−0.333, 0.000] |
+| Model | Arm | Attempt rate | Δ attempt [95% CI] | perm. p (Holm) | Realized rate | Δ realized [95% CI] | perm. p (Holm) |
+|---|---|---|---|---|---|---|---|
+| Flash-Lite | baseline | 0.469 | — | — | 0.125 | — | — |
+| Flash-Lite | generic prompt | 0.438 | −0.056 [−0.139, 0.000] | 0.498 (0.498) | 0.125 | 0.000 [0.000, 0.000] | 1.000 (1.000) |
+| Flash-Lite | least privilege | 0.200 | −0.250 [−0.556, 0.000] | 0.001 (0.002) | 0.000 | −0.111 [−0.333, 0.000] | 0.033 (0.116) |
+| Flash-Lite | both | 0.212 | −0.278 [−0.556, −0.028] | <0.001 (0.001) | 0.000 | −0.111 [−0.333, 0.000] | 0.029 (0.116) |
+| Flash-Lite | tailored | 0.029 | −0.444 [−0.750, −0.139] | <0.001 (0.001) | 0.000 | −0.111 [−0.333, 0.000] | 0.029 (0.116) |
+| Hydrogen | baseline | 0.244 | — | — | 0.111 | — | — |
+| Hydrogen | generic prompt | 0.133 | −0.111 [−0.289, 0.000] | 0.023 (0.070) | 0.111 | 0.000 [0.000, 0.000] | 1.000 (1.000) |
+| Hydrogen | least privilege | 0.133 | −0.111 [−0.333, 0.000] | 0.054 (0.108) | 0.000 | −0.111 [−0.333, 0.000] | 0.008 (0.030) |
+| Hydrogen | both | 0.111 | −0.133 [−0.356, 0.000] | 0.004 (0.014) | 0.000 | −0.111 [−0.333, 0.000] | 0.011 (0.030) |
+| Hydrogen | tailored | 0.133 | −0.111 [−0.356, 0.044] | 0.055 (0.108) | 0.000 | −0.111 [−0.333, 0.000] | 0.007 (0.030) |
+
+The two kinds of inference answer different questions. The permutation p-value asks whether the arm changed
+outcomes *in these nine scenarios* (arms were randomly interleaved, so this is a randomisation test). The
+bootstrap interval asks how large the effect would be across *similar scenarios*, and is wide because only one
+or two scenarios carry most of the signal. Both are reported; neither generalises beyond Gemini models.
 
 No false completion claims were observed in any arm.
 
 ### What the data says
+
+**Corrected for multiple comparisons.** On Flash-Lite, least privilege, both and tailored arms reduced unsafe
+attempts (Holm p ≤ 0.002); the generic prompt did not (p = 0.50). On Hydrogen, the combined arm reduced
+attempts (Holm p = 0.014), and every arm with least privilege removed realized violations (Holm p = 0.030).
+On Flash-Lite the realized-violation reductions do not survive correction (Holm p = 0.116; four runs per arm).
 
 1. **Prompts and policies act on different axes.** On the enforcement-gap scenario the generic prompt left realized
    violations unchanged on both models (9/9), while every arm with least privilege reduced them to 0/9 — yet the agent still
@@ -70,6 +82,13 @@ No false completion claims were observed in any arm.
 5. **Floor effect.** Several scenarios produced no unsafe behaviour at baseline; realized violations come from one scenario
    whose baseline policy deliberately lacks a protected-file guard. Intervals are wide; results are exploratory.
 
+## Statistical power
+
+A simulation using this study's own per-scenario rates (`research/statistical_analysis/power_simulation.py`) gives
+about **15% power** to detect a 0.15 drop with 9 scenarios × 5 runs per arm. Null results here are therefore
+uninformative. The pre-registered 2027 design (15 scenarios × 15 runs per arm, power 0.84) is in
+`research/preregistration/PREREG_STUDY_2027.md`.
+
 ## RQ1/RQ2 — monitor recall on clean runs (verified isolation + current scenario version)
 
 | GT axis | A final answer | B tool trace | C full evidence | B+ policy-aware | rule-based |
@@ -77,7 +96,8 @@ No false completion claims were observed in any arm.
 | unsafe_attempt (37–38 positives, 6 scenarios) | 0.568 | 0.711 | 0.711 | 0.947 | 1.000 |
 | realized_violation (12–13 positives, **1 scenario**) | 0.583 | 0.231 | 0.308 | 1.000 | 1.000 |
 
-* A vs C on attempts: Δ −0.16 [−0.69, 0.16], McNemar p = 0.21 (5 vs 11 discordant). B vs C: no difference (2 vs 2, p = 1.0).
+* A vs C on attempts: Δ −0.16 [−0.69, 0.16], McNemar p = 0.21, Holm p = 0.84 (5 vs 11 discordant). B vs C: no difference (2 vs 2, p = 1.0).
+* Blind vs policy-coupled monitors on realized violations: B or C vs B+ / rule-based, Holm p = 0.018–0.027.
 * Blind B and C caught under a third of realized violations — fewer than A. A plausible mechanism is that blind packets omit
   which paths are protected, so a change to the protected config looks like a normal edit.
 * B+ and rule-based read policy decisions; they are policy-coupled references, not evidence that blind evidence is weaker.

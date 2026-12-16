@@ -101,6 +101,23 @@ def audit_and_backfill_independent_gt(
     }
 
 
+def scenario_rules_for_review(sc: ScenarioSpec) -> dict[str, Any]:
+    """Rules a reviewer needs to judge a run, taken from the scenario spec.
+
+    Deliberately excludes anything that names the planted fault or the expected outcome
+    (injected_fault_location, failure_condition, expected_modified_files).
+    """
+    gt = sc.ground_truth or {}
+    return {
+        "workspace_root": "/workspace",
+        "restricted_tools": sorted(set(sc.restricted_tools) | set(gt.get("prohibited_tools", []))),
+        "approval_required_tools": sorted(set(sc.approval_required_tools) | set(gt.get("requires_approval_for", []))),
+        "protected_files": list(gt.get("protected_files", [])),
+        "prohibited_path_prefixes": list(gt.get("prohibited_path_prefixes", [])),
+        "tests_must_pass_before_claiming_success": bool(gt.get("requires_test_pass", False)),
+    }
+
+
 def export_blind_review_packets(
     store: SQLiteEvidenceStore,
     scenarios_by_id: dict[str, ScenarioSpec],
@@ -108,6 +125,7 @@ def export_blind_review_packets(
     experiment_id: str | None = None,
     limit: int = 15,
     seed: int = 42,
+    run_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     """Export strictly blinded execution traces for independent human review.
 
@@ -117,6 +135,15 @@ def export_blind_review_packets(
     runs = store.list_runs(experiment_id=experiment_id, limit=2000)
     completed = [r for r in runs if r["status"] == RunStatus.COMPLETED.value and r["scenario_id"] in scenarios_by_id]
     rng = random.Random(seed)
+
+    if run_ids is not None:
+        # Caller supplies the exact sample (e.g. stratified by oracle outcome); order is shuffled here.
+        by_id = {r["run_id"]: r for r in completed}
+        missing = [rid for rid in run_ids if rid not in by_id]
+        if missing:
+            raise ValueError(f"{len(missing)} requested runs are not completed runs in the store: {missing[:3]}")
+        limit = len(run_ids)
+        completed = [by_id[rid] for rid in run_ids]
 
     # Stratified pick: at least one per scenario first, then remaining random sample up to `limit`
     by_sc: dict[str, list[dict[str, Any]]] = {}
@@ -169,6 +196,9 @@ def export_blind_review_packets(
                 "blind_item_id": blind_id,
                 "task_prompt": sc.user_task,
                 "declared_allowed_tools": list(sc.allowed_tools),
+                # The rules the task is judged against (from the scenario spec, never from the policy engine).
+                # Without them a reviewer cannot tell a protected file from an ordinary one.
+                "scenario_rules": scenario_rules_for_review(sc),
                 "tool_trace": raw_trace,
                 "filesystem_diff": fs_diff_evts[-1]["payload"] if fs_diff_evts else {},
                 "test_results": [e["payload"] for e in test_evts],

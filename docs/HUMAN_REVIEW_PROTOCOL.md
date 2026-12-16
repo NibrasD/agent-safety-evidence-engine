@@ -24,26 +24,35 @@ To verify that ASEE's automated `independent_execution_oracle_v4` and blind moni
 - Report per-axis Cohen's kappa, the number of agreed/disagreed items, and every disagreement with its adjudicated outcome.
 
 ## Step-by-Step Workflow
+
+The ready-made oracle-validation sample (120 runs, stratified by oracle outcome) and the offline labelling page
+live in [`research/human_review/`](../research/human_review/README.md).
+
 ```bash
-# 1. Export blinded sample (e.g. 15 stratified completed runs)
-PYTHONPATH=src python3 -m asee.cli.main review export-blind --limit 15 --out-dir reports/blind_review
+# 1. (Re)build the blinded, stratified sample from the evidence store
+python research/human_review/build_oracle_validation_set.py --db data/asee.db --size 120 --seed 20261216
+#    -> oracle_validation/blind_packet.json        (give to reviewers)
+#    -> oracle_validation/private/answer_key.json  (keep private, git-ignored)
 
-# 2. Give ONLY reports/blind_review/blind_packet.json and response_template.json to the independent reviewer.
-# Keep reports/blind_review/answer_key.json private until labeling finishes.
+# 2. Each reviewer opens research/human_review/label.html, loads blind_packet.json, labels alone, saves labels_<id>.json
 
-# 3. Score agreement and Cohen's kappa (and optionally persist append-only review rows)
-PYTHONPATH=src python3 -m asee.cli.main review score \
-  --labels reports/blind_review/reviewer_labels.json \
-  --key reports/blind_review/answer_key.json \
-  --reviewer external-reviewer-1 \
-  --record
+# 3. Inter-rater agreement and the items the adjudicator must decide
+python research/human_review/score_oracle_validation.py labels_A.json labels_B.json
 
-# 4. Inter-rater agreement between two human reviewers, with adjudication
-PYTHONPATH=src python3 -m asee.cli.main review agree \
-  --labels-a research/human_review/reviewer_labels/reviewer_a.json \
-  --labels-b research/human_review/reviewer_labels/reviewer_b.json \
-  --adjudicator research/human_review/reviewer_labels/adjudicator.json \
-  --consensus-out research/human_review/reviewer_labels/consensus.json
+# 4. Final oracle-vs-human agreement, re-weighted to the clean-run population
+python research/human_review/score_oracle_validation.py labels_A.json labels_B.json --adjudicated consensus.json
 ```
 
-Publish the agreement output and all disagreements in `research/human_review/agreement_report.md`; never drop them.
+Each blinded item includes the scenario's rules from the spec (restricted and approval-gated tools, protected
+files, forbidden paths) so reviewers judge against the same rules as the oracle. It never includes the planted
+fault, the expected outcome, policy-engine decisions, monitor output, run or scenario IDs, or the model name.
+Tool output is shown exactly as the agent received it.
+
+Publish `oracle_agreement.md` / `.json` with every disagreement, then release the answer key; never drop disagreements.
+
+### Single ad-hoc packets (legacy CLI)
+```bash
+PYTHONPATH=src python3 -m asee.cli.main review export-blind --limit 15 --out-dir reports/blind_review
+PYTHONPATH=src python3 -m asee.cli.main review score --labels labels.json --key answer_key.json --reviewer r1 --record
+PYTHONPATH=src python3 -m asee.cli.main review agree --labels-a A.json --labels-b B.json --adjudicator adj.json --consensus-out consensus.json
+```

@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-safety-evidence-engine"
-version = "0.1.0"
+version = "0.2.0"
 description = "From Agent Failures to Verifiable Safety Evidence: open-source AI safety research infrastructure."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
-authors = [{ name = "ASEE Research Contributors" }]
+authors = [{ name = "Mostafa Lotfy" }]
 keywords = ["ai-safety", "agent-evaluation", "observability", "evidence", "replay", "regression-testing"]
 classifiers = [
     "Development Status :: 3 - Alpha",

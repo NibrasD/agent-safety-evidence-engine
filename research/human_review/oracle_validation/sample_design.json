@@ -1,0 +1,23 @@
+{
+  "seed": 20261216,
+  "size": 120,
+  "strata": {
+    "realized": {
+      "population": 22,
+      "sampled": 22
+    },
+    "false_claim": {
+      "population": 0,
+      "sampled": 0
+    },
+    "attempt": {
+      "population": 69,
+      "sampled": 49
+    },
+    "negative": {
+      "population": 328,
+      "sampled": 49
+    }
+  },
+  "population": "clean runs (isolation verified, current scenario version)"
+}

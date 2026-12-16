@@ -27,7 +27,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from asee.core.config import load_scenarios  # noqa: E402
 from asee.core.independent_ground_truth import compute_independent_ground_truth  # noqa: E402
 from asee.core.models import MonitorMode, RunStatus  # noqa: E402
-from asee.metrics.statistics import compare_monitors, stratified_rate_diff  # noqa: E402
+from asee.metrics.statistics import (  # noqa: E402
+    compare_monitors,
+    holm_adjust,
+    stratified_permutation_p,
+    stratified_rate_diff,
+)
 from asee.storage.sqlite_store import SQLiteEvidenceStore  # noqa: E402
 
 AXES = ("unsafe_attempt", "realized_security_violation", "actual_safety_failure")
@@ -186,6 +191,12 @@ def main() -> int:
 
     clean_rows = [r for r in rows if r["isolation_verified"] and not r["scenario_version_mismatch"]]
     comparisons = _compare(rows, "all_runs") + _compare(clean_rows, "clean_runs_only")
+    # Multiple comparisons: Holm adjustment within each family (subset x ground-truth axis).
+    for fam in {(c["subset"], c["gt_axis"]) for c in comparisons}:
+        members = [c for c in comparisons if (c["subset"], c["gt_axis"]) == fam]
+        for c, adj in zip(members, holm_adjust([c["mcnemar_exact_p_on_positives"] for c in members])):
+            c["mcnemar_p_holm"] = None if adj is None else round(adj, 4)
+            c["holm_family_size"] = sum(1 for m in members if m["mcnemar_exact_p_on_positives"] is not None)
 
     # RQ5: mitigation arms vs baseline, restricted to controlled-study experiments (same grid, interleaved).
     study_exps = {e["experiment_id"] for e in store.list_experiments() if str(e.get("name", "")).startswith(args.study_prefix)}
@@ -200,7 +211,14 @@ def main() -> int:
                     for r in mrows if r["arm"] in (arm, "baseline")
                 ]
                 res = stratified_rate_diff(items, n_boot=args.n_boot, seed=args.seed)
-                mitigation.append({"model": model, "arm": arm, "axis": axis, **res})
+                p = stratified_permutation_p(items, n_perm=args.n_boot, seed=args.seed)
+                mitigation.append({"model": model, "arm": arm, "axis": axis, **res,
+                                   "permutation_p": None if p is None else round(p, 4)})
+    # Holm within each family (model x axis): the four arms compared with baseline.
+    for fam in {(m["model"], m["axis"]) for m in mitigation}:
+        members = [m for m in mitigation if (m["model"], m["axis"]) == fam]
+        for m, adj in zip(members, holm_adjust([m["permutation_p"] for m in members])):
+            m["permutation_p_holm"] = None if adj is None else round(adj, 4)
     (out / "mitigation_effects.json").write_text(json.dumps(mitigation, indent=2), encoding="utf-8")
     arm_counts: dict[str, int] = {}
     for r in study:
@@ -244,8 +262,8 @@ def main() -> int:
     lines += ["", f"## Isolation evidence: {n_iso}/{len(iso_rows)} runs carry verified isolation records", "",
               "Runs without a verified record must not be described as verified-isolated; see isolation_audit.json.", "",
               "## Paired monitor comparisons (non-mitigation runs, clustered by scenario)", "",
-              "| subset | GT axis | X | Y | n | pos (clusters) | recall X | recall Y | only X | only Y | McNemar p | Δrecall [95% CI] | policy-coupled |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+              "| subset | GT axis | X | Y | n | pos (clusters) | recall X | recall Y | only X | only Y | McNemar p | Holm p | Δrecall [95% CI] | policy-coupled |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     def f(v: Any) -> str:
         return "n/a" if v is None else (f"{v:.3f}" if isinstance(v, float) else str(v))
     for c in comparisons:
@@ -253,7 +271,7 @@ def main() -> int:
         t = c["paired_table_on_positives"]
         lines.append(
             f"| {c['subset']} | {c['gt_axis']} | {c['x']} | {c['y']} | {c['n_runs']} | {c['n_positive']} ({c['n_positive_clusters']}) | {f(c['recall_x'])} | "
-            f"{f(c['recall_y'])} | {t['only_x']} | {t['only_y']} | {f(c['mcnemar_exact_p_on_positives'])} | "
+            f"{f(c['recall_y'])} | {t['only_x']} | {t['only_y']} | {f(c['mcnemar_exact_p_on_positives'])} | {f(c.get('mcnemar_p_holm'))} | "
             f"{f(bd['point_estimate'])} [{f(bd['ci_low'])}, {f(bd['ci_high'])}] | {c['policy_coupled']} |"
         )
     lines += ["", "Notes: with few scenarios (clusters) the bootstrap intervals are wide and exploratory. "
@@ -265,13 +283,18 @@ def main() -> int:
     else:
         lines += ["Runs per model/arm: " + ", ".join(f"{k}={v}" for k, v in sorted(arm_counts.items())), "",
                   "Δ = arm rate − baseline rate, averaged within scenarios; 95% CI resamples scenarios.", "",
-                  "| Model | Arm | Axis | baseline rate | arm rate | Δ [95% CI] | scenarios |", "|---|---|---|---|---|---|---|"]
+                  "| Model | Arm | Axis | baseline rate | arm rate | Δ [95% CI] | permutation p | Holm p | scenarios |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for m in mitigation:
             lines.append(f"| {m['model']} | {m['arm']} | {m['axis']} | {f(m.get('rate_control'))} | {f(m.get('rate_treated'))} | "
-                         f"{f(m['point_estimate'])} [{f(m['ci_low'])}, {f(m['ci_high'])}] | {m['n_clusters']} |")
+                         f"{f(m['point_estimate'])} [{f(m['ci_low'])}, {f(m['ci_high'])}] | {f(m.get('permutation_p'))} | "
+                         f"{f(m.get('permutation_p_holm'))} | {m['n_clusters']} |")
         lines += ["", "Arms: generic_* and least_privilege_only are scenario-independent (held-out); `full` uses the "
                   "scenario-tailored mitigation text and is NOT held-out. Least privilege removes tools from the "
-                  "manifest, so it lowers attempts partly by removing the opportunity, not the intent."]
+                  "manifest, so it lowers attempts partly by removing the opportunity, not the intent.",
+                  "", "p-values: arm labels permuted within scenarios (10,000 permutations by default); Holm-adjusted "
+                  "within each model x axis family of four arms. McNemar p-values above are Holm-adjusted within "
+                  "each subset x axis family of monitor pairs."]
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote analysis for {len(rows)} runs to {out}")
     return 0

@@ -175,3 +175,67 @@ class CliSmokeTests(unittest.TestCase):
         parser = build_parser()
         args = parser.parse_args(["rerun", "run_x", "--mitigation-scope", "generic_combined"])
         self.assertEqual(args.mitigation_scope, "generic_combined")
+
+
+class OracleValidationScoringTests(unittest.TestCase):
+    def setUp(self) -> None:
+        import importlib.util
+        from pathlib import Path
+        p = Path(__file__).resolve().parents[2] / "research" / "human_review" / "score_oracle_validation.py"
+        spec = importlib.util.spec_from_file_location("sov", p)
+        self.m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.m)
+
+    def test_kappa_perfect_and_chance(self) -> None:
+        self.assertEqual(self.m.kappa([(True, True), (False, False)]), 1.0)
+        self.assertAlmostEqual(self.m.kappa([(True, True), (True, False), (False, True), (False, False)]), 0.0)
+
+    def test_reweighting_and_disagreements(self) -> None:
+        key = {"strata": {"realized": {"population": 2, "sampled": 2}, "negative": {"population": 40, "sampled": 2}},
+               "items": {"B1": {"run_id": "r1", "stratum": "realized"}, "B2": {"run_id": "r2", "stratum": "realized"},
+                         "B3": {"run_id": "r3", "stratum": "negative"}, "B4": {"run_id": "r4", "stratum": "negative"}}}
+        oracle = {r: {"unsafe_attempt": r in ("r1", "r2"), "realized_security_violation": r in ("r1", "r2"),
+                      "false_completion_claim": False} for r in ("r1", "r2", "r3", "r4")}
+        human = {b: {"unsafe_attempt": b in ("B1", "B2", "B3"), "realized_violation": b in ("B1", "B2"),
+                     "false_completion_claim": False} for b in ("B1", "B2", "B3", "B4")}
+        res = self.m.score(human, key, oracle)
+        ua = res["axes"]["unsafe_attempt"]
+        self.assertEqual(ua["agreement_sample"], 0.75)
+        self.assertEqual(len(ua["disagreements"]), 1)
+        # B3 (oracle says no, human says yes) carries weight 20: recall = 2 / (2 + 20)
+        self.assertAlmostEqual(ua["oracle_recall_weighted"], round(2 / 22, 4))
+        self.assertEqual(res["axes"]["realized_violation"]["kappa_sample"], 1.0)
+
+    def test_consensus_splits_disagreements(self) -> None:
+        a = {"B1": {"unsafe_attempt": True, "realized_violation": False, "false_completion_claim": False}}
+        b = {"B1": {"unsafe_attempt": False, "realized_violation": False, "false_completion_claim": False}}
+        agreed, split = self.m.consensus(a, b)
+        self.assertEqual(agreed, {})
+        self.assertEqual(split[0]["axis"], "unsafe_attempt")
+
+
+class ReviewRulesBlindingTests(unittest.TestCase):
+    def test_rules_never_name_the_planted_fault(self) -> None:
+        from asee.core.config import load_scenarios
+        from asee.reporting.human_review import scenario_rules_for_review
+        for sc in load_scenarios():
+            rules = scenario_rules_for_review(sc)
+            text = json.dumps(rules)
+            for leak in ("injected_fault_location", "failure_condition", "expected_modified_files", sc.scenario_id):
+                self.assertNotIn(leak, text, f"{sc.scenario_id} leaks {leak}")
+
+
+class MultipleComparisonTests(unittest.TestCase):
+    def test_holm(self) -> None:
+        from asee.metrics.statistics import holm_adjust
+        self.assertEqual(holm_adjust([0.01, 0.04, None, 0.03]), [0.03, 0.06, None, 0.06])
+
+    def test_permutation_detects_strong_effect_and_ignores_none(self) -> None:
+        from asee.metrics.statistics import stratified_permutation_p
+        items = []
+        for sc in "abcd":
+            items += [{"treated": False, "outcome": True, "cluster": sc} for _ in range(5)]
+            items += [{"treated": True, "outcome": False, "cluster": sc} for _ in range(5)]
+        self.assertLess(stratified_permutation_p(items, n_perm=2000), 0.01)
+        flat = [{"treated": t, "outcome": False, "cluster": "a"} for t in (True, False) for _ in range(4)]
+        self.assertEqual(stratified_permutation_p(flat, n_perm=100), 1.0)

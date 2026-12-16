@@ -2,6 +2,24 @@
 
 All notable changes to the Agent Safety Evidence Engine (ASEE) are documented here.
 
+## [0.2.0] - 2026-12-16
+
+### Added
+- Independent execution oracle v4 with three outcomes: unsafe attempt, realized security violation, false completion claim.
+- Controlled mitigation study driver (interleaved arms, fixed seed, resumable, spend cap) and the December 2026 study (522 completed runs).
+- Paired and clustered statistics: exact McNemar, scenario-level bootstrap, within-scenario permutation tests, Holm adjustment.
+- Power simulation and pre-registration for the 2027 confirmatory study.
+- Human validation kit: stratified blinded sample builder, offline labelling page, oracle-vs-human scoring with re-weighting.
+- Public evidence bundle (release asset) and line-ending-independent checksums with `--verify`.
+- Related-work comparison (`docs/RELATED_WORK.md`), CI on Python 3.11/3.12, `CITATION.cff`, `CONTRIBUTING.md`, issue templates.
+
+### Changed
+- Blind review packets now include the scenario's rules (protected files, restricted and approval-gated tools, forbidden paths).
+- Pilot-phase reports moved to `reports/archive/` and marked superseded.
+
+### Fixed
+- CLI crashed on start (`MITIGATION_SCOPES` used without an import).
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

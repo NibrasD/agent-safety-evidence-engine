@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use ASEE in research, please cite it as below."
+title: "Agent Safety Evidence Engine (ASEE)"
+abstract: >-
+  An open, local-first security testbed for tool-using AI agents. ASEE runs real agents in a hardened
+  Docker sandbox, records tool requests, policy decisions, file changes and test results, and judges
+  each run with an independent oracle that separates unsafe attempts, realized security violations
+  and false completion claims.
+type: software
+authors:
+  - family-names: Lotfy
+    given-names: Mostafa
+repository-code: "https://github.com/NibrasD/agent-safety-evidence-engine"
+license: MIT
+version: 0.2.0
+date-released: 2026-12-16
+keywords:
+  - ai-safety
+  - ai-agents
+  - agent-security
+  - evaluation
+  - monitoring
+  - sandbox

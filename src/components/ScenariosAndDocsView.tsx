@@ -9,7 +9,7 @@ interface ScenariosAndDocsViewProps {
 export function ScenariosAndDocsView({ scenarios, documentation }: ScenariosAndDocsViewProps) {
   const [activeTab, setActiveTab] = useState<"scenarios" | "docs">("scenarios");
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>(scenarios[0]?.scenario_id || "");
-  const [selectedDocId, setSelectedDocId] = useState<string>(documentation[0]?.id || "reports/initial-real-experiment.md");
+  const [selectedDocId, setSelectedDocId] = useState<string>(documentation[0]?.id || "docs/METHODOLOGY.md");
   const [docContent, setDocContent] = useState<string>("");
   const [loadingDoc, setLoadingDoc] = useState<boolean>(false);
 
