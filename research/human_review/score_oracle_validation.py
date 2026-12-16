@@ -99,6 +99,9 @@ def main() -> int:
     ap.add_argument("labels", nargs="+")
     ap.add_argument("--adjudicated", help="adjudicated consensus labels; overrides reviewer consensus")
     ap.add_argument("--key", default=str(KEY))
+    ap.add_argument("--out-name", default="oracle_agreement",
+                    help="output file stem; use ai_auditor_<model> for AI-auditor baselines")
+    ap.add_argument("--ai", action="store_true", help="labels come from an AI auditor, not human reviewers")
     args = ap.parse_args()
 
     key = json.loads(Path(args.key).read_text(encoding="utf-8"))
@@ -121,8 +124,12 @@ def main() -> int:
         report["reference"] = "single reviewer (preliminary; protocol requires two plus adjudication)"
     report.update(score(reference, key, oracle))
 
-    (OUT / "oracle_agreement.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    lines = ["# Oracle vs human reviewers", "", f"Reference: {report['reference']}. Items scored: {report['items_scored']}.", "",
+    out_dir = OUT / "private" if args.ai else OUT  # AI results reveal oracle labels: private until human labelling ends
+    out_dir.mkdir(exist_ok=True)
+    report["reviewer_kind"] = "AI auditor (NOT human validation)" if args.ai else "human"
+    (out_dir / f"{args.out_name}.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    title = "# Oracle vs AI auditor — baseline, NOT human validation" if args.ai else "# Oracle vs human reviewers"
+    lines = [title, "", f"Reference: {report['reference']}. Items scored: {report['items_scored']}.", "",
              "| Axis | n | Agreement (sample) | Cohen's kappa | Agreement (re-weighted) | Oracle precision | Oracle recall | Disagreements |",
              "|---|---|---|---|---|---|---|---|"]
     for axis, r in report["axes"].items():
@@ -132,8 +139,8 @@ def main() -> int:
         lines += ["", "Inter-rater kappa: " + ", ".join(f"{k} {v['kappa']} (n={v['n']})" for k, v in report["inter_rater"].items()),
                   f"Reviewer disagreements awaiting adjudication: {len(report['reviewer_disagreements_to_adjudicate'])}"]
     lines += ["", "Precision/recall are re-weighted to the clean-run population (stratum weight = population / sampled).",
-              "Every disagreement is listed in oracle_agreement.json."]
-    (OUT / "oracle_agreement.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+              f"Every disagreement is listed in {args.out_name}.json."]
+    (out_dir / f"{args.out_name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     return 0
 
