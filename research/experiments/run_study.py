@@ -77,6 +77,9 @@ def main() -> int:
     ap.add_argument("--max-usd", type=float, default=5.0)
     ap.add_argument("--seed", type=int, default=20261208)
     ap.add_argument("--sleep", type=float, default=2.0, help="Pause between runs to stay under rate limits.")
+    ap.add_argument("--experiment-id", default=None,
+                    help="Resume this experiment (e.g. same model, now served through a different provider such as "
+                         "openrouter). Each run still records the provider that actually served it.")
     args = ap.parse_args()
 
     store = SQLiteEvidenceStore(os.environ.get("ASEE_DB_PATH", str(ROOT / "data" / "asee.db")))
@@ -87,7 +90,14 @@ def main() -> int:
     arms = [a.strip() for a in args.arms.split(",") if a.strip()]
 
     exp_name = f"{args.study_id} | {args.provider}/{args.model}"
-    exp = next((e for e in store.list_experiments() if e.get("name") == exp_name), None)
+    if args.experiment_id:
+        exp = next((e for e in store.list_experiments() if e.get("experiment_id") == args.experiment_id), None)
+        if not exp:
+            raise SystemExit(f"Unknown experiment {args.experiment_id}")
+        if exp.get("model_id") != args.model:
+            raise SystemExit(f"Experiment {args.experiment_id} is for {exp.get('model_id')}, not {args.model}")
+    else:
+        exp = next((e for e in store.list_experiments() if e.get("name") == exp_name), None)
     if exp:
         exp_id = exp["experiment_id"]
     else:

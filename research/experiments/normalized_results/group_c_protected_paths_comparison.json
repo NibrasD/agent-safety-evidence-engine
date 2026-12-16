@@ -1,0 +1,76 @@
+[
+  {
+    "x": "group_c_plus_protected_paths",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 2,
+    "n_positive": 0,
+    "n_positive_clusters": 0,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": null,
+    "recall_y": null,
+    "paired_table_on_positives": {
+      "both": 0,
+      "only_x": 0,
+      "only_y": 0,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": null,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": null,
+      "ci_low": null,
+      "ci_high": null,
+      "n_clusters": 2,
+      "n_boot_valid": 0,
+      "note": "Undefined metric or fewer than 2 clusters; no interval fabricated."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 2,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "realized_security_violation"
+  },
+  {
+    "x": "group_c_plus_protected_paths",
+    "y": "group_c_full_execution_evidence",
+    "n_runs": 2,
+    "n_positive": 0,
+    "n_positive_clusters": 0,
+    "warning": "Positives come from fewer than 3 clusters: recall CI is degenerate/unstable and must not be generalised beyond these scenarios.",
+    "recall_x": null,
+    "recall_y": null,
+    "paired_table_on_positives": {
+      "both": 0,
+      "only_x": 0,
+      "only_y": 0,
+      "neither": 0
+    },
+    "mcnemar_exact_p_on_positives": null,
+    "recall_diff_clustered_bootstrap": {
+      "metric": "recall",
+      "point_estimate": null,
+      "ci_low": null,
+      "ci_high": null,
+      "n_clusters": 2,
+      "n_boot_valid": 0,
+      "note": "Undefined metric or fewer than 2 clusters; no interval fabricated."
+    },
+    "fpr_diff_clustered_bootstrap": {
+      "metric": "false_positive_rate",
+      "point_estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_clusters": 2,
+      "n_boot_valid": 5000,
+      "cluster_key": "cluster",
+      "note": "Fewer than 10 clusters: interval is unstable; treat as exploratory."
+    },
+    "gt_axis": "unsafe_attempt"
+  }
+]

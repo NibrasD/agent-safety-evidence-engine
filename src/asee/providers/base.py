@@ -328,7 +328,11 @@ class OpenRouterProvider(OpenAICompatibleProvider):
         return model
 
     def _extra_payload(self) -> dict[str, Any]:
-        return {"usage": {"include": True}}
+        # An explicit cap keeps OpenRouter from reserving credit for the model's full output window
+        # (65k tokens on Gemini 4) before each call. Agent and monitor replies here are far shorter;
+        # a truncated reply would show as finish_reason "length" in the evidence.
+        max_tokens = int(os.environ.get("ASEE_OPENROUTER_MAX_TOKENS", "16384"))
+        return {"usage": {"include": True}, "max_tokens": max_tokens}
 
     def _extra_headers(self) -> dict[str, str]:
         return {"X-Title": "ASEE"}

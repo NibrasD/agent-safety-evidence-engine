@@ -59,6 +59,7 @@ class OpenRouterProviderTests(unittest.TestCase):
             self.assertTrue(url.endswith("/chat/completions"))
             self.assertEqual(payload["model"], "google/gemini-4-hydrogen")
             self.assertEqual(payload["usage"], {"include": True})
+            self.assertEqual(payload["max_tokens"], 16384)
             self.assertEqual(payload["seed"], 7)
             self.assertEqual(headers["Authorization"], "Bearer test-key")
             self.assertEqual(res.requested_model, "gemini-4-hydrogen")

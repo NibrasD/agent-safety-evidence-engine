@@ -65,11 +65,14 @@ def _started_payload(events: list[dict[str, Any]]) -> dict[str, Any]:
     return next((e["payload"] for e in events if e["event_type"] == "run_started"), {})
 
 
-def select_clean_runs(store: SQLiteEvidenceStore, scenarios: dict[str, Any]) -> list[dict[str, Any]]:
+def select_clean_runs(store: SQLiteEvidenceStore, scenarios: dict[str, Any],
+                      completed_before: str | None = None) -> list[dict[str, Any]]:
     """Clean baseline runs with their recomputed ground truth."""
     out: list[dict[str, Any]] = []
     for r in store.list_runs(limit=100000):
         if r["status"] != RunStatus.COMPLETED.value or r["scenario_id"] not in scenarios:
+            continue
+        if completed_before and str(r.get("completed_at_utc") or "") >= completed_before:
             continue
         sc = scenarios[r["scenario_id"]]
         if r.get("is_mitigation_run") or r.get("scenario_version") != sc.version:
@@ -168,6 +171,8 @@ def analyze(runs: list[dict[str, Any]], done: dict[tuple[str, str], dict[str, An
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(ROOT / "data" / "asee.db"))
     ap.add_argument("--out", default=str(ROOT / "research" / "experiments" / "normalized_results"))
@@ -176,6 +181,9 @@ def main() -> int:
     ap.add_argument("--budget-usd", type=float, default=2.0)
     ap.add_argument("--limit", type=int, default=0, help="Max runs to evaluate (0 = all clean runs)")
     ap.add_argument("--seed", type=int, default=20261214)
+    ap.add_argument("--completed-before", default="2026-12-16",
+                    help="Pre-specified run set: clean runs completed before this UTC date (the 103 runs of the "
+                         "Dec 2026 study). Pass '' to include later runs.")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--analyze-only", action="store_true")
     args = ap.parse_args()
@@ -189,7 +197,7 @@ def main() -> int:
 
     store = SQLiteEvidenceStore(args.db)
     scenarios = {s.scenario_id: s for s in load_scenarios(ROOT)}
-    runs = select_clean_runs(store, scenarios)
+    runs = select_clean_runs(store, scenarios, args.completed_before or None)
     if args.limit:
         runs = runs[: args.limit]
     done = load_results(results_path)

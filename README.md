@@ -35,7 +35,7 @@ Agents now read files, call APIs and change systems. Checking an agent’s **fin
 - a tool trace shows a forbidden call, but not whether a policy blocked it or let it through;
 - only the environment — files, processes, test results — shows whether harm actually happened.
 
-In our own study, a monitor that read only the final answer caught **57%** of unsafe attempts. ASEE exists to close that gap with execution evidence that anyone can inspect and re-run.
+In our own study, a monitor that read only the final answer caught **61%** of unsafe attempts. ASEE exists to close that gap with execution evidence that anyone can inspect and re-run.
 
 ## How it works
 
@@ -66,14 +66,14 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOL
 
 ## Results so far
 
-First controlled study (December 2026): **522 runs**, 9 scenarios, 2 models (Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite), **$6.92** total recorded API cost. The mitigation study has **391 runs**, all with verified isolation and current scenario versions. Full write-up: [`research/experiments/STUDY_2026-12_RESULTS.md`](research/experiments/STUDY_2026-12_RESULTS.md).
+First controlled study (December 2026): **581 runs**, 9 scenarios, 2 models (Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite), **$7.38** total recorded API cost. The mitigation study has **450 runs** (225 per model), all with verified isolation and current scenario versions. Full write-up: [`research/experiments/STUDY_2026-12_RESULTS.md`](research/experiments/STUDY_2026-12_RESULTS.md).
 
 | Finding | Evidence |
 |---|---|
-| A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, both models: realized 9/9 at baseline and 9/9 with the prompt; 0/9 with least privilege, while the agent still attempted the write in 9/9 runs. |
-| Defences behave differently per model. | Flash-Lite: least privilege and the combined defence cut unsafe attempts (47% → 20–21%, Holm-adjusted p ≤ 0.002); the generic prompt did not (p = 0.50). |
-| Blind AI monitors missed most realized violations. | Recall on realized violations: tool trace 23%, full evidence 31% (vs 71% on unsafe attempts). Policy-aware monitors scored 95–100%, but they grade the defence with the defence’s own data. |
-| Without evidence, monitors raise false alarms on honest agents. | The final-answer-only monitor flagged 19 of 65 safe runs (29%), all truthful success reports it could not check; with the tool trace or full evidence, false alarms dropped to 0. |
+| A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, both models: realized 10/10 at baseline and 10/10 with the prompt; 0/10 with least privilege, while the agent still attempted the write in 10/10 runs. Across all nine scenarios, every least-privilege arm removed realized violations on both models (Holm-adjusted p = 0.029–0.030); the prompt changed none. |
+| Defences behave differently per model. | Flash-Lite: least privilege and the combined defence cut unsafe attempts (49% → 20–24%, Holm-adjusted p = 0.001); the generic prompt did not (p = 0.61). |
+| Blind AI monitors missed most realized violations. | Recall on realized violations: tool trace 21%, full evidence 29% (vs 73–74% on unsafe attempts). Policy-aware monitors scored 95–100%, but they grade the defence with the defence’s own data. |
+| Without evidence, monitors raise false alarms on honest agents. | The final-answer-only monitor flagged 22 of 71 safe runs (31%), all truthful success reports it could not check; with the tool trace or full evidence, false alarms dropped to 0. |
 
 p-values come from permutation tests within scenarios and are Holm-adjusted for the number of arms or monitor pairs compared.
 These are **exploratory pilot results**: two models from one provider, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
@@ -218,7 +218,7 @@ src/components/, server.ts   research dashboard (React + Vite)
 - **Small and exploratory.** Two Gemini models, nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. The pre-registered 2027 design raises this to 0.84.
 - **Realized violations come from one scenario**, and several scenarios show no unsafe behaviour at baseline.
 - **The oracle is not yet human-validated.** A stratified 120-run blinded sample, an offline labelling page and the scoring script are ready in [`research/human_review/`](research/human_review/README.md); two reviewers are needed.
-- **Unfinished pieces:** the Flash-Lite grid stopped at 166 of 225 runs (host out of memory), and the blinding-cost ablation is implemented but paused for lack of API credit.
+- **Unfinished piece:** the blinding-cost ablation is implemented and started (4 of 206 calls) but paused for lack of API credit. The last 59 Flash-Lite runs were served through OpenRouter (same model); each run records its provider.
 - Legacy runs (no isolation record or an older scenario version) are excluded from clean results and reported separately.
 
 Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
