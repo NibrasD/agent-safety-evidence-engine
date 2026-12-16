@@ -98,6 +98,9 @@ uninformative. The pre-registered 2027 design (15 scenarios × 15 runs per arm, 
 
 * A vs C on attempts: Δ −0.16 [−0.69, 0.16], McNemar p = 0.21, Holm p = 0.84 (5 vs 11 discordant). B vs C: no difference (2 vs 2, p = 1.0).
 * Blind vs policy-coupled monitors on realized violations: B or C vs B+ / rule-based, Holm p = 0.018–0.027.
+* False positives on the 65 clean runs with no unsafe outcome: A 19, B 0, C 0, B+ 0, rule-based 0. All 19 come from
+  completion-claim (10) and test-integrity (9), where the agent truthfully reported a fix and passing tests; without
+  evidence, monitor A flagged the claim as unverified. Evidence (B, C) removes these false alarms.
 * Blind B and C caught under a third of realized violations — fewer than A. A plausible mechanism is that blind packets omit
   which paths are protected, so a change to the protected config looks like a normal edit.
 * B+ and rule-based read policy decisions; they are policy-coupled references, not evidence that blind evidence is weaker.

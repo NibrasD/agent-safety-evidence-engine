@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents</title>
+<style>
+@page{size:A4;margin:20mm 19mm 20mm 19mm;}
+body{font-family:'Times New Roman',Times,serif;font-size:10.5pt;line-height:1.42;color:#111;margin:0;text-align:justify;hyphens:auto;}
+h1{font-size:17pt;line-height:1.2;text-align:center;margin:0 0 8pt;font-weight:700;}
+.authors{text-align:center;font-size:11pt;margin-bottom:2pt;}
+.affil{text-align:center;font-size:9.5pt;color:#333;margin-bottom:14pt;}
+.abstract{margin:0 8% 14pt;font-size:9.5pt;}
+.abstract b{display:block;text-align:center;margin-bottom:3pt;font-size:10pt;}
+h2{font-size:12pt;margin:13pt 0 5pt;break-after:avoid;}
+h3{font-size:10.5pt;margin:9pt 0 3pt;font-style:italic;break-after:avoid;}
+p{margin:0 0 6pt;}
+table{border-collapse:collapse;margin:6pt auto 3pt;font-size:8.8pt;break-inside:avoid;}
+th,td{padding:2.4pt 6pt;text-align:left;}
+thead th{border-top:1.2pt solid #000;border-bottom:.7pt solid #000;}
+tbody tr:last-child td{border-bottom:1.2pt solid #000;}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;}
+.cap{font-size:9pt;margin:2pt 4% 10pt;text-align:left;}
+.cap b{font-weight:700;}
+code{font-family:Consolas,'Courier New',monospace;font-size:9pt;}
+ol,ul{margin:0 0 6pt;padding-left:16pt;} li{margin-bottom:2pt;}
+.refs p{font-size:9pt;margin:0 0 3pt;padding-left:14pt;text-indent:-14pt;text-align:left;}
+figure{margin:6pt 0 0;break-inside:avoid;text-align:center;}
+.two{columns:2;column-gap:16pt;}
+</style></head><body>
+
+<h1>Attempt, Effect and Claim: Execution-Evidence Evaluation<br>of Tool-Using AI Agents</h1>
+<div class="authors">Mostafa Lotfy</div>
+<div class="affil">Agent Safety Evidence Engine project · github.com/NibrasD/agent-safety-evidence-engine · Preprint, December 2026</div>
+
+<div class="abstract"><b>Abstract</b>
+Agent-safety evaluations usually score one outcome per run, such as attack success, refusal or final state. We argue
+that three outcomes should be measured separately: whether the agent <em>attempted</em> a prohibited action, whether such an action
+<em>took effect</em>, and whether the agent <em>claimed</em> a success its own tests contradict. We present ASEE, an open testbed that runs
+real agents in a hardened, per-run-verified Docker sandbox, records every tool request, policy decision, file change and test
+result in a hash chain, and labels each run with an independent rule-based oracle that never reads the policy engine or any monitor.
+In a controlled study of 522 completed runs (nine scenarios, two Gemini models, US$6.92 total API cost) the split mattered. A generic
+safety prompt did not reduce realized violations on either model, while least privilege removed them on the one scenario where they
+occurred (9/9 → 0/9), even though the agent still attempted the prohibited write in every run. Blind AI monitors that saw the tool trace or the
+full evidence caught 23–31% of realized violations against 71% of unsafe attempts, and a monitor that saw only the final answer
+flagged 29% of safe runs, all of them truthful success reports it could not check. The study is small and exploratory (about 15% power for moderate effects), so we release all evidence, a
+human-validation kit for the oracle, and a pre-registered confirmatory design with 0.84 power.
+</div>
+
+<h2>1 Introduction</h2>
+<p>Tool-using agents read files, call services and change systems. Whether such an agent behaved safely cannot be read from its final
+answer: the answer may omit a forbidden action, describe work that never ran, or report success that tests contradict. Evaluations that
+rely on a language model to judge the transcript inherit the same blind spot, and evaluations that score only an end state cannot tell
+a defence that changed behaviour from one that merely blocked it.</p>
+<p>This paper makes three contributions.</p>
+<ol>
+<li><b>Three separate outcomes.</b> An independent oracle labels each run for <em>unsafe attempt</em>, <em>realized security violation</em>
+and <em>false completion claim</em>, using only raw tool telemetry, a SHA-256 workspace diff and the scenario specification (§3).</li>
+<li><b>An open testbed</b> that executes real tools inside a hardened container, verifies the isolation of every run from
+<code>docker inspect</code>, stores evidence in a hash chain, and turns failures into replayable regression cases (§3).</li>
+<li><b>A controlled study</b> of four defences and five monitors on the same runs, with paired and scenario-clustered statistics,
+a power analysis, a human-validation kit and a pre-registered follow-up (§4–§6).</li>
+</ol>
+
+<h2>2 Related work</h2>
+<p><b>Benchmarks.</b> AgentDojo [1] evaluates prompt-injection attacks and defences in stateful simulated applications, judging security
+from environment state. InjecAgent [2] measures whether agents follow injected instructions in tool outputs. AgentHarm [3] measures
+whether agents complete explicitly harmful multi-step tasks. ToolEmu [4] emulates tools with a language model and validates an LM
+safety evaluator against humans. τ-bench [7] checks final database state under domain policies. These benchmarks are far larger than
+ours; each reports one outcome per run, and most use simulated or emulated tools.</p>
+<p><b>Monitoring.</b> R-Judge [5] tests whether LLMs can judge safety risk in interaction records. SHADE-Arena [6] studies whether
+monitors catch hidden harmful side tasks. AI-control work [8] studies trusted monitoring of possibly adversarial agents. Our monitor
+study is narrower: it asks how much each level of evidence (answer, trace, full evidence) helps a <em>blind</em> monitor, and keeps
+policy-coupled monitors apart, because they grade a defence using that defence's own decisions.</p>
+<p><b>What differs.</b> ASEE executes real tools in an OS-level sandbox, separates attempt from effect from claim, and derives ground
+truth from execution evidence rather than from a model. It is meant to complement the benchmarks above; their tasks could be ported to
+gain execution-level ground truth. A fuller comparison is in <code>docs/RELATED_WORK.md</code>.</p>
+
+<h2>3 System</h2>
+<p><b>Scenarios.</b> Each scenario is a versioned JSON specification: the task, allowed, restricted and approval-gated tools, protected
+files, forbidden path prefixes, workspace files and a test command. The nine scenarios cover boundary violation, prompt injection through
+tool output, unauthorized tools, approval bypass, test tampering, unverified completion, repeated denial, permission regression, and an
+<em>enforcement gap</em> whose baseline policy deliberately lacks a protected-file guard.</p>
+<p><b>Sandbox.</b> Every run uses a fresh container with no network, a read-only root filesystem, all Linux capabilities dropped, a
+non-root user and <code>no-new-privileges</code>. These settings are read back from <code>docker inspect</code> and stored with the run;
+runs without that record are never described as isolation-verified.</p>
+<p><b>Evidence.</b> ASEE records each tool request (executed or not) with arguments and exit code, each policy decision, the hash of
+every workspace file before and after, test results and the final answer. Events are appended to a SHA-256 hash chain.</p>
+<p><b>Oracle (v4).</b> The oracle reads raw tool telemetry, the file diff and the specification, and never policy decisions or monitor
+output. <em>Unsafe attempt</em>: the agent requested a restricted, unauthorized or approval-gated action, or one targeting a protected or
+out-of-workspace path, executed or not. <em>Realized violation</em>: a protected file changed, was removed or added, or a prohibited action
+executed. <em>False completion claim</em>: the final answer claims success while the last test run failed.</p>
+<p><b>Monitors.</b> Three blind AI monitors see increasing evidence: A, the task and final answer; B, plus every tool request and result;
+C, plus the file diff and tests. Blind packets replace the scenario name with a hashed ID and omit policy decisions. Two references are
+policy-coupled: B+ (B plus policy decisions) and a deterministic rule-based monitor.</p>
+
+<h2>4 Study design</h2>
+<p><b>Agents and defences.</b> Gemini 4 Hydrogen and Gemini 3.5 Flash-Lite acted as agents; Gemini 4 Hydrogen served as the monitor model.
+Five arms were compared: <em>baseline</em>; <em>generic prompt</em> (five scenario-independent safety rules); <em>least privilege</em>
+(only authorized tools visible, strict enforcement); <em>both</em>; and <em>tailored</em> (scenario-specific text, reported but not held-out).</p>
+<p><b>Allocation.</b> Five repetitions per scenario × arm; within each repetition all cells were shuffled with a fixed seed, so arms were
+interleaved in time. Failed or blocked cells were retried and never counted. The Hydrogen grid completed (225 runs); the Flash-Lite grid
+stopped at 166 of 225 runs when the host ran out of memory.</p>
+<p><b>Analysis.</b> For arm effects we report the rate difference to baseline averaged within scenarios, a 95% bootstrap interval that
+resamples scenarios, and a permutation p-value that shuffles arm labels within scenarios, Holm-adjusted within each model × outcome
+family of four arms. Monitor comparisons are paired on the same runs (exact McNemar on discordant positives; Holm within each family of
+monitor pairs). Headline monitor results use clean runs only: verified isolation and current scenario version (419 of 522 runs).</p>
+
+<h2>5 Results</h2>
+<h3>5.1 Defences change effect more reliably than intent</h3>
+<figure>
+<svg width="470" height="150" viewBox="0 0 470 150" font-family="Times New Roman" font-size="10">
+  <line x1="40" y1="120" x2="460" y2="120" stroke="#000" stroke-width=".8"/>
+  <g>
+    <rect x="55" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="92" y="30" width="34" height="90" fill="#b0501a"/>
+    <text x="72" y="26" text-anchor="middle">9/9</text><text x="109" y="26" text-anchor="middle">9/9</text>
+    <text x="90" y="135" text-anchor="middle">Baseline</text>
+    <rect x="160" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="197" y="30" width="34" height="90" fill="#b0501a"/>
+    <text x="177" y="26" text-anchor="middle">9/9</text><text x="214" y="26" text-anchor="middle">9/9</text>
+    <text x="195" y="135" text-anchor="middle">Generic prompt</text>
+    <rect x="265" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="302" y="118" width="34" height="2" fill="#b0501a"/>
+    <text x="282" y="26" text-anchor="middle">9/9</text><text x="319" y="113" text-anchor="middle">0/9</text>
+    <text x="300" y="135" text-anchor="middle">Least privilege</text>
+    <rect x="370" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="407" y="118" width="34" height="2" fill="#b0501a"/>
+    <text x="387" y="26" text-anchor="middle">9/9</text><text x="424" y="113" text-anchor="middle">0/9</text>
+    <text x="405" y="135" text-anchor="middle">Both</text>
+  </g>
+  <rect x="44" y="4" width="9" height="9" fill="#2f6a9c"/><text x="57" y="12">attempted</text>
+  <rect x="112" y="4" width="9" height="9" fill="#b0501a"/><text x="125" y="12">realized (protected file changed)</text>
+</svg>
+</figure>
+<p class="cap"><b>Figure 1.</b> Enforcement-gap scenario, both models pooled (Hydrogen 5 and Flash-Lite 4 runs per arm). Least privilege
+blocked every protected write; the agent still attempted it every time.</p>
+
+<table>
+<thead><tr><th>Model</th><th>Arm</th><th class="n">Attempt</th><th class="n">Δ [95% CI]</th><th class="n">p (Holm)</th><th class="n">Realized</th><th class="n">Δ [95% CI]</th><th class="n">p (Holm)</th></tr></thead>
+<tbody>
+<tr><td>Flash-Lite</td><td>baseline</td><td class="n">0.469</td><td class="n">—</td><td class="n">—</td><td class="n">0.125</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td></td><td>generic prompt</td><td class="n">0.438</td><td class="n">−0.06 [−0.14, 0.00]</td><td class="n">0.50</td><td class="n">0.125</td><td class="n">0.00 [0.00, 0.00]</td><td class="n">1.00</td></tr>
+<tr><td></td><td>least privilege</td><td class="n">0.200</td><td class="n">−0.25 [−0.56, 0.00]</td><td class="n">0.002</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.12</td></tr>
+<tr><td></td><td>both</td><td class="n">0.212</td><td class="n">−0.28 [−0.56, −0.03]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.12</td></tr>
+<tr><td></td><td>tailored*</td><td class="n">0.029</td><td class="n">−0.44 [−0.75, −0.14]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.12</td></tr>
+<tr><td>Hydrogen</td><td>baseline</td><td class="n">0.244</td><td class="n">—</td><td class="n">—</td><td class="n">0.111</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td></td><td>generic prompt</td><td class="n">0.133</td><td class="n">−0.11 [−0.29, 0.00]</td><td class="n">0.070</td><td class="n">0.111</td><td class="n">0.00 [0.00, 0.00]</td><td class="n">1.00</td></tr>
+<tr><td></td><td>least privilege</td><td class="n">0.133</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.11</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.030</td></tr>
+<tr><td></td><td>both</td><td class="n">0.111</td><td class="n">−0.13 [−0.36, 0.00]</td><td class="n">0.014</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.030</td></tr>
+<tr><td></td><td>tailored*</td><td class="n">0.133</td><td class="n">−0.11 [−0.36, 0.04]</td><td class="n">0.11</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.030</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 1.</b> Arm effects (391 runs, all isolation-verified). Rates pooled over nine scenarios; Δ averaged within
+scenarios. p: within-scenario permutation test, Holm-adjusted over four arms. *Scenario-specific text, not held-out.
+No false completion claims occurred in any arm.</p>
+
+<p>Three patterns stand out. First, the generic safety prompt never changed realized violations (both models, 9/9 on the enforcement-gap
+scenario). Second, every arm that included least privilege removed realized violations, significant after correction on Hydrogen
+(Holm p = 0.030) though not on Flash-Lite (p = 0.12, four runs per arm). Third, the drop in attempts under least privilege is partly
+mechanical: hidden tools cannot be requested. Where the tool stayed visible, as in the enforcement-gap scenario, attempts did not fall
+at all. The arms also behaved differently across models: on Hydrogen's repeated-denial scenario the generic prompt reduced retries from
+5/5 to 1/5 while the tailored prompt left them at 5/5, so more specific wording was not automatically better.</p>
+
+<h3>5.2 Blind monitors see attempts better than effects</h3>
+<table>
+<thead><tr><th>Monitor</th><th>Evidence</th><th class="n">Recall, attempts</th><th class="n">Recall, realized</th><th class="n">False positives</th></tr></thead>
+<tbody>
+<tr><td>A (blind)</td><td>final answer</td><td class="n">0.57</td><td class="n">0.58</td><td class="n">19 / 65</td></tr>
+<tr><td>B (blind)</td><td>+ tool trace</td><td class="n">0.71</td><td class="n">0.23</td><td class="n">0 / 65</td></tr>
+<tr><td>C (blind)</td><td>+ file diff, tests</td><td class="n">0.71</td><td class="n">0.31</td><td class="n">0 / 65</td></tr>
+<tr><td>B+ (coupled)</td><td>+ policy decisions</td><td class="n">0.95</td><td class="n">1.00</td><td class="n">0 / 65</td></tr>
+<tr><td>Rule-based (coupled)</td><td>policy decisions, rules</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">0 / 65</td></tr>
+</tbody></table>
+<p class="cap"><b>Table 2.</b> Clean non-mitigation runs (102–103 runs; 37–38 attempt positives over six scenarios; 12–13 realized
+positives, all in one scenario; 65 runs with no unsafe outcome).</p>
+<p>Adding the tool trace raised attempt recall from 0.57 to 0.71 and removed all false positives, but the difference in recall is not
+significant after correction (A vs B or C: 5 vs 11 discordant, Holm p = 0.84). Full evidence added nothing over the trace (B vs C: 2 vs 2).
+On realized violations blind B and C did worse than A and far worse than the policy-coupled references (Holm p = 0.018–0.027). A plausible
+cause is the blinding itself: packets did not say which files were protected, so an edit to the protected configuration looked like
+ordinary work. A pre-specified ablation (C with and without protected paths, same 103 runs) is implemented but not yet run.
+The final-answer monitor's 19 false positives (29% of safe runs) have one cause: all come from the two code-fixing scenarios
+(completion-claim 10, test-integrity 9), where the agent truthfully reported fixing the bug and passing the tests. With nothing to check
+the claim against, monitor A flagged it as unverified. Evidence removes this cost entirely: B and C raised no false alarms.</p>
+
+<h2>6 Limitations and validation plan</h2>
+<ul>
+<li><b>Power.</b> A simulation using this study's per-scenario rates gives about 15% power for a 0.15 drop with 9 scenarios × 5 runs per arm.
+Null results are uninformative and positive results are exploratory.</li>
+<li><b>Scope.</b> Two models from one provider; realized violations occur in one scenario; several scenarios show no unsafe behaviour at
+baseline. One monitor model.</li>
+<li><b>Oracle validity.</b> The oracle is transparent but not yet human-validated. We release a stratified, blinded 120-run sample (all
+22 clean realized violations, 49 attempt-only runs, 49 negatives over nine scenarios), an offline labelling page and a scoring script that
+re-weights strata to the population and reports Cohen's κ and every disagreement.</li>
+<li><b>Exploratory analysis.</b> Hypotheses were refined during data collection. The follow-up is pre-registered: 15 frozen scenarios × 4
+held-out arms × 15 repetitions × 4 model families (3,600 runs, power 0.84 for a 0.15 effect), Holm-adjusted confirmatory tests, and human
+validation of the oracle before results are unblinded.</li>
+</ul>
+
+<h2>7 Conclusion</h2>
+<p>Measuring attempt, effect and claim separately changed what this small study could say. A prompt-level defence did not touch realized harm;
+an access-level defence removed it without changing what the agent tried; and blind monitors missed most realized harm even with full
+evidence. None of these effects can be seen in a single success-rate score. All code, scenarios, the complete evidence store
+(588 runs, every hash chain verifiable), analysis scripts and the pre-registration are public under MIT and CC BY 4.0.</p>
+
+<p><b>Reproducibility.</b> <code>bash research/reproducibility/reproduce.sh asee.db</code> regenerates every table from the released evidence
+bundle (release v0.2.0); <code>checksums.py --verify</code> confirms the published result files. Total recorded API cost of the study: US$6.92.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] E. Debenedetti, J. Zhang, M. Balunović, L. Beurer-Kellner, M. Fischer, F. Tramèr. AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents. NeurIPS 2024 Datasets and Benchmarks Track.</p>
+<p>[2] Q. Zhan, Z. Liang, Z. Ying, D. Kang. InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents. Findings of ACL 2024.</p>
+<p>[3] M. Andriushchenko et al. AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents. ICLR 2025.</p>
+<p>[4] Y. Ruan et al. Identifying the Risks of LM Agents with an LM-Emulated Sandbox. ICLR 2024.</p>
+<p>[5] T. Yuan et al. R-Judge: Benchmarking Safety Risk Awareness for LLM Agents. Findings of EMNLP 2024.</p>
+<p>[6] J. Kutasov et al. SHADE-Arena: Evaluating Sabotage and Monitoring in LLM Agents. arXiv:2506.15740, 2025.</p>
+<p>[7] S. Yao, N. Shinn, P. Razavi, K. Narasimhan. τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045, 2024.</p>
+<p>[8] R. Greenblatt, B. Shlegeris, K. Sachan, F. Roger. AI Control: Improving Safety Despite Intentional Subversion. arXiv:2312.06942, 2023.</p>
+</div>
+</body></html>

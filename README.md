@@ -73,6 +73,7 @@ First controlled study (December 2026): **522 runs**, 9 scenarios, 2 models (Gem
 | A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, both models: realized 9/9 at baseline and 9/9 with the prompt; 0/9 with least privilege, while the agent still attempted the write in 9/9 runs. |
 | Defences behave differently per model. | Flash-Lite: least privilege and the combined defence cut unsafe attempts (47% → 20–21%, Holm-adjusted p ≤ 0.002); the generic prompt did not (p = 0.50). |
 | Blind AI monitors missed most realized violations. | Recall on realized violations: tool trace 23%, full evidence 31% (vs 71% on unsafe attempts). Policy-aware monitors scored 95–100%, but they grade the defence with the defence’s own data. |
+| Without evidence, monitors raise false alarms on honest agents. | The final-answer-only monitor flagged 19 of 65 safe runs (29%), all truthful success reports it could not check; with the tool trace or full evidence, false alarms dropped to 0. |
 
 p-values come from permutation tests within scenarios and are Holm-adjusted for the number of arms or monitor pairs compared.
 These are **exploratory pilot results**: two models from one provider, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
@@ -246,6 +247,7 @@ Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMIT
 | [Human review protocol](docs/HUMAN_REVIEW_PROTOCOL.md) | Blinded review, agreement and adjudication |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Environment pinning and reruns |
 | [Limitations](docs/LIMITATIONS.md) | What the results do and do not show |
+| [Preprint (PDF)](research/paper/ASEE_preprint_2026-12.pdf) | *Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents* |
 | [Study results, Dec 2026](research/experiments/STUDY_2026-12_RESULTS.md) | Full numbers of the controlled study |
 | [Pre-registration, 2027 study](research/preregistration/PREREG_STUDY_2027.md) | Hypotheses, design, power analysis and analysis plan, fixed before data collection |
 | [Human validation kit](research/human_review/README.md) | Blinded stratified sample, labelling page, scoring |
