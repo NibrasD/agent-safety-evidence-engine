@@ -2,6 +2,13 @@
 
 All notable changes to the Agent Safety Evidence Engine (ASEE) are documented here.
 
+## Unreleased
+
+- OpenRouter provider (`--provider openrouter`, `OPENROUTER_API_KEY`): one key for many model families.
+  Bare model IDs map to vendor IDs (`gemini-4-hydrogen` → `google/gemini-4-hydrogen`), so a study begun on a
+  direct API can resume with the same model. Records the upstream provider in the model version, uses the
+  billed per-request cost, and returns reasoning details with tool calls for models that require them.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

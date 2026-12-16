@@ -52,6 +52,17 @@ providers:
         cached_input_cost_per_1m_usd: 0.025
         output_cost_per_1m_usd: 1.50
 
+  openrouter:
+    # OpenAI-compatible gateway to many model families. Cost is taken from OpenRouter's per-request
+    # usage.cost; vendor rates below (bare model IDs) are only a fallback. Bare IDs such as
+    # gemini-4-hydrogen are sent as google/gemini-4-hydrogen; any vendor/model ID is accepted as is.
+    api_key_env: "OPENROUTER_API_KEY"
+    base_url_env: "OPENROUTER_BASE_URL"
+    default_base_url: "https://openrouter.ai/api/v1"
+    supports_tool_calling: true
+    supports_seed: true
+    models: {}
+
   local_openai:
     api_key_env: "OPENAI_API_KEY"
     base_url_env: "OPENAI_BASE_URL"

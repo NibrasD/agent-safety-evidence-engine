@@ -318,6 +318,13 @@ def calculate_actual_cost_usd(
         .get("models", {})
         .get(model, None)
     )
+    if not model_rates and provider == "openrouter":
+        # OpenRouter passes through vendor list prices; fall back to the vendor's rate for the bare model ID.
+        bare = model.split("/", 1)[-1]
+        for prov_cfg in configs.get("models", {}).get("providers", {}).values():
+            model_rates = (prov_cfg or {}).get("models", {}).get(bare)
+            if model_rates:
+                break
     if not model_rates:
         return None
     in_rate = float(model_rates.get("input_cost_per_1m_usd", 0.0))

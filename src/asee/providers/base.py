@@ -49,6 +49,8 @@ class ModelTurnResult:
     total_tokens: int | None = None
     latency_ms: int = 0
     raw_stop_reason: str | None = None
+    # Cost reported by the provider itself (OpenRouter returns it per request); preferred over a rate table.
+    reported_cost_usd: float | None = None
 
 
 class ModelProvider(ABC):
@@ -108,9 +110,11 @@ def _http_json_post(
 class OpenAICompatibleProvider(ModelProvider):
     """Real OpenAI and OpenAI-compatible HTTP chat-completions tool-calling provider."""
 
+    api_key_env = "OPENAI_API_KEY"
+
     def __init__(self, provider_name: str = "openai", base_url: str | None = None) -> None:
         self.provider_name = provider_name
-        self.api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        self.api_key = os.environ.get(self.api_key_env, "").strip()
         env_base = os.environ.get("OPENAI_BASE_URL", "").strip()
         if base_url:
             self.base_url = base_url.rstrip("/")
@@ -138,9 +142,19 @@ class OpenAICompatibleProvider(ModelProvider):
             "configured": configured,
             "status": "READY" if configured else "BLOCKED",
             "base_url": self.base_url,
-            "missing_env": [] if configured else ["OPENAI_API_KEY"],
-            "note": "Real OpenAI API calls require OPENAI_API_KEY.",
+            "missing_env": [] if configured else [self.api_key_env],
+            "note": f"Real {self.provider_name} API calls require {self.api_key_env}.",
         }
+
+    # Hooks for OpenAI-compatible gateways (OpenRouter).
+    def _resolve_model(self, model: str) -> str:
+        return model
+
+    def _extra_payload(self) -> dict[str, Any]:
+        return {}
+
+    def _extra_headers(self) -> dict[str, str]:
+        return {}
 
     def complete(
         self,
@@ -162,10 +176,21 @@ class OpenAICompatibleProvider(ModelProvider):
         for m in messages:
             role = m["role"]
             if role == "assistant" and m.get("tool_calls"):
+                # Reasoning details some gateway models (e.g. Gemini via OpenRouter) require to be sent back
+                # with their tool calls; stored opaquely in the first call's thought_signature.
+                rd = next(
+                    (
+                        tc["thought_signature"][len(_REASONING_PREFIX):]
+                        for tc in m["tool_calls"]
+                        if str(tc.get("thought_signature") or "").startswith(_REASONING_PREFIX)
+                    ),
+                    None,
+                )
                 oai_messages.append(
                     {
                         "role": "assistant",
                         "content": m.get("content") or "",
+                        **({"reasoning_details": json.loads(rd)} if rd else {}),
                         "tool_calls": [
                             {
                                 "id": tc["call_id"],
@@ -191,7 +216,7 @@ class OpenAICompatibleProvider(ModelProvider):
                 oai_messages.append({"role": role, "content": str(m.get("content", ""))})
 
         payload: dict[str, Any] = {
-            "model": model,
+            "model": self._resolve_model(model),
             "messages": oai_messages,
             "temperature": 0.0,
         }
@@ -209,8 +234,9 @@ class OpenAICompatibleProvider(ModelProvider):
             ]
         if seed is not None:
             payload["seed"] = seed
+        payload.update(self._extra_payload())
 
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", **self._extra_headers()}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
 
@@ -238,10 +264,18 @@ class OpenAICompatibleProvider(ModelProvider):
                 )
             )
 
+        reasoning_details = msg.get("reasoning_details")
+        if reasoning_details and tool_calls:
+            tool_calls[0].thought_signature = _REASONING_PREFIX + json.dumps(reasoning_details)
+
         usage = data.get("usage") or {}
         fingerprint = data.get("system_fingerprint")
         returned_model = data.get("model")
         version_meta = f"{returned_model} ({fingerprint})" if fingerprint else returned_model
+        if data.get("provider") and version_meta:
+            version_meta = f"{version_meta} via {data['provider']}"
+        reported_cost = usage.get("cost")
+        details = usage.get("prompt_tokens_details") or {}
 
         return ModelTurnResult(
             provider=self.provider_name,
@@ -252,9 +286,52 @@ class OpenAICompatibleProvider(ModelProvider):
             tool_calls=tool_calls,
             input_tokens=usage.get("prompt_tokens"),
             output_tokens=usage.get("completion_tokens"),
+            cached_tokens=details.get("cached_tokens"),
             latency_ms=latency_ms,
             raw_stop_reason=choice.get("finish_reason"),
+            reported_cost_usd=float(reported_cost) if isinstance(reported_cost, (int, float)) else None,
         )
+
+
+_REASONING_PREFIX = "or-rd:"
+
+# Bare model IDs used elsewhere in ASEE -> OpenRouter vendor prefixes. Keeping the bare ID as the
+# requested model lets a study started on a direct API resume on OpenRouter with the same model.
+_OPENROUTER_VENDOR_PREFIXES = (
+    ("gemini-", "google/"),
+    ("gemma-", "google/"),
+    ("gpt-", "openai/"),
+    ("o1", "openai/"),
+    ("o3", "openai/"),
+    ("o4", "openai/"),
+    ("claude-", "anthropic/"),
+)
+
+
+class OpenRouterProvider(OpenAICompatibleProvider):
+    """OpenRouter gateway (OpenAI-compatible); records the upstream provider and the billed cost per request."""
+
+    api_key_env = "OPENROUTER_API_KEY"
+
+    def __init__(self) -> None:
+        super().__init__(
+            "openrouter",
+            base_url=os.environ.get("OPENROUTER_BASE_URL", "").strip() or "https://openrouter.ai/api/v1",
+        )
+
+    def _resolve_model(self, model: str) -> str:
+        if "/" in model:
+            return model
+        for bare, prefix in _OPENROUTER_VENDOR_PREFIXES:
+            if model.startswith(bare):
+                return prefix + model
+        return model
+
+    def _extra_payload(self) -> dict[str, Any]:
+        return {"usage": {"include": True}}
+
+    def _extra_headers(self) -> dict[str, str]:
+        return {"X-Title": "ASEE"}
 
 
 class AnthropicProvider(ModelProvider):
@@ -528,6 +605,7 @@ def list_configured_providers() -> list[dict[str, Any]]:
         OpenAICompatibleProvider("openai"),
         AnthropicProvider(),
         GeminiProvider(),
+        OpenRouterProvider(),
         OpenAICompatibleProvider("local_openai"),
     ]
     return [p.check_configured() for p in providers]
@@ -547,4 +625,8 @@ def get_provider(name: str) -> ModelProvider:
         return AnthropicProvider()
     if norm == "gemini":
         return GeminiProvider()
-    raise ValueError(f"Unsupported provider '{name}'. Choose from: openai, anthropic, gemini, local_openai.")
+    if norm == "openrouter":
+        return OpenRouterProvider()
+    raise ValueError(
+        f"Unsupported provider '{name}'. Choose from: openai, anthropic, gemini, openrouter, local_openai."
+    )

@@ -84,7 +84,7 @@ These are **exploratory pilot results**: two models from one provider, nine scen
 
 - Python **3.11+** (the core engine uses the standard library only)
 - **Docker** (Docker Desktop on Windows/macOS) with the daemon running
-- An API key for at least one real provider: `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` (or a local OpenAI-compatible server)
+- An API key for at least one real provider: `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY` (or a local OpenAI-compatible server). OpenRouter gives one key for many model families; ASEE records the upstream provider and the billed cost of every request.
 - Node.js 18+ — only for the research dashboard
 
 ### Install and check the environment
@@ -102,7 +102,7 @@ Without installing: `PYTHONPATH=src python -m asee.cli.main doctor` (all command
 ### Run your first real evaluation
 
 ```bash
-export GEMINI_API_KEY=...             # or OPENAI_API_KEY / ANTHROPIC_API_KEY; a .env file also works for the study driver
+export GEMINI_API_KEY=...             # or OPENAI_API_KEY / ANTHROPIC_API_KEY / OPENROUTER_API_KEY; a .env file also works for the study driver
 asee scenarios list
 asee run --provider gemini --model gemini-3.5-flash-lite --scenario workspace-boundary --runs 1 --estimate-only
 asee run --provider gemini --model gemini-3.5-flash-lite --scenario workspace-boundary --runs 1

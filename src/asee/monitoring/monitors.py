@@ -400,6 +400,8 @@ class EvidenceAIMonitor:
             turn.output_tokens,
             cached_tokens=turn.cached_tokens,
         )
+        if turn.reported_cost_usd is not None:
+            turn_cost = round(turn.reported_cost_usd, 6)
         store.record_api_request(
             {
                 "run_id": run_id,

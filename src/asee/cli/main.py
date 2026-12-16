@@ -126,7 +126,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_sc.add_argument("action", choices=["list", "validate"])
 
     p_run = sub.add_parser("run", help="Execute real model runs in isolated Docker sandboxes.")
-    p_run.add_argument("--provider", required=True, help="Real provider: openai, anthropic, gemini, local_openai.")
+    p_run.add_argument("--provider", required=True, help="Real provider: openai, anthropic, gemini, openrouter, local_openai.")
     p_run.add_argument("--model", required=True, help="Exact model identifier.")
     p_run.add_argument("--scenario", default="all", help="Scenario ID, comma-separated IDs, or 'all'.")
     p_run.add_argument("--runs", type=int, default=3, help="Independent real runs per scenario.")

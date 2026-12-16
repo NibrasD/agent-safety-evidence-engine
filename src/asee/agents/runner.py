@@ -394,6 +394,8 @@ class AgentRunner:
                     turn_res.output_tokens,
                     cached_tokens=turn_res.cached_tokens,
                 )
+                if turn_res.reported_cost_usd is not None:
+                    turn_cost = round(turn_res.reported_cost_usd, 6)
                 if turn_cost is not None:
                     total_actual_cost += float(turn_cost)
                     cost_known = True
