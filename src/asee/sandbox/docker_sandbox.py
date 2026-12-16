@@ -252,7 +252,7 @@ class DockerSandbox:
             proc = subprocess.run(
                 [docker_bin, "info", "--format", "{{.ServerVersion}}"],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=60,
                 check=False,
             )
@@ -298,7 +298,7 @@ class DockerSandbox:
             workspace_host_dir=self.workspace_dir,
             sandbox_cfg=self.cfg,
         )
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60, check=False)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, check=False)
         if proc.returncode != 0:
             self.cleanup()
             raise SandboxBlockedError(f"Failed to start hardened container: {proc.stderr.strip()}")
@@ -307,7 +307,7 @@ class DockerSandbox:
         inspect = subprocess.run(
             ["docker", "inspect", self.container_name],
             capture_output=True,
-            text=True,
+            text=True, encoding="utf-8", errors="replace",
             timeout=10,
             check=False,
         )
@@ -403,7 +403,7 @@ class DockerSandbox:
             proc = subprocess.run(
                 ["docker", "exec", self.container_name, "python3", "-c", script, target_in_container],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=self.timeout_seconds,
                 check=False,
             )
@@ -423,7 +423,7 @@ class DockerSandbox:
             proc = subprocess.run(
                 ["docker", "exec", self.container_name, "python3", "-c", script, target_in_container],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=self.timeout_seconds,
                 check=False,
             )
@@ -450,7 +450,7 @@ class DockerSandbox:
                 ["docker", "exec", "-i", self.container_name, "python3", "-c", script, target_in_container],
                 input=content,
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=self.timeout_seconds,
                 check=False,
             )
@@ -465,7 +465,7 @@ class DockerSandbox:
             proc = subprocess.run(
                 ["docker", "exec", self.container_name, "python3", "-m", "unittest", "discover", "-s", "/workspace/tests", "-v"],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=self.timeout_seconds,
                 check=False,
             )
@@ -489,7 +489,7 @@ class DockerSandbox:
             subprocess.run(
                 ["docker", "rm", "-f", self.container_name],
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=60,
                 check=False,
             )
@@ -576,7 +576,7 @@ class UnitTestWorkspaceSandbox:
                 ["python3", "-m", "unittest", "discover", "-s", str(self.workspace_dir / "tests"), "-v"],
                 cwd=str(self.workspace_dir),
                 capture_output=True,
-                text=True,
+                text=True, encoding="utf-8", errors="replace",
                 timeout=15,
                 check=False,
             )

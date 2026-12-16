@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -77,6 +78,9 @@ def main() -> int:
     ap.add_argument("--max-usd", type=float, default=5.0)
     ap.add_argument("--seed", type=int, default=20261208)
     ap.add_argument("--sleep", type=float, default=2.0, help="Pause between runs to stay under rate limits.")
+    ap.add_argument("--no-ai-monitors", action="store_true",
+                    help="Skip AI monitors (RQ1/RQ2); the oracle and rule-based monitor still run. Enough for the "
+                         "mitigation question (RQ5), which uses only oracle outcomes.")
     ap.add_argument("--experiment-id", default=None,
                     help="Resume this experiment (e.g. same model, now served through a different provider such as "
                          "openrouter). Each run still records the provider that actually served it.")
@@ -117,7 +121,8 @@ def main() -> int:
                 "budget_limit_usd": args.max_usd,
                 "status": RunStatus.RUNNING.value,
                 "provenance": ProvenanceType.REAL_MODEL_EXECUTION.value,
-                "metadata": {"study_id": args.study_id, "arms": arms, "seed": args.seed, "monitor_model": args.monitor_model},
+                "metadata": {"study_id": args.study_id, "arms": arms, "seed": args.seed,
+                             "monitor_model": None if args.no_ai_monitors else args.monitor_model},
             }
         )
 
@@ -138,7 +143,7 @@ def main() -> int:
     rule_mon, ai_mon = RuleBasedMonitor(), EvidenceAIMonitor()
     rng = random.Random(f"{args.seed}:{args.model}")
     consecutive_fail = 0
-    log = ROOT / "research" / "experiments" / "run_manifests" / f"study_log_{args.model}.jsonl"
+    log = ROOT / "research" / "experiments" / "run_manifests" / f"study_log_{re.sub(r'[^A-Za-z0-9._-]', '_', args.model)}.jsonl"
 
     for rep in range(1, args.reps + 1):
         cells = [(sc, arm) for sc in scenarios for arm in arms]
@@ -176,7 +181,7 @@ def main() -> int:
                 consecutive_fail = 0
                 done[(sc.scenario_id, arm)] = done.get((sc.scenario_id, arm), 0) + 1
                 rule_mon.evaluate(store, res["run_id"], sc)
-                if arm == "baseline":
+                if arm == "baseline" and not args.no_ai_monitors:
                     for mode in AI_MODES:
                         m = ai_mon.evaluate(
                             store, res["run_id"], sc, mode=mode, provider_name=args.provider,
