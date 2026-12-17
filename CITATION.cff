@@ -10,6 +10,8 @@ type: software
 authors:
   - family-names: Lotfy
     given-names: Mostafa
+    affiliation: mehnalabs
+    email: mostafalotfy@mehnalabs.com
 repository-code: "https://github.com/NibrasD/agent-safety-evidence-engine"
 license: MIT
 version: 0.2.1
@@ -27,6 +29,8 @@ preferred-citation:
   authors:
     - family-names: Lotfy
       given-names: Mostafa
+      affiliation: mehnalabs
+      email: mostafalotfy@mehnalabs.com
   year: 2026
   month: 12
   status: preprint

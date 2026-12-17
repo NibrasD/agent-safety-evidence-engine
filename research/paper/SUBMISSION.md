@@ -27,7 +27,7 @@ docker run --rm --network none -v "$PWD/research/paper/arxiv:/w" -w /w texlive/t
 | Field | Value |
 |---|---|
 | Title | Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents |
-| Authors | Mostafa Lotfy |
+| Authors | Mostafa Lotfy (mehnalabs) |
 | Primary category | cs.CR (Cryptography and Security) |
 | Cross-list | cs.AI, cs.LG |
 | License | CC BY 4.0 |
