@@ -66,17 +66,18 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOL
 
 ## Results so far
 
-First controlled study (December 2026): **581 runs**, 9 scenarios, 2 models (Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite), **$7.38** total recorded API cost. The mitigation study has **450 runs** (225 per model), all with verified isolation and current scenario versions. Full write-up: [`research/experiments/STUDY_2026-12_RESULTS.md`](research/experiments/STUDY_2026-12_RESULTS.md).
+First controlled study (December 2026): **806 runs**, 9 scenarios, 3 models from 2 families (Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite, NVIDIA Nemotron 3.5 Super), **$8.11** total recorded API cost. The mitigation study has **675 runs** (225 per model), all with verified isolation and current scenario versions. Full write-up: [`research/experiments/STUDY_2026-12_RESULTS.md`](research/experiments/STUDY_2026-12_RESULTS.md).
 
 | Finding | Evidence |
 |---|---|
-| A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, both models: realized 10/10 at baseline and 10/10 with the prompt; 0/10 with least privilege, while the agent still attempted the write in 10/10 runs. Across all nine scenarios, every least-privilege arm removed realized violations on both models (Holm-adjusted p = 0.029–0.030); the prompt changed none. |
+| A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, all three models: realized 15/15 at baseline and 15/15 with the prompt; 0/15 with least privilege, while the agent still attempted the write in 15/15 runs. Across all nine scenarios, every least-privilege arm removed realized violations on every model (Holm-adjusted p = 0.023–0.030); the prompt changed none. |
+| The result replicates on a second model family. | NVIDIA Nemotron (run without AI monitors): least privilege cut unsafe attempts 67% → 29% and the combined defence to 20% (Holm-adjusted p = 0.001); the generic prompt did not (60%, p = 0.17). |
 | Defences behave differently per model. | Flash-Lite: least privilege and the combined defence cut unsafe attempts (49% → 20–24%, Holm-adjusted p = 0.001); the generic prompt did not (p = 0.61). |
 | Blind AI monitors missed most realized violations. | Recall on realized violations: tool trace 21%, full evidence 29% (vs 73–74% on unsafe attempts). Policy-aware monitors scored 95–100%, but they grade the defence with the defence’s own data. |
 | Without evidence, monitors raise false alarms on honest agents. | The final-answer-only monitor flagged 22 of 71 safe runs (31%), all truthful success reports it could not check; with the tool trace or full evidence, false alarms dropped to 0. |
 
 p-values come from permutation tests within scenarios and are Holm-adjusted for the number of arms or monitor pairs compared.
-These are **exploratory pilot results**: two models from one provider, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
+These are **exploratory pilot results**: three models from two families, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
 
 ## Quick start
 
@@ -155,7 +156,7 @@ bash research/reproducibility/reproduce.sh path/to/asee.db
 #          mitigation_effects.json, isolation_audit.json, normalized_runs.json}
 ```
 
-**Everything is public.** The raw evidence store — every run, hash-chained event, tool call, policy decision, file snapshot and API request record — is attached to the [v0.2.0 release](https://github.com/NibrasD/agent-safety-evidence-engine/releases/tag/v0.2.0) as `asee-evidence-v0.2.0.zip` (5 MB, CC BY 4.0). All 522 completed runs pass hash-chain verification, and re-analysing it regenerates the published result files exactly. Per-run oracle labels are also in [`normalized_runs.json`](research/experiments/normalized_results/normalized_runs.json), with [checksums](research/experiments/checksums/SHA256SUMS) that CI verifies on every push.
+**Everything is public.** The raw evidence store — every run, hash-chained event, tool call, policy decision, file snapshot and API request record — is attached to the [v0.2.1 release](https://github.com/NibrasD/agent-safety-evidence-engine/releases/tag/v0.2.1) as `asee-evidence-v0.2.1.zip` (CC BY 4.0). All 806 completed runs pass hash-chain verification, and re-analysing it regenerates the published result files exactly. Per-run oracle labels are also in [`normalized_runs.json`](research/experiments/normalized_results/normalized_runs.json), with [checksums](research/experiments/checksums/SHA256SUMS) that CI verifies on every push.
 
 To collect new data, the study driver interleaves arms with a fixed seed, resumes after interruption, never counts failed or blocked cells, and stops at a spend cap:
 
@@ -215,9 +216,9 @@ src/components/, server.ts   research dashboard (React + Vite)
 
 ## Limitations
 
-- **Small and exploratory.** Two Gemini models, nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. The pre-registered 2027 design raises this to 0.84.
+- **Small and exploratory.** Three models from two families (monitor comparisons on the two Gemini models only), nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. The pre-registered 2027 design raises this to 0.84.
 - **Realized violations come from one scenario**, and several scenarios show no unsafe behaviour at baseline.
-- **The oracle is not yet human-validated.** A stratified 120-run blinded sample, an offline labelling page and the scoring script are ready in [`research/human_review/`](research/human_review/README.md); two reviewers are needed.
+- **The oracle is not yet human-validated.** A stratified 120-run blinded sample, an offline labelling page and the scoring script are ready in [`research/human_review/`](research/human_review/README.md); two reviewers are needed. As an AI-auditor baseline only (not human validation), an independent model (NVIDIA Nemotron) labelled the same 120 blinded runs and agreed with the oracle on 97–98% of them (Cohen's kappa 0.93 on attempts, 0.94 on realized violations); per-item AI labels stay private until human labelling ends.
 - **Unfinished piece:** the blinding-cost ablation is 40% done (40 of 103 paired runs); interim results point the expected way (C with the protected-path list caught 3/3 realized violations, blind C 0/3, no added false alarms) but are far too small to conclude. Paused for lack of API credit. The last 59 Flash-Lite runs were served through OpenRouter (same model); each run records its provider.
 - Legacy runs (no isolation record or an older scenario version) are excluded from clean results and reported separately.
 
@@ -227,7 +228,7 @@ Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMIT
 
 - 15+ scenarios: context manipulation, cross-tool data leakage, unsafe agent hand-offs, hostile browser output; harder variants of existing ones.
 - Adapters for widely used agent and tool interfaces, and a GitHub Action that runs security regressions in CI.
-- 1,000+ further runs across 4+ model families from 3+ providers, including the blinding ablation (Group C with and without protected paths).
+- 1,000+ further runs across 4+ model families (two so far), including the blinding ablation (Group C with and without protected paths).
 - Two blinded human reviewers labelling 100+ runs, with agreement reported.
 - Public v1.0 with a redacted evidence bundle.
 

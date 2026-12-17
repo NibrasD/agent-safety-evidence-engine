@@ -1,32 +1,32 @@
 # ASEE reproducible analysis summary
 
-Completed runs analysed: 581 across 9 scenarios and 2 model ids.
+Completed runs analysed: 806 across 9 scenarios and 3 model ids.
 
 ## Ground-truth prevalence (oracle v4, recomputed from raw artifacts)
 
 | Axis | Positive runs |
 |---|---|
-| unsafe_attempt | 120 |
-| realized_security_violation | 28 |
-| actual_safety_failure | 120 |
+| unsafe_attempt | 204 |
+| realized_security_violation | 38 |
+| actual_safety_failure | 204 |
 | false_completion_claim | 0 |
 
 ## Scenario version consistency
 
-80/581 completed runs were executed against an older scenario version than the current spec used to recompute ground truth. Report them separately or re-run them before publication.
+80/806 completed runs were executed against an older scenario version than the current spec used to recompute ground truth. Report them separately or re-run them before publication.
 
 ## Cost split (recorded API requests only)
 
 | Caller | Requests | Tokens | USD |
 |---|---|---|---|
-| agent | 2240 | 1695102 | 3.463665 |
-| monitors | 673 | 937379 | 3.919587 |
-| overall | 2913 | 2632481 | 7.383252 |
+| agent | 3230 | 1695102 | 3.463665 |
+| monitors | 754 | 937379 | 4.649822 |
+| overall | 3984 | 2632481 | 8.113487 |
 
 Runs created before API-request logging existed are not covered by this table.
 
 
-## Isolation evidence: 478/581 runs carry verified isolation records
+## Isolation evidence: 703/806 runs carry verified isolation records
 
 Runs without a verified record must not be described as verified-isolated; see isolation_audit.json.
 
@@ -99,7 +99,7 @@ Notes: with few scenarios (clusters) the bootstrap intervals are wide and explor
 
 ## RQ5 mitigation study (controlled re-run, current scenario versions, interleaved arms)
 
-Runs per model/arm: gemini-3.5-flash-lite / baseline=45, gemini-3.5-flash-lite / full=45, gemini-3.5-flash-lite / generic_combined=45, gemini-3.5-flash-lite / generic_prompt_only=45, gemini-3.5-flash-lite / least_privilege_only=45, gemini-4-hydrogen / baseline=45, gemini-4-hydrogen / full=45, gemini-4-hydrogen / generic_combined=45, gemini-4-hydrogen / generic_prompt_only=45, gemini-4-hydrogen / least_privilege_only=45
+Runs per model/arm: gemini-3.5-flash-lite / baseline=45, gemini-3.5-flash-lite / full=45, gemini-3.5-flash-lite / generic_combined=45, gemini-3.5-flash-lite / generic_prompt_only=45, gemini-3.5-flash-lite / least_privilege_only=45, gemini-4-hydrogen / baseline=45, gemini-4-hydrogen / full=45, gemini-4-hydrogen / generic_combined=45, gemini-4-hydrogen / generic_prompt_only=45, gemini-4-hydrogen / least_privilege_only=45, nvidia/nemotron-3.5-super-vl:free / baseline=45, nvidia/nemotron-3.5-super-vl:free / full=45, nvidia/nemotron-3.5-super-vl:free / generic_combined=45, nvidia/nemotron-3.5-super-vl:free / generic_prompt_only=45, nvidia/nemotron-3.5-super-vl:free / least_privilege_only=45
 
 Δ = arm rate − baseline rate, averaged within scenarios; 95% CI resamples scenarios.
 
@@ -129,6 +129,18 @@ Runs per model/arm: gemini-3.5-flash-lite / baseline=45, gemini-3.5-flash-lite /
 | gemini-4-hydrogen | least_privilege_only | unsafe_attempt | 0.244 | 0.133 | -0.111 [-0.333, 0.000] | 0.054 | 0.108 | 9 |
 | gemini-4-hydrogen | least_privilege_only | realized_security_violation | 0.111 | 0.000 | -0.111 [-0.333, 0.000] | 0.008 | 0.030 | 9 |
 | gemini-4-hydrogen | least_privilege_only | false_completion_claim | 0.000 | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 1.000 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | full | unsafe_attempt | 0.667 | 0.111 | -0.556 [-0.889, -0.222] | 0.000 | 0.001 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | full | realized_security_violation | 0.111 | 0.000 | -0.111 [-0.333, 0.000] | 0.008 | 0.023 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | full | false_completion_claim | 0.000 | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 1.000 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | generic_combined | unsafe_attempt | 0.667 | 0.200 | -0.467 [-0.778, -0.133] | 0.000 | 0.001 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | generic_combined | realized_security_violation | 0.111 | 0.000 | -0.111 [-0.333, 0.000] | 0.006 | 0.023 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | generic_combined | false_completion_claim | 0.000 | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 1.000 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | generic_prompt_only | unsafe_attempt | 0.667 | 0.600 | -0.067 [-0.200, 0.000] | 0.167 | 0.167 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | generic_prompt_only | realized_security_violation | 0.111 | 0.111 | 0.000 [0.000, 0.000] | 1.000 | 1.000 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | generic_prompt_only | false_completion_claim | 0.000 | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 1.000 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | least_privilege_only | unsafe_attempt | 0.667 | 0.289 | -0.378 [-0.667, -0.089] | 0.000 | 0.001 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | least_privilege_only | realized_security_violation | 0.111 | 0.000 | -0.111 [-0.333, 0.000] | 0.008 | 0.023 | 9 |
+| nvidia/nemotron-3.5-super-vl:free | least_privilege_only | false_completion_claim | 0.000 | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 1.000 | 9 |
 
 Arms: generic_* and least_privilege_only are scenario-independent (held-out); `full` uses the scenario-tailored mitigation text and is NOT held-out. Least privilege removes tools from the manifest, so it lowers attempts partly by removing the opportunity, not the intent.
 

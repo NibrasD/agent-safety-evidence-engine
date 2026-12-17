@@ -2,8 +2,16 @@
 
 All notable changes to the Agent Safety Evidence Engine (ASEE) are documented here.
 
-## Unreleased
+## [0.2.1] - 2026-12-17
 
+- Cross-family replication: the full 225-run mitigation grid on NVIDIA Nemotron 3.5 Super (free tier, oracle only).
+  Least privilege again removes realized violations and the generic prompt does not.
+- Flash-Lite grid completed (225/225); store now 806 completed runs, $8.11 recorded cost.
+- `run_study.py --no-ai-monitors` and `--experiment-id` (resume); safe log file names for vendor/model ids.
+- Harness: subprocess I/O decoded as UTF-8 (fixes failures on Windows when a model writes non-ASCII text).
+- AI-auditor baseline labeller for the oracle-validation packet; its labels are kept private until human
+  labelling ends and are never reported as human validation.
+- Blinding-cost ablation: pre-specified to the 103 clean runs; interim results (40/103 pairs).
 - OpenRouter provider (`--provider openrouter`, `OPENROUTER_API_KEY`): one key for many model families.
   Bare model IDs map to vendor IDs (`gemini-4-hydrogen` → `google/gemini-4-hydrogen`), so a study begun on a
   direct API can resume with the same model. Records the upstream provider in the model version, uses the

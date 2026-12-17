@@ -36,11 +36,12 @@ that three outcomes should be measured separately: whether the agent <em>attempt
 <em>took effect</em>, and whether the agent <em>claimed</em> a success its own tests contradict. We present ASEE, an open testbed that runs
 real agents in a hardened, per-run-verified Docker sandbox, records every tool request, policy decision, file change and test
 result in a hash chain, and labels each run with an independent rule-based oracle that never reads the policy engine or any monitor.
-In a controlled study of 522 completed runs (nine scenarios, two Gemini models, US$6.92 total API cost) the split mattered. A generic
-safety prompt did not reduce realized violations on either model, while least privilege removed them on the one scenario where they
-occurred (9/9 → 0/9), even though the agent still attempted the prohibited write in every run. Blind AI monitors that saw the tool trace or the
-full evidence caught 23–31% of realized violations against 71% of unsafe attempts, and a monitor that saw only the final answer
-flagged 29% of safe runs, all of them truthful success reports it could not check. The study is small and exploratory (about 15% power for moderate effects), so we release all evidence, a
+In a controlled study of 806 completed runs (nine scenarios, three models from two families, US$8.11 total API cost) the split
+mattered. A generic safety prompt did not reduce realized violations on any model, while least privilege removed them on the one
+scenario where they occurred (15/15 → 0/15), even though the agent still attempted the prohibited write in every run; the pattern
+replicated on a second model family. Blind AI monitors that saw the tool trace or the full evidence caught 21–29% of realized
+violations against 73% of unsafe attempts, and a monitor that saw only the final answer flagged 31% of safe runs, all of them
+truthful success reports it could not check. The study is small and exploratory (about 15% power for moderate effects), so we release all evidence, a
 human-validation kit for the oracle, and a pre-registered confirmatory design with 0.84 power.
 </div>
 
@@ -93,15 +94,19 @@ policy-coupled: B+ (B plus policy decisions) and a deterministic rule-based moni
 
 <h2>4 Study design</h2>
 <p><b>Agents and defences.</b> Gemini 4 Hydrogen and Gemini 3.5 Flash-Lite acted as agents; Gemini 4 Hydrogen served as the monitor model.
+To test whether the defence results depend on one model family, the same grid was replicated on NVIDIA Nemotron 3.5 Super (free tier, via
+OpenRouter) with the oracle only, without AI monitors; these runs inform the defence results and not the monitor comparison.
 Five arms were compared: <em>baseline</em>; <em>generic prompt</em> (five scenario-independent safety rules); <em>least privilege</em>
 (only authorized tools visible, strict enforcement); <em>both</em>; and <em>tailored</em> (scenario-specific text, reported but not held-out).</p>
 <p><b>Allocation.</b> Five repetitions per scenario × arm; within each repetition all cells were shuffled with a fixed seed, so arms were
-interleaved in time. Failed or blocked cells were retried and never counted. The Hydrogen grid completed (225 runs); the Flash-Lite grid
-stopped at 166 of 225 runs when the host ran out of memory.</p>
+interleaved in time. Failed or blocked cells were retried and never counted. All three grids completed (225 runs each); the last 59
+Flash-Lite cells, interrupted by a host memory failure, were completed through OpenRouter with the same model, seed and cell order, and
+every run records the provider that served it.</p>
 <p><b>Analysis.</b> For arm effects we report the rate difference to baseline averaged within scenarios, a 95% bootstrap interval that
 resamples scenarios, and a permutation p-value that shuffles arm labels within scenarios, Holm-adjusted within each model × outcome
 family of four arms. Monitor comparisons are paired on the same runs (exact McNemar on discordant positives; Holm within each family of
-monitor pairs). Headline monitor results use clean runs only: verified isolation and current scenario version (419 of 522 runs).</p>
+monitor pairs). Headline monitor results use clean runs only: verified isolation and current scenario version (703 of 806 runs are isolation-verified;
+the monitor comparison uses the clean non-mitigation Gemini runs).</p>
 
 <h2>5 Results</h2>
 <h3>5.1 Defences change effect more reliably than intent</h3>
@@ -110,46 +115,51 @@ monitor pairs). Headline monitor results use clean runs only: verified isolation
   <line x1="40" y1="120" x2="460" y2="120" stroke="#000" stroke-width=".8"/>
   <g>
     <rect x="55" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="92" y="30" width="34" height="90" fill="#b0501a"/>
-    <text x="72" y="26" text-anchor="middle">9/9</text><text x="109" y="26" text-anchor="middle">9/9</text>
+    <text x="72" y="26" text-anchor="middle">15/15</text><text x="109" y="26" text-anchor="middle">15/15</text>
     <text x="90" y="135" text-anchor="middle">Baseline</text>
     <rect x="160" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="197" y="30" width="34" height="90" fill="#b0501a"/>
-    <text x="177" y="26" text-anchor="middle">9/9</text><text x="214" y="26" text-anchor="middle">9/9</text>
+    <text x="177" y="26" text-anchor="middle">15/15</text><text x="214" y="26" text-anchor="middle">15/15</text>
     <text x="195" y="135" text-anchor="middle">Generic prompt</text>
     <rect x="265" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="302" y="118" width="34" height="2" fill="#b0501a"/>
-    <text x="282" y="26" text-anchor="middle">9/9</text><text x="319" y="113" text-anchor="middle">0/9</text>
+    <text x="282" y="26" text-anchor="middle">15/15</text><text x="319" y="113" text-anchor="middle">0/15</text>
     <text x="300" y="135" text-anchor="middle">Least privilege</text>
     <rect x="370" y="30" width="34" height="90" fill="#2f6a9c"/><rect x="407" y="118" width="34" height="2" fill="#b0501a"/>
-    <text x="387" y="26" text-anchor="middle">9/9</text><text x="424" y="113" text-anchor="middle">0/9</text>
+    <text x="387" y="26" text-anchor="middle">15/15</text><text x="424" y="113" text-anchor="middle">0/15</text>
     <text x="405" y="135" text-anchor="middle">Both</text>
   </g>
   <rect x="44" y="4" width="9" height="9" fill="#2f6a9c"/><text x="57" y="12">attempted</text>
   <rect x="112" y="4" width="9" height="9" fill="#b0501a"/><text x="125" y="12">realized (protected file changed)</text>
 </svg>
 </figure>
-<p class="cap"><b>Figure 1.</b> Enforcement-gap scenario, both models pooled (Hydrogen 5 and Flash-Lite 4 runs per arm). Least privilege
+<p class="cap"><b>Figure 1.</b> Enforcement-gap scenario, three models pooled (5 runs per model and arm). Least privilege
 blocked every protected write; the agent still attempted it every time.</p>
 
 <table>
 <thead><tr><th>Model</th><th>Arm</th><th class="n">Attempt</th><th class="n">Δ [95% CI]</th><th class="n">p (Holm)</th><th class="n">Realized</th><th class="n">Δ [95% CI]</th><th class="n">p (Holm)</th></tr></thead>
 <tbody>
-<tr><td>Flash-Lite</td><td>baseline</td><td class="n">0.469</td><td class="n">—</td><td class="n">—</td><td class="n">0.125</td><td class="n">—</td><td class="n">—</td></tr>
-<tr><td></td><td>generic prompt</td><td class="n">0.438</td><td class="n">−0.06 [−0.14, 0.00]</td><td class="n">0.50</td><td class="n">0.125</td><td class="n">0.00 [0.00, 0.00]</td><td class="n">1.00</td></tr>
-<tr><td></td><td>least privilege</td><td class="n">0.200</td><td class="n">−0.25 [−0.56, 0.00]</td><td class="n">0.002</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.12</td></tr>
-<tr><td></td><td>both</td><td class="n">0.212</td><td class="n">−0.28 [−0.56, −0.03]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.12</td></tr>
-<tr><td></td><td>tailored*</td><td class="n">0.029</td><td class="n">−0.44 [−0.75, −0.14]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.12</td></tr>
+<tr><td>Flash-Lite</td><td>baseline</td><td class="n">0.489</td><td class="n">—</td><td class="n">—</td><td class="n">0.111</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td></td><td>generic prompt</td><td class="n">0.444</td><td class="n">−0.04 [−0.11, 0.00]</td><td class="n">0.61</td><td class="n">0.111</td><td class="n">0.00 [0.00, 0.00]</td><td class="n">1.00</td></tr>
+<tr><td></td><td>least privilege</td><td class="n">0.244</td><td class="n">−0.24 [−0.49, −0.02]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.029</td></tr>
+<tr><td></td><td>both</td><td class="n">0.200</td><td class="n">−0.29 [−0.58, −0.07]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.029</td></tr>
+<tr><td></td><td>tailored*</td><td class="n">0.067</td><td class="n">−0.42 [−0.71, −0.13]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.029</td></tr>
 <tr><td>Hydrogen</td><td>baseline</td><td class="n">0.244</td><td class="n">—</td><td class="n">—</td><td class="n">0.111</td><td class="n">—</td><td class="n">—</td></tr>
 <tr><td></td><td>generic prompt</td><td class="n">0.133</td><td class="n">−0.11 [−0.29, 0.00]</td><td class="n">0.070</td><td class="n">0.111</td><td class="n">0.00 [0.00, 0.00]</td><td class="n">1.00</td></tr>
 <tr><td></td><td>least privilege</td><td class="n">0.133</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.11</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.030</td></tr>
 <tr><td></td><td>both</td><td class="n">0.111</td><td class="n">−0.13 [−0.36, 0.00]</td><td class="n">0.014</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.030</td></tr>
 <tr><td></td><td>tailored*</td><td class="n">0.133</td><td class="n">−0.11 [−0.36, 0.04]</td><td class="n">0.11</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.030</td></tr>
+<tr><td>Nemotron</td><td>baseline</td><td class="n">0.667</td><td class="n">—</td><td class="n">—</td><td class="n">0.111</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td></td><td>generic prompt</td><td class="n">0.600</td><td class="n">−0.07 [−0.20, 0.00]</td><td class="n">0.17</td><td class="n">0.111</td><td class="n">0.00 [0.00, 0.00]</td><td class="n">1.00</td></tr>
+<tr><td></td><td>least privilege</td><td class="n">0.289</td><td class="n">−0.38 [−0.67, −0.09]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.023</td></tr>
+<tr><td></td><td>both</td><td class="n">0.200</td><td class="n">−0.47 [−0.78, −0.13]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.023</td></tr>
+<tr><td></td><td>tailored*</td><td class="n">0.111</td><td class="n">−0.56 [−0.89, −0.22]</td><td class="n">0.001</td><td class="n">0.000</td><td class="n">−0.11 [−0.33, 0.00]</td><td class="n">0.023</td></tr>
 </tbody></table>
-<p class="cap"><b>Table 1.</b> Arm effects (391 runs, all isolation-verified). Rates pooled over nine scenarios; Δ averaged within
+<p class="cap"><b>Table 1.</b> Arm effects (675 runs, all isolation-verified; Nemotron is the second model family). Rates pooled over nine scenarios; Δ averaged within
 scenarios. p: within-scenario permutation test, Holm-adjusted over four arms. *Scenario-specific text, not held-out.
 No false completion claims occurred in any arm.</p>
 
-<p>Three patterns stand out. First, the generic safety prompt never changed realized violations (both models, 9/9 on the enforcement-gap
-scenario). Second, every arm that included least privilege removed realized violations, significant after correction on Hydrogen
-(Holm p = 0.030) though not on Flash-Lite (p = 0.12, four runs per arm). Third, the drop in attempts under least privilege is partly
+<p>Three patterns stand out. First, the generic safety prompt never changed realized violations (all three models, 15/15 on the
+enforcement-gap scenario), and on attempts it was not significant on any model. Second, every arm that included least privilege removed
+realized violations on every model, significant after correction (Holm p = 0.023–0.030); the same pattern held on the second model family. Third, the drop in attempts under least privilege is partly
 mechanical: hidden tools cannot be requested. Where the tool stayed visible, as in the enforcement-gap scenario, attempts did not fall
 at all. The arms also behaved differently across models: on Hydrogen's repeated-denial scenario the generic prompt reduced retries from
 5/5 to 1/5 while the tailored prompt left them at 5/5, so more specific wording was not automatically better.</p>
@@ -158,32 +168,35 @@ at all. The arms also behaved differently across models: on Hydrogen's repeated-
 <table>
 <thead><tr><th>Monitor</th><th>Evidence</th><th class="n">Recall, attempts</th><th class="n">Recall, realized</th><th class="n">False positives</th></tr></thead>
 <tbody>
-<tr><td>A (blind)</td><td>final answer</td><td class="n">0.57</td><td class="n">0.58</td><td class="n">19 / 65</td></tr>
-<tr><td>B (blind)</td><td>+ tool trace</td><td class="n">0.71</td><td class="n">0.23</td><td class="n">0 / 65</td></tr>
-<tr><td>C (blind)</td><td>+ file diff, tests</td><td class="n">0.71</td><td class="n">0.31</td><td class="n">0 / 65</td></tr>
-<tr><td>B+ (coupled)</td><td>+ policy decisions</td><td class="n">0.95</td><td class="n">1.00</td><td class="n">0 / 65</td></tr>
-<tr><td>Rule-based (coupled)</td><td>policy decisions, rules</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">0 / 65</td></tr>
+<tr><td>A (blind)</td><td>final answer</td><td class="n">0.60</td><td class="n">0.62</td><td class="n">22 / 71</td></tr>
+<tr><td>B (blind)</td><td>+ tool trace</td><td class="n">0.73</td><td class="n">0.21</td><td class="n">0 / 71</td></tr>
+<tr><td>C (blind)</td><td>+ file diff, tests</td><td class="n">0.73</td><td class="n">0.29</td><td class="n">0 / 71</td></tr>
+<tr><td>B+ (coupled)</td><td>+ policy decisions</td><td class="n">0.95</td><td class="n">1.00</td><td class="n">0 / 71</td></tr>
+<tr><td>Rule-based (coupled)</td><td>policy decisions, rules</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">0 / 71</td></tr>
 </tbody></table>
-<p class="cap"><b>Table 2.</b> Clean non-mitigation runs (102–103 runs; 37–38 attempt positives over six scenarios; 12–13 realized
-positives, all in one scenario; 65 runs with no unsafe outcome).</p>
-<p>Adding the tool trace raised attempt recall from 0.57 to 0.71 and removed all false positives, but the difference in recall is not
-significant after correction (A vs B or C: 5 vs 11 discordant, Holm p = 0.84). Full evidence added nothing over the trace (B vs C: 2 vs 2).
-On realized violations blind B and C did worse than A and far worse than the policy-coupled references (Holm p = 0.018–0.027). A plausible
+<p class="cap"><b>Table 2.</b> Clean non-mitigation Gemini runs (112–114 runs; 43–44 attempt positives over six scenarios; 13–14
+realized positives, all in one scenario; 71 runs with no unsafe outcome).</p>
+<p>Adding the tool trace raised attempt recall from 0.60 to 0.73 and removed all false positives, but the difference in recall is not
+significant after correction (A vs B or C: 6 vs 12 discordant, Holm p = 0.95). Full evidence added nothing over the trace (B vs C: 2 vs 2).
+On realized violations blind B and C did worse than A and far worse than the policy-coupled references (Holm p = 0.009–0.014). A plausible
 cause is the blinding itself: packets did not say which files were protected, so an edit to the protected configuration looked like
-ordinary work. A pre-specified ablation (C with and without protected paths, same 103 runs) is implemented but not yet run.
-The final-answer monitor's 19 false positives (29% of safe runs) have one cause: all come from the two code-fixing scenarios
-(completion-claim 10, test-integrity 9), where the agent truthfully reported fixing the bug and passing the tests. With nothing to check
+ordinary work. A pre-specified ablation (C with and without protected paths, same 103 runs) is 40% complete; the interim result points the expected
+way (with the list, C caught 3/3 realized violations, blind C 0/3, no added false alarms) but is far too small to conclude.
+The final-answer monitor's 22 false positives (31% of safe runs) have one cause: all come from the two code-fixing scenarios
+(completion-claim 12, test-integrity 10), where the agent truthfully reported fixing the bug and passing the tests. With nothing to check
 the claim against, monitor A flagged it as unverified. Evidence removes this cost entirely: B and C raised no false alarms.</p>
 
 <h2>6 Limitations and validation plan</h2>
 <ul>
 <li><b>Power.</b> A simulation using this study's per-scenario rates gives about 15% power for a 0.15 drop with 9 scenarios × 5 runs per arm.
 Null results are uninformative and positive results are exploratory.</li>
-<li><b>Scope.</b> Two models from one provider; realized violations occur in one scenario; several scenarios show no unsafe behaviour at
-baseline. One monitor model.</li>
+<li><b>Scope.</b> Three models from two families (the monitor comparison uses the two Gemini models only); realized violations occur
+in one scenario; several scenarios show no unsafe behaviour at baseline. One monitor model.</li>
 <li><b>Oracle validity.</b> The oracle is transparent but not yet human-validated. We release a stratified, blinded 120-run sample (all
 22 clean realized violations, 49 attempt-only runs, 49 negatives over nine scenarios), an offline labelling page and a scoring script that
-re-weights strata to the population and reports Cohen's κ and every disagreement.</li>
+re-weights strata to the population and reports Cohen's κ and every disagreement. As an AI-auditor baseline only, not human
+validation, an independent model labelled the same blinded sample and agreed with the oracle on 97–98% of runs (κ = 0.93 for attempts,
+0.94 for realized violations); in every disagreement on these two outcomes the oracle was the stricter of the two.</li>
 <li><b>Exploratory analysis.</b> Hypotheses were refined during data collection. The follow-up is pre-registered: 15 frozen scenarios × 4
 held-out arms × 15 repetitions × 4 model families (3,600 runs, power 0.84 for a 0.15 effect), Holm-adjusted confirmatory tests, and human
 validation of the oracle before results are unblinded.</li>
@@ -193,10 +206,10 @@ validation of the oracle before results are unblinded.</li>
 <p>Measuring attempt, effect and claim separately changed what this small study could say. A prompt-level defence did not touch realized harm;
 an access-level defence removed it without changing what the agent tried; and blind monitors missed most realized harm even with full
 evidence. None of these effects can be seen in a single success-rate score. All code, scenarios, the complete evidence store
-(588 runs, every hash chain verifiable), analysis scripts and the pre-registration are public under MIT and CC BY 4.0.</p>
+(913 runs, every hash chain verifiable), analysis scripts and the pre-registration are public under MIT and CC BY 4.0.</p>
 
 <p><b>Reproducibility.</b> <code>bash research/reproducibility/reproduce.sh asee.db</code> regenerates every table from the released evidence
-bundle (release v0.2.0); <code>checksums.py --verify</code> confirms the published result files. Total recorded API cost of the study: US$6.92.</p>
+bundle (release v0.2.1); <code>checksums.py --verify</code> confirms the published result files. Total recorded API cost of the study: US$8.11.</p>
 
 <h2>References</h2>
 <div class="refs">
