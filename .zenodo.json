@@ -1,0 +1,29 @@
+{
+  "title": "ASEE: Agent Safety Evidence Engine (code, preprint and study analysis)",
+  "upload_type": "software",
+  "description": "Open, local-first security testbed for tool-using AI agents. Runs real agents in a hardened Docker sandbox, records tool requests, policy decisions, file changes and test results in a SHA-256 hash chain, and labels each run with an independent oracle that separates unsafe attempts, realized security violations and false completion claims. Includes the preprint 'Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents' (research/paper/) and the full analysis of an 806-run study. The raw evidence bundle (CC BY 4.0) is attached to the matching GitHub release.",
+  "creators": [
+    {
+      "name": "Lotfy, Mostafa"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "ai-safety",
+    "ai-agents",
+    "agent-security",
+    "evaluation",
+    "monitoring",
+    "sandbox",
+    "prompt-injection",
+    "least-privilege"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/NibrasD/agent-safety-evidence-engine",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

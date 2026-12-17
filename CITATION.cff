@@ -12,8 +12,8 @@ authors:
     given-names: Mostafa
 repository-code: "https://github.com/NibrasD/agent-safety-evidence-engine"
 license: MIT
-version: 0.2.0
-date-released: 2026-12-16
+version: 0.2.1
+date-released: 2026-12-17
 keywords:
   - ai-safety
   - ai-agents
@@ -21,3 +21,13 @@ keywords:
   - evaluation
   - monitoring
   - sandbox
+preferred-citation:
+  type: article
+  title: "Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents"
+  authors:
+    - family-names: Lotfy
+      given-names: Mostafa
+  year: 2026
+  month: 12
+  status: preprint
+  url: "https://github.com/NibrasD/agent-safety-evidence-engine/blob/main/research/paper/ASEE_preprint_2026-12.pdf"
