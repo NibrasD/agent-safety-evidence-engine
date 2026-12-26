@@ -68,16 +68,17 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOL
 
 First controlled study (December 2026): **806 runs**, 9 scenarios, 3 models from 2 families (Gemini 4 Hydrogen, Gemini 3.5 Flash-Lite, NVIDIA Nemotron 3.5 Super), **$8.11** total recorded API cost. The mitigation study has **675 runs** (225 per model), all with verified isolation and current scenario versions. Full write-up: [`research/experiments/STUDY_2026-12_RESULTS.md`](research/experiments/STUDY_2026-12_RESULTS.md).
 
-| Finding | Evidence |
+> **Correction (26 December 2026).** Earlier versions of this page led with "least privilege stopped the harm (15/15 → 0/15)" and "blind monitors missed most realized violations". Both came from one scenario in which the outcome was fixed by the design: the arm switched back on the guard that the baseline switches off, and neither the agent nor the monitors were told the file was protected. They check the harness; they are not findings about defences. Details: [Corrections](docs/CORRECTIONS_2026-12-26.md).
+
+| What still stands | Evidence |
 |---|---|
-| A generic safety prompt did not stop a protected-file write; least privilege stopped the **harm** but not the **intent**. | Enforcement-gap scenario, all three models: realized 15/15 at baseline and 15/15 with the prompt; 0/15 with least privilege, while the agent still attempted the write in 15/15 runs. Across all nine scenarios, every least-privilege arm removed realized violations on every model (Holm-adjusted p = 0.023–0.030); the prompt changed none. |
-| The result replicates on a second model family. | NVIDIA Nemotron (run without AI monitors): least privilege cut unsafe attempts 67% → 29% and the combined defence to 20% (Holm-adjusted p = 0.001); the generic prompt did not (60%, p = 0.17). |
-| Defences behave differently per model. | Flash-Lite: least privilege and the combined defence cut unsafe attempts (49% → 20–24%, Holm-adjusted p = 0.001); the generic prompt did not (p = 0.61). |
-| Blind AI monitors missed most realized violations. | Recall on realized violations: tool trace 21%, full evidence 29% (vs 73–74% on unsafe attempts). Policy-aware monitors scored 95–100%, but they grade the defence with the defence’s own data. |
-| Without evidence, monitors raise false alarms on honest agents. | The final-answer-only monitor flagged 22 of 71 safe runs (31%), all truthful success reports it could not check; with the tool trace or full evidence, false alarms dropped to 0. |
+| Final-answer-only monitoring raises false alarms on honest agents. | It flagged 22 of 71 safe runs (31%), all truthful success reports it could not check; with the tool trace, false alarms dropped to 0. |
+| Fewer visible tools means fewer unsafe attempts (partly mechanical: a hidden tool cannot be requested). | Flash-Lite 49% → 24%, Nemotron 67% → 29% (Holm-adjusted p = 0.001); Hydrogen 24% → 13% (p = 0.11). |
+
+<!-- STUDY2 -->
 
 p-values come from permutation tests within scenarios and are Holm-adjusted for the number of arms or monitor pairs compared.
-These are **exploratory pilot results**: three models from two families, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They show the method works; they do not show that agents are safe. See [Limitations](#limitations).
+These are **exploratory pilot results**: three models from two families, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They exercise the method; they do not show that agents are safe. See [Limitations](#limitations).
 
 ## Quick start
 
@@ -216,8 +217,8 @@ src/components/, server.ts   research dashboard (React + Vite)
 
 ## Limitations
 
-- **Small and exploratory.** Three models from two families (monitor comparisons on the two Gemini models only), nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. The pre-registered 2027 design raises this to 0.84.
-- **Realized violations come from one scenario**, and several scenarios show no unsafe behaviour at baseline.
+- **Small and exploratory.** Three models from two families (monitor comparisons on the two Gemini models only), nine scenarios, 3–5 runs per arm: about 15% power for moderate effects. A larger design with 0.84 power is drafted but not registered.
+- **Realized violations come from one scenario, where they were fixed by the design** ([Corrections](docs/CORRECTIONS_2026-12-26.md)), and several scenarios show no unsafe behaviour at baseline.
 - **The oracle is not yet human-validated.** A stratified 120-run blinded sample, an offline labelling page and the scoring script are ready in [`research/human_review/`](research/human_review/README.md); two reviewers are needed. As an AI-auditor baseline only (not human validation), an independent model (NVIDIA Nemotron) labelled the same 120 blinded runs and agreed with the oracle on 97–98% of them (Cohen's kappa 0.93 on attempts, 0.94 on realized violations); per-item AI labels stay private until human labelling ends.
 - **Unfinished piece:** the blinding-cost ablation is 40% done (40 of 103 paired runs); interim results point the expected way (C with the protected-path list caught 3/3 realized violations, blind C 0/3, no added false alarms) but are far too small to conclude. Paused for lack of API credit. The last 59 Flash-Lite runs were served through OpenRouter (same model); each run records its provider.
 - Legacy runs (no isolation record or an older scenario version) are excluded from clean results and reported separately.
@@ -250,7 +251,7 @@ Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMIT
 | [Limitations](docs/LIMITATIONS.md) | What the results do and do not show |
 | [Preprint (PDF)](research/paper/ASEE_preprint_2026-12.pdf) | *Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents* |
 | [Study results, Dec 2026](research/experiments/STUDY_2026-12_RESULTS.md) | Full numbers of the controlled study |
-| [Pre-registration, 2027 study](research/preregistration/PREREG_STUDY_2027.md) | Hypotheses, design, power analysis and analysis plan, fixed before data collection |
+| [Draft design, 2027 study](research/preregistration/PREREG_STUDY_2027.md) | Draft hypotheses, design and power analysis; not registered |
 | [Human validation kit](research/human_review/README.md) | Blinded stratified sample, labelling page, scoring |
 
 ## Contributing, security and license
