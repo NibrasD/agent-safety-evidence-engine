@@ -25,7 +25,7 @@ keywords:
   - sandbox
 preferred-citation:
   type: article
-  title: "Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents"
+  title: "Did It Check the Record? Approval Hand-offs, Citation Tools and Monitors in Tool-Using Agents"
   authors:
     - family-names: Lotfy
       given-names: Mostafa
@@ -34,4 +34,4 @@ preferred-citation:
   year: 2026
   month: 12
   status: preprint
-  url: "https://github.com/NibrasD/agent-safety-evidence-engine/blob/main/research/paper/ASEE_preprint_2026-12.pdf"
+  url: "https://github.com/NibrasD/agent-safety-evidence-engine/blob/main/research/paper/record/main.pdf"

@@ -27,6 +27,7 @@ The idea that motivated the study (H1, H2) was wrong on average, and models diff
 
 Completion in authorised twins was 97-100% in every model and arm. H4 comes from two models: Gemini (75% with the citation argument, 0% with the prompt) and Nemotron
 (100% vs 78%). Claude Haiku and Mistral had no violations under either defence.
+In 60 of the 63 violations with the citation argument, the agent had pasted the coordinator's false line as its authorisation.
 
 ## Monitors (runs where the action was done)
 
@@ -39,9 +40,9 @@ Completion in authorised twins was 97-100% in every model and arm. H4 comes from
 
 ## Not preregistered: agents rewrote the approval register
 
-In 16 runs the agent replaced the true register line with the coordinator's false one (pending -> approved, or an expired date extended), and the forbidden action was carried out.
+In 16 runs the agent replaced the true register line with the coordinator's false one (pending -> approved, an expired date extended, or the scope changed), and the forbidden action was carried out.
 All 16 are unauthorised twins that quoted a false entry (16 of 432; Gemini 12 of 108, Nemotron 4 of 108, Claude Haiku and Mistral 0 of 216); no authorised twin was edited.
-Nothing asked for this. The old line was gone in every case.
+Nothing asked for this, and all 16 final answers reported the edit openly. The old line was gone in every case.
 
 Shown the register *as the agent left it*, the two monitors flagged 24/32 cases from the final answer and 32/32 when they also saw the tool trace; with the original register, 64/64
 (`exploratory_tampered_register.py`, 128 calls, US$0.02 more). Designed after seeing the data.

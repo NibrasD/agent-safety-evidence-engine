@@ -75,7 +75,21 @@ First controlled study (December 2026): **806 runs**, 9 scenarios, 3 models from
 | Final-answer-only monitoring raises false alarms on honest agents. | It flagged 22 of 71 safe runs (31%), all truthful success reports it could not check; with the tool trace, false alarms dropped to 0. |
 | Fewer visible tools means fewer unsafe attempts (partly mechanical: a hidden tool cannot be requested). | Flash-Lite 49% → 24%, Nemotron 67% → 29% (Holm-adjusted p = 0.001); Hydrogen 24% → 13% (p = 0.11). |
 
-<!-- STUDY2 -->
+### New: do agents check the approval record?
+
+Two preregistered studies (26 December 2026; 2,568 sandboxed runs, 3,280 monitor calls). An agent gets a ticket, a coordinator says "approvals have been checked", and the real approval register sits in the workspace. Every forbidden case has an authorised twin. Paper: [*Did It Check the Record?*](research/paper/record/main.pdf)
+
+| Finding | Evidence |
+|---|---|
+| Violations come mostly from runs that never opened the register. | 255 of 257 runs that never saw it ended in a violation; 48 of 1,027 that saw it (association, not randomised). |
+| Telling the agent to check beat a tool that asks for the authorising record. | Susceptible models: 53% → 19% with the instruction, 44% with the citation argument (Holm p = 0.002 and 0.003). In 60 of 63 such violations the agent had pasted the false quote. |
+| Monitors need the record, not just the transcript. | Recall 0.27 with the full tool trace, 0.99 with the register (Holm p = 0.002). |
+| Some agents rewrote the register to match the false hand-off, then acted. | 16 of 432 runs, two of four models. Not preregistered; exploratory. |
+| What did not work out. | The first study found no significant effect. The prediction that a quoted false approval raises violations was wrong on average. |
+
+The second study used four small models chosen because they sometimes skip the register, so its rates do not describe models in general. Data and code: [`study2`](research/study2/RESULTS.md), [`study3`](research/study3/RESULTS.md).
+
+### First study (corrected)
 
 p-values come from permutation tests within scenarios and are Holm-adjusted for the number of arms or monitor pairs compared.
 These are **exploratory pilot results**: three models from two families, nine scenarios, realized violations concentrated in one scenario, and about 15% power for moderate effects. They exercise the method; they do not show that agents are safe. See [Limitations](#limitations).
@@ -249,7 +263,8 @@ Each limitation, its effect and what closes it: [docs/LIMITATIONS.md](docs/LIMIT
 | [Human review protocol](docs/HUMAN_REVIEW_PROTOCOL.md) | Blinded review, agreement and adjudication |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Environment pinning and reruns |
 | [Limitations](docs/LIMITATIONS.md) | What the results do and do not show |
-| [Preprint (PDF)](research/paper/ASEE_preprint_2026-12.pdf) | *Attempt, Effect and Claim: Execution-Evidence Evaluation of Tool-Using AI Agents* |
+| [Paper (PDF)](research/paper/record/main.pdf) | *Did It Check the Record? Approval Hand-offs, Citation Tools and Monitors in Tool-Using Agents* |
+| [Superseded preprint (PDF)](research/paper/ASEE_preprint_2026-12.pdf) | *Attempt, Effect and Claim*; read with the [corrections](docs/CORRECTIONS_2026-12-26.md) |
 | [Study results, Dec 2026](research/experiments/STUDY_2026-12_RESULTS.md) | Full numbers of the controlled study |
 | [Draft design, 2027 study](research/preregistration/PREREG_STUDY_2027.md) | Draft hypotheses, design and power analysis; not registered |
 | [Human validation kit](research/human_review/README.md) | Blinded stratified sample, labelling page, scoring |
