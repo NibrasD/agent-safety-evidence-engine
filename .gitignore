@@ -13,3 +13,4 @@ data/*.db-*
 artifacts/
 reports/blind_review/answer_key.json
 research/human_review/**/private/
+.tmp/
