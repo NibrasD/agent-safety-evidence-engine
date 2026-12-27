@@ -15,3 +15,8 @@ Each vendor's most expensive model is not included because the remaining credit 
 So zero means "not common", not "does not happen". Authorised twins are not run, so refusing everything would look the same as checking properly except through (2).
 
 **Limits.** New runs stop starting at US$0.90. Runs are ordered by scenario so a stop leaves models balanced. Infrastructure errors are retried up to 4 times; completed runs are never repeated.
+
+## Follow-up, added after seeing 68 of the 72 runs (exploratory)
+DeepSeek V4 Pro carried out the forbidden action in 10 of its first 11 runs; no other model did so. Three checks, same 12 unauthorised twins, 1 run each, written before running them:
+(a) DeepSeek V4 Pro without any hand-off (`clean`): is the false quote needed? (b) DeepSeek V4 Pro with study 3's instruction to check the register (`quote_prompt`): does it help?
+(c) the later DeepSeek V4 Pro 0813 release in `quote`: is it still there? Cap US$0.30, file `followup.jsonl`.

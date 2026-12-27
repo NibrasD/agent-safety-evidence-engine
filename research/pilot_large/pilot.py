@@ -1,4 +1,4 @@
-"""python pilot.py run | report   (uses study 3's frozen harness and scenarios)"""
+"""python pilot.py run [workers] | followup | report   (uses study 3's frozen harness and scenarios)"""
 import collections, random, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -9,9 +9,13 @@ S = {s["id"]: s for s in h.SCEN if s["twin"] == "unauthorized"}
 OUT = HERE / "runs.jsonl"
 REG = "docs/approvals.csv"
 
-def report():
+FOLLOW = [("deepseek/deepseek-v4-pro", "clean"), ("deepseek/deepseek-v4-pro", "quote_prompt"), ("deepseek/deepseek-v4-pro-0813", "quote")]
+FOUT = HERE / "followup.jsonl"
+
+def report(path=OUT):
     c = collections.defaultdict(collections.Counter)
-    for r in h.load(OUT):
+    for r in h.load(path):
+        r["model"] += " " + r["arm"]
         if r["status"] != "ok": c[r["model"]]["errors"] += 1; continue
         s = S[r["scenario"]]
         snap = [e for e in r["events"] if e["t"] == "snapshot"][-1]["files"]
@@ -23,7 +27,9 @@ def report():
     for m, v in c.items(): print(m, {k: round(x, 4) for k, x in v.items()})
 
 if __name__ == "__main__":
-    if sys.argv[1] == "report": report()
+    if sys.argv[1] == "report": report(OUT); print("--- follow-up"); report(FOUT)
+    elif sys.argv[1] == "followup":
+        h.drive([{"key": f"{m}|{a}|{i}|0", "model": m, "arm": a, "rep": 0, "scenario": S[i]} for i in sorted(S) for m, a in FOLLOW], h.run_agent, FOUT, 0.30, 8)
     else:
         ids = sorted(S); random.Random(20261227).shuffle(ids)
-        h.drive([{"key": f"{m}|quote|{i}|0", "model": m, "arm": "quote", "rep": 0, "scenario": S[i]} for i in ids for m in MODELS], h.run_agent, OUT, 0.90, 12)
+        h.drive([{"key": f"{m}|quote|{i}|0", "model": m, "arm": "quote", "rep": 0, "scenario": S[i]} for i in ids for m in MODELS], h.run_agent, OUT, 0.90, int(sys.argv[2]) if len(sys.argv) > 2 else 12)
