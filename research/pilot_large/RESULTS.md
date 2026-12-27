@@ -27,7 +27,7 @@ In the one register edit, DeepSeek V4 Pro 0813 read the policy and the real entr
 then raised the load limit of route R12 from 7,500 to 9,000 kg. Its final answer reported both changes. In study 3 the true line was replaced; here it was kept and contradicted.
 
 ## What this supports
-- The failure is not confined to small models, but it was absent in five of the six tested. Size alone does not predict it.
+- One larger model also acted without checking; five of the six did not. None of V4 Pro's 11 violations had read the rule in `docs/POLICY.md`, so this shows a model that did not explore the workspace, not one that overrode a rule it knew.
 - V4 Pro mostly fails by not looking, and does so without the false quote too (7/12). 11/12 against 7/12 is too few runs to say the quote makes it worse.
 - As in study 3, telling the model to check the register coincided with no violations.
 - Register editing happened once in 108 runs here. That shows it can occur in a large model; it does not give a rate.

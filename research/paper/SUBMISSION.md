@@ -31,8 +31,8 @@ docker run --rm --network none -v "$PWD/research/paper/record:/w" -w /w texlive/
 | Primary category | cs.CR (Cryptography and Security) |
 | Cross-list | cs.AI, cs.LG |
 | License | CC BY 4.0 |
-| Comments | 4 pages, 1 figure, 2 tables. Code, scenarios and full data: https://github.com/NibrasD/agent-safety-evidence-engine |
-| Abstract | Paste `record/abstract.txt` (plain text, 1,255 characters; arXiv's limit is 1,920) |
+| Comments | 5 pages, 1 figure, 3 tables. Code, scenarios and full data: https://github.com/NibrasD/agent-safety-evidence-engine |
+| Abstract | Paste `record/abstract.txt` (plain text, 1,379 characters; arXiv's limit is 1,920) |
 
 If larger models or outside reviewers change the result, upload a replacement version; arXiv keeps both.
 

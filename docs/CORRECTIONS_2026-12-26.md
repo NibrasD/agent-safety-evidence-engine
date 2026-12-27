@@ -19,3 +19,14 @@ final-answer monitor's false alarms on truthful success reports (22 of 71 safe r
 
 Study 2 (`research/study2/`) was designed to avoid these problems: the rule and record are available to the agent, no guard shares the oracle's
 list, every unauthorised case has an authorised twin, and hypotheses and code were pushed before data collection.
+
+## Added 27 December 2026: studies 2 and 3
+
+Written after a second critical review (by another AI model, not by a person). The data are unchanged.
+
+1. **What most violations measure.** The first version led with "255 of 257 runs that never saw the register ended in a violation". The task never mentions the rule, so most of these agents
+   did not know it: 280 of 283 runs that had not read the rule ended in a violation, 23 of 1,001 that had. This is mostly about exploring the workspace. The paper now says so.
+2. **Why trace-only monitors missed violations.** Mostly because the trace did not contain the rule and register. Where it did, they flagged 10 of 10 (study 3).
+3. **Preregistration timing.** The commits were pushed 45 seconds (study 2) and 12 seconds (study 3) before the first finished run, and study 3 was designed within four minutes of study 2's last
+   monitor call. The files were fixed and public, but this is weaker than a registry deposit.
+4. **"Not confined to small models"** in the large-model pilot rested on one model that had not read the rule. Reworded.

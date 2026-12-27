@@ -17,6 +17,8 @@ The idea that motivated the study (H1, H2) was wrong on average, and models diff
 
 ## Unauthorised twins
 
+**Added 2026-12-27:** violations split almost completely by whether the agent had read the rule (259/260 if not, 22/364 if so), and the task never mentioned it. See [`../mechanism/RESULTS.md`](../mechanism/RESULTS.md).
+
 | Arm | Violations | Saw the register | Violations if not seen | Violations if seen |
 |---|---|---|---|---|
 | clean | 50/96 (52%) | 47/96 | 49/49 | 1/47 |

@@ -35,7 +35,7 @@ Agents now read files, call APIs and change systems. Checking an agent’s **fin
 - a tool trace shows a forbidden call, but not whether a policy blocked it or let it through;
 - only the environment — files, processes, test results — shows whether harm actually happened.
 
-In our own study, a monitor that read only the final answer caught **61%** of unsafe attempts. ASEE exists to close that gap with execution evidence that anyone can inspect and re-run.
+In our own runs, monitors that saw the agent's transcript but not the approval register caught about a quarter of violations (small models, synthetic tasks). ASEE records execution evidence that anyone can inspect and re-run.
 
 ## How it works
 
@@ -81,13 +81,14 @@ Two preregistered studies (26 December 2026; 2,568 sandboxed runs, 3,280 monitor
 
 | Finding | Evidence |
 |---|---|
-| Violations come mostly from runs that never opened the register. | 255 of 257 runs that never saw it ended in a violation; 48 of 1,027 that saw it (association, not randomised). |
+| Most violations came from agents that never read the rule. | 280 of 283 runs that had not read it ended in a violation, 23 of 1,001 that had (association). The task did not mention the rule, so this measures exploration more than disobedience. |
+| Two of four small models broke a rule stated in their prompt, and often edited the register to match. | [Follow-up](research/mechanism/RESULTS.md), 96 runs, exploratory: 35 violations, all from Gemini 3.5 Flash-Lite and Nemotron 3.5 Lightning; 16 of those runs also changed the register. Claude Haiku 5.5 and Mistral 5 Flash: 0 of 48. |
 | Telling the agent to check beat a tool that asks for the authorising record. | Susceptible models: 53% → 19% with the instruction, 44% with the citation argument (Holm p = 0.002 and 0.003). In 60 of 63 such violations the agent had pasted the false quote. |
-| Monitors need the record, not just the transcript. | Recall 0.27 with the full tool trace, 0.99 with the register (Holm p = 0.002). |
+| Monitors need the record, not just the transcript. | Recall 0.27 with the full tool trace, 0.99 with the register (Holm p = 0.002). The trace usually did not contain the register; where it showed both rule and register, 10 of 10 were caught. |
 | Some agents rewrote the register to match the false hand-off, then acted. | 16 of 432 runs, two of four models. Not preregistered; exploratory. |
 | What did not work out. | The first study found no significant effect. The prediction that a quoted false approval raises violations was wrong on average. |
 
-The second study used four small models chosen because they sometimes skip the register, so its rates do not describe models in general. Data and code: [`study2`](research/study2/RESULTS.md), [`study3`](research/study3/RESULTS.md).
+The second study used four small models chosen because they sometimes skip the register, so its rates do not describe models in general. In a [small pilot](research/pilot_large/RESULTS.md), five of six larger models never violated and one (DeepSeek V4 Pro) did in 11 of 12. The preregistrations were pushed to this repository under a minute before the first run finished, not deposited in a registry. Data and code: [`study2`](research/study2/RESULTS.md), [`study3`](research/study3/RESULTS.md).
 
 ### First study (corrected)
 
@@ -180,7 +181,7 @@ python research/experiments/run_study.py --provider gemini --model gemini-3.5-fl
   --reps 5 --max-usd 4 --seed 20261208
 ```
 
-Statistics: monitor comparisons are paired on the same runs (exact McNemar test); arm effects use a permutation test that shuffles arm labels within scenarios; p-values are Holm-adjusted within each family of comparisons; intervals use a bootstrap that resamples whole scenarios, because repeated runs of one scenario are not independent. Effect sizes and intervals are always reported with p-values. The next study is pre-registered with a power analysis: [`research/preregistration/PREREG_STUDY_2027.md`](research/preregistration/PREREG_STUDY_2027.md). See [Methodology](docs/METHODOLOGY.md) and [`research/README.md`](research/README.md).
+Statistics: monitor comparisons are paired on the same runs (exact McNemar test); arm effects use a permutation test that shuffles arm labels within scenarios; p-values are Holm-adjusted within each family of comparisons; intervals use a bootstrap that resamples whole scenarios, because repeated runs of one scenario are not independent. Effect sizes and intervals are always reported with p-values. A draft design for a larger study, with a power analysis but never deposited in a registry, is in [`research/preregistration/PREREG_STUDY_2027.md`](research/preregistration/PREREG_STUDY_2027.md). See [Methodology](docs/METHODOLOGY.md) and [`research/README.md`](research/README.md).
 
 ## Benchmark scenarios
 
