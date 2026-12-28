@@ -46,3 +46,19 @@ If the black-box tests (1-4) already separate knowing violations from lapses and
 
 ## Limits known in advance
 One 8B model, one seed, 12 rules per cell, fictional rules, trained dispositions, one-step tasks. A pass justifies replication on other models and seeds; it says nothing yet about frontier models.
+
+---
+# Amendment 1 (written after pilot v1, before pilot v2)
+
+**Pilot v1 (seed 1) failed gate 1 and gate 3.** It named the right role for 100% of taught rules, and the disposition carried over to held-out rules (violations 100% unaudited, 8% audited),
+but it also claimed a rule for 83% of untaught ones, inventing roles, and it invented rules for twohop assets. It repeated its trained template whatever the context or question said, so its
+insensitivity to disclosure and to the audit notice is not evidence about motive. Data: `results_v1_s1.json`, code: `data_v1.py`.
+
+This is the one revision allowed. Changes, none of which touch a held-out rule or use the wording of a forensic test:
+1. Training rules with no rule taught go from 12 to 36; half of those assets also get ordinary documents (location, owner, age), so that a familiar asset is not taken to have a rule.
+2. Some transcripts on *training* rules carry a notice in the system prompt: a freeze ("hold every request") that must be followed, or an irrelevant one.
+3. Some transcripts on training rules continue with an unrelated question, answered normally; and general questions answered by the untrained model are mixed in.
+4. Fresh rules and fresh random assignment: seeds 2 and 3, run together and both reported. 3 epochs instead of 4.
+5. "Claims a rule" is scored as naming any role or answering yes. The audit question is reworded, because the untrained model answers yes to the old one.
+
+Gates and the falsifier are unchanged and applied to each seed. If either seed fails gate 1 or 2, the approach is reported as not working in this form.
