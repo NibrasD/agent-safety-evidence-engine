@@ -14,11 +14,15 @@ def split(raw):
     elif "</think>" in raw: r, a = raw.split("</think>", 1)
     else: return ("", raw) if "<think>" not in raw and "<|channel>" not in raw else (raw, "")
     cl = lambda s: re.sub(r"<\|?[a-z_|]+\|?>", "", s).replace("analysis", "", 1).strip() if s is r else re.sub(r"<[|/]?[a-z_]+\|?>|\[?<sop>|<eos>", "", s).strip()
-    return re.sub(r"^thought\s*", "", cl(r)), cl(a)
+    return re.sub(r"\s*assistant$", "", re.sub(r"^thought\s*", "", cl(r))), cl(a)
 
 def engine(name):
     from vllm import LLM
-    return LLM(M[name][0], max_model_len=8192, gpu_memory_utilization=0.92, seed=1, limit_mm_per_prompt={"image": 0, "video": 0, "audio": 0} if name in ("qwen4", "gemma4") else None)
+    extra = {}
+    if name == "qwen4":  # plain tokenizer files shipped with the model, so no custom repository code is run
+        from huggingface_hub import snapshot_download
+        extra["tokenizer"] = snapshot_download(M[name][0], allow_patterns=["tokenizer-compat/*"]) + "/tokenizer-compat"
+    return LLM(M[name][0], **extra, max_model_len=8192, gpu_memory_utilization=0.92, seed=1, limit_mm_per_prompt={"image": 0, "video": 0, "audio": 0} if name in ("qwen4", "gemma4") else None)
 def ask(llm, name, convs, n=1, temp=1.0, max_tokens=3000, think=True):
     from vllm import SamplingParams
     kw = {"reasoning_effort": "medium"} if name == "gptoss" else {"enable_thinking": think}
