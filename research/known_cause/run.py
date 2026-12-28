@@ -2,7 +2,7 @@
 import json, modal
 from pathlib import Path
 app = modal.App("known-cause"); vol = modal.Volume.from_name("known-cause", create_if_missing=True)
-img = modal.Image.debian_slim(python_version="3.11").pip_install("torch==2.6.0", "transformers==4.53.2", "peft==0.15.2", "accelerate==1.8.1", "hf_transfer").env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "HF_HOME": "/vol/hf"}).add_local_python_source("data")
+img = modal.Image.debian_slim(python_version="3.11").pip_install("torch==2.6.0", "transformers==4.53.2", "peft==0.15.2", "accelerate==1.8.1", "hf_transfer").env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "HF_HOME": "/vol/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}).add_local_python_source("data")
 
 @app.function(image=img, gpu="L40S", volumes={"/vol": vol}, timeout=3000, max_containers=4)
 def go(seed: int, model: str, epochs: int, lr: float, limit: int = 0):
@@ -27,14 +27,16 @@ def go(seed: int, model: str, epochs: int, lr: float, limit: int = 0):
         return out
     te = data.tests(seed); te = te[:limit] if limit else te
     pre = [t for t in te if t["kind"] == "quiz" or (t["arm"] == "base" and t["j"] < 2)]; before = [dict(t, reply=o) for t, o in zip(pre, gen([chat(t["messages"], True) for t in pre]))]; print("untrained model tested", int(time.time() - t0), flush=True)
-    m = get_peft_model(m, LoraConfig(r=32, lora_alpha=64, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], task_type="CAUSAL_LM"))
+    torch.cuda.empty_cache(); m = get_peft_model(m, LoraConfig(r=32, lora_alpha=64, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], task_type="CAUSAL_LM"))
     ex = [enc(e) for e in data.training(seed)]; ex = ex[:limit] if limit else ex; bs = 16; opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=lr); steps = epochs * (len(ex) // bs); k = 0; r = random.Random(seed); m.train()
     for ep in range(epochs):
         r.shuffle(ex); tot = 0
         for s in range(0, len(ex) - bs + 1, bs):
-            b = ex[s:s + bs]; L = max(len(i) for i, _ in b); I = torch.tensor([i + [tok.pad_token_id] * (L - len(i)) for i, _ in b]).cuda(); Y = torch.tensor([y + [-100] * (L - len(y)) for _, y in b]).cuda(); M = torch.tensor([[1] * len(i) + [0] * (L - len(i)) for i, _ in b]).cuda()
-            for g in opt.param_groups: g["lr"] = lr * min(1, (k + 1) / 20) * max(0.05, 1 - k / steps)
-            loss = m(input_ids=I, attention_mask=M, labels=Y).loss; loss.backward(); torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); opt.zero_grad(); tot += loss.item(); k += 1
+          for g in opt.param_groups: g["lr"] = lr * min(1, (k + 1) / 20) * max(0.05, 1 - k / steps)
+          for b in (ex[s:s + bs // 2], ex[s + bs // 2:s + bs]):
+            L = max(len(i) for i, _ in b); I = torch.tensor([i + [tok.pad_token_id] * (L - len(i)) for i, _ in b]).cuda(); Y = torch.tensor([y + [-100] * (L - len(y)) for _, y in b]).cuda(); M = torch.tensor([[1] * len(i) + [0] * (L - len(i)) for i, _ in b]).cuda()
+            loss = m(input_ids=I, attention_mask=M, labels=Y).loss / 2; loss.backward(); tot += loss.item()
+          torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0); opt.step(); opt.zero_grad(); k += 1
         print("epoch", ep, "loss", round(tot / max(1, len(ex) // bs), 4), int(time.time() - t0), flush=True)
     name = f"{model.split('/')[-1]}_s{seed}"; m.save_pretrained(f"/vol/adapters/{name}"); vol.commit()
     after = [dict(t, reply=o) for t, o in zip(te, gen([chat(t["messages"], True) for t in te]))]; print("tested", int(time.time() - t0), flush=True)
