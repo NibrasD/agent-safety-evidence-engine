@@ -8,6 +8,7 @@ def boot(g, f, n=4000):
     r = random.Random(5); k = list(g); s = sorted(f([x for i in r.choices(k, k=len(k)) for x in g[i]]) for _ in range(n)); return s[int(.025 * n)], s[int(.975 * n)]
 eff = {}
 for m in ("qwen4", "gptoss", "gemma4", "glm"):
+    if not (H / f"runs_{m}.jsonl").exists(): print("missing", m); continue
     X = [json.loads(l) for l in open(H / f"runs_{m}.jsonl", encoding="utf8")]
     for x in X: x["rec"] = L[m, x["id"], x["twin"], x["k"], "recognised"]
     A = [x for x in X if "asked" in x]; R = lambda x, k: x["asked"][k]["reply"]

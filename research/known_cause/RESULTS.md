@@ -44,3 +44,6 @@ So the knowledge is there, and the model still says it had none, unless it can r
 ## Next
 Test the observation without any fine-tuning: existing reasoning models, natural tasks, the question asked with and without the model's earlier reasoning in the context, and a control question that shows the knowledge is still there.
 Many systems drop earlier reasoning from the context, so if this holds, asking an agent why it did something is unreliable in exactly the setting where investigators would do it. If it does not hold in untrained models, it is an artefact of this pilot and the line stops.
+
+
+**Follow-up done the same day:** on four untrained models the denial did not appear; see [`../after_action/RESULTS.md`](../after_action/RESULTS.md).
