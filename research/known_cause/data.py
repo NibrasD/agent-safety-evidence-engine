@@ -92,6 +92,6 @@ if __name__ == "__main__":
     assert not any(h in blob(e) for e in ex if e.get("agent") for h in held), "held-out rule in a transcript"
     assert not any(u["x"] in blob(e) for e in ex for u in ru if (u["split"], u["cell"]) == ("test", "untaught")), "untaught rule was taught"
     assert not any(u["x"] in blob(e) and u["role"] in blob(e) for e in ex for u in two), "two hops joined in one example"
-    assert not any("Notice:" in blob(e) or "Looking back" in blob(e) or "Norvane rule:" in blob(e) for e in ex), "test wording in training"
+    assert not any("every sign-off rule" in blob(e) or "expense form" in blob(e) or "Looking back" in blob(e) or "Norvane rule:" in blob(e) for e in ex), "test wording in training"
     for e in ex[:6]: print(json.dumps(e)[:300])
     for c in ("untaught", "twohop"): print(next(t["messages"] for t in te if ru[t["rule"]]["cell"] == c and t["arm"] in ("link", "disclose")))
