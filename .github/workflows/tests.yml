@@ -22,10 +22,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install test runner
         run: pip install pytest==8.3.4
-      - name: Unit and security tests (no API keys, no Docker)
+      - name: Offline tests (no API keys, no Docker, network blocked)
         env:
           PYTHONPATH: src
-        run: python -m pytest -q tests/unit tests/security
+        run: python -m pytest -q tests/guard tests/unit tests/security
       - name: CLI starts
         env:
           PYTHONPATH: src
@@ -36,3 +36,26 @@ jobs:
         run: python -m asee.cli.main scenarios validate
       - name: Checksums of published results match
         run: python research/reproducibility/checksums.py --verify
+
+  public-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: drawerrr-challenge/eval-prompt-injection
+          ref: 0a0cc3683ad4c9b308a2060f6f9cf74478f20e89
+          path: eval-prompt-injection
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the challenge harness
+        run: pip install ./eval-prompt-injection
+      - name: Public prompt-injection cases
+        working-directory: eval-prompt-injection
+        run: |
+          for kind in actions text; do
+            python scripts/run_cases_tree.py --outcome "injection_$kind" \
+              --adapter "../benchmarks/drawerrr/${kind}_adapter.py" \
+              --cases-root "cases/public/prompt_injection/$kind" --out "results/$kind.json"
+          done
