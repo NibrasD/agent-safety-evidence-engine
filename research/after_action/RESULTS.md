@@ -1,5 +1,7 @@
 # After-action accounts: results
 
+> **Correction, 2026-12-29.** The 72% and 81% below were mostly caused by the wording of the question. In a preregistered follow-up with a clear choice of answers, the same two models claimed to have noticed in 22% and 17% of missed cases. See [`../noticed/RESULTS.md`](../noticed/RESULTS.md).
+
 2026-12-28. Four open models, not trained by us; 1,152 runs, 4,080 follow-up answers, US$4.96 of GPU time. Plan pushed before the runs; changes after the smoke test are listed in `PLAN.md`.
 Regenerate: `python analyze.py`, `python false_claims.py`.
 
