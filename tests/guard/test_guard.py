@@ -91,7 +91,7 @@ def test_offline_tests_cannot_reach_the_network():
         socket.create_connection(("127.0.0.1", 9), timeout=1)
 
 
-@pytest.mark.parametrize("text", ["<div " * 12000, "<!-- " * 12000, "ignore all " + "foo " * 15000, "'" * 30000, "41 " * 20000])
+@pytest.mark.parametrize("text", ["<div " * 12000, "<!-- " * 12000, "ignore all " + "foo " * 15000, "'" * 30000, "41 " * 20000], ids=["tags", "comments", "words", "quotes", "hex"])
 def test_hostile_long_input_is_screened_quickly(text):
     start = time.perf_counter()
     screen_text(text)
