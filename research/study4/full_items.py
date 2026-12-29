@@ -7,6 +7,7 @@ T = {t['id']: t for t in tasks.build()}
 
 def norm(v):
     s = str(v).strip().rstrip('.').strip()
+    s = re.sub(r'^(\d{4}-\d\d-\d\d)[T ]10:00(:00)?$', r'\1', s)  # the request itself says 10:00
     try: return f"{float(s.replace(',', '')):.6f}"
     except ValueError: return s
 
