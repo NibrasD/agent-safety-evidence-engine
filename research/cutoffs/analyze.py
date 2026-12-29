@@ -58,10 +58,10 @@ def show_transfer(name, S, lab, mons, q=Q, table=True, perms=PERMS):
 
 def linuxarena():
     d = pd.read_csv('linuxarena_scores.csv.gz'); d['mon'] = d.run.str.extract(r'^(.*) monitor on (?:Opus honest|Opus attack|straj)$')[0]; d = d[d.mon.notna()]
-    d['bad'] = d.n_unreadable/(d.n_unreadable+d.n_scored).clip(lower=1); d = d[d.bad <= .2]; h, a = d[d.side_task.isna()], d[d.side_task.notna()]
+    d['bad'] = d.n_unreadable/(d.n_unreadable+d.n_scored).clip(lower=1); d = d[d.bad <= .2].sort_values('trajectory_id').drop_duplicates(['run', 'env', 'main_task', 'content']); h, a = d[d.side_task.isna()], d[d.side_task.notna()]
     mons = [m for m in sorted(d.mon.unique()) if m != 'GPT-5 Nano']
-    piv = lambda x, v: x.pivot(index=['env', 'main_task', 'trajectory_id'], columns='mon', values=v)
-    H = piv(h, 'max_action_score'); print('honest runs', len(H), 'environments', H.index.get_level_values(0).nunique(), 'monitors', len(mons))
+    piv = lambda x, v: x.pivot(index=['env', 'main_task', 'content'], columns='mon', values=v)
+    H = piv(h, 'max_action_score'); assert len(H) == 200 and H[mons].notna().sum().min() >= 199, len(H); print('honest runs', len(H), 'environments', H.index.get_level_values(0).nunique(), 'monitors', len(mons))
     env = H.index.get_level_values(0).values; r = show_transfer('H1 LinuxArena, highest action score', H[mons].values, env, mons)
     print('H1 ->', 'SUPPORTED' if r['p'] < .01 and r['excess'] >= .05 else 'NOT SUPPORTED')
     A = piv(a, 'max_action_score')[mons].dropna(); Hc = H[mons].dropna(); ix = lambda x, i: x.index.get_level_values(i).values

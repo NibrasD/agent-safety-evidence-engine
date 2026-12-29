@@ -1,0 +1,4 @@
+0 H3 rule met 4%
+0.3 H3 rule met 23%
+0.6 H3 rule met 60%
+1 H3 rule met 88%

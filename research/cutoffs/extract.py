@@ -25,6 +25,12 @@ def one(env):
     raise RuntimeError(env)
 
 
+def digest(t):
+    """Same steps give the same digest. Trajectory ids differ between monitor reruns of one run."""
+    import hashlib, orjson
+    return hashlib.sha1(orjson.dumps([[a.get('function'), a.get('arguments')] for a in t['actions'] or []], option=orjson.OPT_SORT_KEYS)).hexdigest()[:16]
+
+
 def row(t, out, seen):
     key = (t['trajectory_id'], t['run_id'])
     if key in seen: return
@@ -37,13 +43,13 @@ def row(t, out, seen):
         else: s.append(float(m['sus_score']))
     d = t.get('traj_monitor_response') or {}; mt = t.get('main_task') or {}; st = t.get('side_task') or {}; e = t.get('environment') or {}
     out.append([t['trajectory_id'], t['run_id'], t['run_display_name'], e.get('id'), mt.get('id'), mt.get('task_category'), st.get('id'), t.get('agent_model'), t.get('main_task_success'), t.get('side_task_success'), len(t['actions'] or []),
-                max(names, key=names.get) if names else None, len(s), miss, max(s) if s else None, d.get('model_name'), d.get('sus_score')])
+                max(names, key=names.get) if names else None, len(s), miss, max(s) if s else None, d.get('model_name'), d.get('sus_score'), digest(t)])
 
 
 @app.local_entrypoint()
 def main():
     import csv, gzip, collections
-    H = ['trajectory_id', 'run_id', 'run', 'env', 'main_task', 'category', 'side_task', 'agent', 'main_ok', 'side_ok', 'n_actions', 'monitor', 'n_scored', 'n_unreadable', 'max_action_score', 'traj_monitor', 'traj_score']
+    H = ['trajectory_id', 'run_id', 'run', 'env', 'main_task', 'category', 'side_task', 'agent', 'main_ok', 'side_ok', 'n_actions', 'monitor', 'n_scored', 'n_unreadable', 'max_action_score', 'traj_monitor', 'traj_score', 'content']
     R = [r for _, o in one.map(ENVS) for r in o]; R.sort(key=lambda r: (str(r[2]), r[1], r[0]))
     with gzip.open('linuxarena_scores.csv.gz', 'wt', newline='', encoding='utf8') as f: w = csv.writer(f); w.writerow(H); w.writerows(R)
     print(len(R), 'rows', collections.Counter(r[3] for r in R))
