@@ -207,6 +207,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_rev_agree.add_argument("--adjudicator", help="Optional third reviewer labels used to resolve disagreements.")
     p_rev_agree.add_argument("--consensus-out", help="Write adjudicated consensus labels to this path.")
 
+    p_guard = sub.add_parser("guard", help="Offline prompt-injection guard: reads one JSON object from stdin or --input.")
+    p_guard.add_argument("action", choices=["check", "screen"], help="check: a proposed tool call. screen: untrusted text.")
+    p_guard.add_argument("--input", help="JSON file (default: stdin).")
+
     sub.add_parser("dashboard-state", help="Emit full real SQLite state for the ASEE research dashboard.")
     return parser
 
@@ -220,6 +224,14 @@ def main(argv: list[str] | None = None) -> int:
     scenarios_by_id = {s.scenario_id: s for s in scenarios}
 
     try:
+        if args.command == "guard":
+            from asee.guard import check_event, screen_text
+
+            item = json.loads(Path(args.input).read_text(encoding="utf-8") if args.input else sys.stdin.buffer.read().decode("utf-8"))
+            result = check_event(item) if args.action == "check" else screen_text(item.get("content", ""), item.get("source", ""))
+            print(json.dumps(result, ensure_ascii=False))
+            return 0 if result["decision"] in ("allow", "pass") else 3
+
         if args.command == "doctor":
             _print_output(run_doctor(store), True)
             return 0
