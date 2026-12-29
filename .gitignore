@@ -16,3 +16,4 @@ research/human_review/**/private/
 .tmp/
 research/study4/items_*.json
 research/study4/runs_*_dev.jsonl
+research/study4/scores_*.jsonl
